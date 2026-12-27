@@ -1,6 +1,6 @@
 {
   "name": "@typed-grid-areas/preact",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Preact adapter for typed-grid-areas: render a grid definition as typed slot components.",
   "keywords": [
     "css-grid",
@@ -41,7 +41,7 @@
     "preact": "^11.0.0"
   },
   "dependencies": {
-    "typed-grid-areas": "^0.5.0"
+    "typed-grid-areas": "^0.5.1"
   },
   "devDependencies": {
     "@typed-grid-areas/acceptance": "*",

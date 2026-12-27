@@ -1,5 +1,11 @@
 # typed-grid-areas
 
+## 0.5.1
+
+### Patch Changes
+
+- [#92](https://github.com/MichaelBuss/typed-grid-areas/pull/92) [`982ed16`](https://github.com/MichaelBuss/typed-grid-areas/commit/982ed161ee93b7641de448341d66b0ab09e01ffc) Thanks [@MichaelBuss](https://github.com/MichaelBuss)! - The npm page shows the README again.
+
 ## 0.5.0
 
 ### Minor Changes
