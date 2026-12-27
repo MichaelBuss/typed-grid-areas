@@ -197,7 +197,7 @@ interface ValidateArrangementsOptions {
   arrangements: Partial<Record<string, BreakpointLayoutConfig<string>>> | undefined;
   areas: ReadonlyArray<string>;
   /** What a key of `arrangements` is, for error messages. */
-  context: (key: string) => string;
+  describeKey: (key: string) => string;
 }
 
 /**
@@ -206,13 +206,13 @@ interface ValidateArrangementsOptions {
  * @param options - Validation options
  * @param options.arrangements - Optional arrangements by breakpoint or query name
  * @param options.areas - Valid area names
- * @param options.context - Describes one key, for error messages
+ * @param options.describeKey - Describes one key, for error messages
  * @returns {Array<string>} Array of error messages
  */
 function validateArrangements({
   arrangements,
   areas,
-  context: describe,
+  describeKey,
 }: ValidateArrangementsOptions): Array<string> {
   const errors: Array<string> = [];
 
@@ -220,7 +220,7 @@ function validateArrangements({
     if (config === undefined) {
       continue;
     }
-    const context = describe(key);
+    const context = describeKey(key);
 
     errors.push(
       ...validateLayoutDimensions({
@@ -384,12 +384,12 @@ export function validateGridConfig<TAreaName extends string>(
       ...validateArrangements({
         arrangements: layoutConfig.breakpoints,
         areas,
-        context: key => `${context}, breakpoint "${key}"`,
+        describeKey: key => `${context}, breakpoint "${key}"`,
       }),
       ...validateArrangements({
         arrangements: layoutConfig.sizeQueries,
         areas,
-        context: name => `${context}, size query "${name}"`,
+        describeKey: name => `${context}, size query "${name}"`,
       }),
     );
   }

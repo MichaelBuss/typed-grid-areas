@@ -5,7 +5,7 @@ Type-safe CSS grid layouts that rearrange themselves based on which slots are re
 ## Language
 
 **Definition**:
-A grid's areas, layouts and breakpoints, declared once and rendered as any number of grids. All grids from one definition share its CSS.
+A grid's areas, layouts, breakpoints and size queries, declared once and rendered as any number of grids. All grids from one definition share its CSS.
 _Avoid_: Config, schema, template
 _Note_: `defineLayout` returns a definition (`LayoutDefinition`), not one layout; the API name is fixed by the spec.
 

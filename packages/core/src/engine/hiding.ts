@@ -1,6 +1,18 @@
 import { placeAreas } from "./placement.ts";
 import { Condition, Rule, widthRank } from "./rules.ts";
 
+/** What the grid's size container must be for some CSS to apply. */
+export type ContainerRange = {
+  /** Applies once the grid is given at least this width (from zero when absent). */
+  from?: string;
+  /** Applies while the grid is given less than this width (no limit when absent). */
+  until?: string;
+  /** Size queries that must match. */
+  matching?: ReadonlyArray<string>;
+  /** Size queries that must not match. */
+  failing?: ReadonlyArray<string>;
+};
+
 /**
  * Hides one area while a rule applies and none of the later rules that
  * would show the area applies, within a width range and for one outcome of
@@ -11,26 +23,18 @@ import { Condition, Rule, widthRank } from "./rules.ts";
  * later rule without also overriding the consumer. Making each hide exclusive
  * of the rules that come after it avoids needing to undo it at all.
  */
-export type HideRule = {
+export type HideRule = ContainerRange & {
   area: string;
   condition: Condition;
   /** Conditions of later rules that show the area; none of them may hold. */
   except: ReadonlyArray<Condition>;
-  /** Applies once the grid is given at least this width (from zero when absent). */
-  from?: string;
-  /** Applies while the grid is given less than this width (no limit when absent). */
-  until?: string;
-  /** Size queries that must match. */
-  matching: ReadonlyArray<string>;
-  /** Size queries that must not match. */
-  failing: ReadonlyArray<string>;
 };
 
 function isUnconditional({ when, unless }: Condition): boolean {
   return when.length === 0 && unless.length === 0;
 }
 
-type QueryCase = Pick<HideRule, "matching" | "failing" | "except">;
+type QueryCase = Required<Pick<HideRule, "matching" | "failing">> & Pick<HideRule, "except">;
 
 /**
  * The cases in which an area is hidden within one width range: `showing` are

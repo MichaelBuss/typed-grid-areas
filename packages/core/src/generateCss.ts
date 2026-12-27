@@ -1,5 +1,5 @@
 import { gridId } from "./engine/gridId.ts";
-import { HideRule, toHideRules } from "./engine/hiding.ts";
+import { ContainerRange, HideRule, toHideRules } from "./engine/hiding.ts";
 import { parseCell } from "./engine/cells.ts";
 import { Placement, placeAreas } from "./engine/placement.ts";
 import { Arrangement, Condition, Rule, toRules } from "./engine/rules.ts";
@@ -70,17 +70,7 @@ type Scope = {
 function inContainer(
   css: string,
   scope: Scope,
-  {
-    from,
-    until,
-    matching = [],
-    failing = [],
-  }: {
-    from?: string;
-    until?: string;
-    matching?: ReadonlyArray<string>;
-    failing?: ReadonlyArray<string>;
-  },
+  { from, until, matching = [], failing = [] }: ContainerRange,
 ): string {
   // Parenthesised, so a query's own `or` stays within it.
   const parts = [

@@ -4,14 +4,15 @@
  */
 import { SIZE_FEATURES, SizeFeature } from "./types.ts";
 
-const NUMBER = String.raw`(?:\d+(?:\.\d+)?|\.\d+)`;
+const NUMBER = String.raw`\+?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?`;
 const LENGTH = new RegExp(
   `^(?:0|${NUMBER}(?:px|r?em|r?ex|r?ch|r?cap|r?ic|r?lh|[sld]?v(?:w|h|i|b|min|max)|cq(?:w|h|i|b|min|max)|cm|mm|q|in|pt|pc))$`,
   "i",
 );
 const RATIO = new RegExp(`^${NUMBER}(?:\\s*/\\s*${NUMBER})?$`);
 /** A math function, whose contents are left to the browser. */
-const MATH = /^(?:calc|min|max|clamp)\(.*\)$/is;
+const MATH =
+  /^(?:calc|min|max|clamp|round|mod|rem|abs|sign|pow|sqrt|hypot|log|exp|sin|cos|tan|asin|acos|atan2?)\(.*\)$/is;
 
 function isValue(feature: string, value: string): boolean {
   if (feature === "orientation") {

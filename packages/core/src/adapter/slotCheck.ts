@@ -1,6 +1,6 @@
 import { containerType, sizeContainerName } from "../markup.ts";
 import { GridConfig } from "../types.ts";
-import { gridMarkup } from "./gridMarkup.ts";
+import { gridId } from "../engine/gridId.ts";
 
 /** Options of `createSlotCheck`. */
 export type SlotCheckOptions = {
@@ -63,7 +63,7 @@ function hasNoHeight(grid: Element, config: GridConfig<string>): boolean {
     containerType(config) === "size" &&
     container !== null &&
     view !== null &&
-    view.getComputedStyle(container).containerName === sizeContainerName(gridMarkup(config).id) &&
+    view.getComputedStyle(container).containerName === sizeContainerName(gridId(config)) &&
     container.getClientRects().length > 0 &&
     container.clientHeight === 0
   );

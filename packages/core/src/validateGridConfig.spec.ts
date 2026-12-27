@@ -496,6 +496,7 @@ describe("validateGridConfig size queries", () => {
     "((height: 1px) or (min-width: calc(1px + (2px)))) and (max-inline-size: 9em)",
     "(min-block-size: 50dvh)",
     "(MAX-HEIGHT: 500PX)",
+    "(max-height: round(500px, 1px)) and (min-height: +5e2px)",
   ])("accepts %s", query => {
     expect(validate(query)).toEqual([]);
   });

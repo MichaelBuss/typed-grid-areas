@@ -212,7 +212,7 @@ Logged with `console.warn` in development only (`process.env.NODE_ENV === "devel
 
 ### From a grid, after it renders
 
-Prefixed `typed-grid-areas:`, once per distinct set of problems.
+Prefixed `typed-grid-areas:`, once per distinct set of problems (the height warning once per grid).
 
 - **`no slot for the required area "information". Render its slot component, or declare the area optional ("information?").`** A required area's slot isn't a direct child of the grid. Render it, also while a layout hides the area. If the component really can render without it, mark the area optional and walk the derived layouts for its absence.
 - **`<div> at index 2 is a direct child of the grid but not one of its slots (icon, information, cardTag). Put it inside a slot, or …`** Only slots may be direct children of a grid. The usual causes: content placed straight in the grid, a wrapper element around a slot, or a component that renders its own root around the slot. Move the element into a slot, or make it the slot with the adapter's own-element option (the message ends with the one for your framework).
