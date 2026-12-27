@@ -71,7 +71,8 @@ a box that gets its height from its content. So the container takes no size
 from the grid inside it.
 
 **Give the grid's parent a definite height**, for example `height: 100dvh` for
-a full-screen lightbox. Without it, the grid is zero pixels tall. In
+a full-screen lightbox. Without it, the grid is zero pixels tall, and its
+content spills out over what comes after it. In
 development, the browser console warns you. A server-only or precompiled grid
 gives no warning.
 

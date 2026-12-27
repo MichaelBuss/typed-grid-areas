@@ -11,6 +11,8 @@ export type SizeContainerStyle = {
   gridTemplateColumns: "minmax(0, 1fr)";
   /** Set for a `size` container, which gets no height from its content. */
   height?: "100%";
+  /** Set for a `size` container, so tall slot content can't make the grid grow past it. */
+  gridTemplateRows?: "minmax(0, 1fr)";
 };
 
 /** The element a grid with breakpoints or size queries sits inside: its own size container. */
@@ -80,14 +82,19 @@ export function gridMarkup<TAreaName extends string>(
           // Lets the grid fill its size container in both axes, as it would its cell.
           display: "grid",
           gridTemplateColumns: "minmax(0, 1fr)",
-          ...(type === "size" ? { height: "100%" as const } : {}),
+          ...(type === "size"
+            ? { height: "100%" as const, gridTemplateRows: "minmax(0, 1fr)" as const }
+            : {}),
         };
   const styleText =
     style === undefined
       ? ""
       : `container-type: ${style.containerType}; container-name: ${style.containerName}; ` +
         `display: ${style.display}; grid-template-columns: ${style.gridTemplateColumns};` +
-        (style.height === undefined ? "" : ` height: ${style.height};`);
+        (style.height === undefined ? "" : ` height: ${style.height};`) +
+        (style.gridTemplateRows === undefined
+          ? ""
+          : ` grid-template-rows: ${style.gridTemplateRows};`);
 
   const markup: GridMarkup<string> = {
     id,

@@ -7,7 +7,7 @@ import { provideServerRendering, renderApplication } from "@angular/platform-ser
 import { Window } from "happy-dom";
 import { defineLayout, type GridConfig } from "typed-grid-areas";
 import { GRID_STYLE_ATTRIBUTE, gridMarkup, gridStyleTags } from "typed-grid-areas/adapter";
-import { createGrid, TgaArea, TgaGrid } from "./index.ts";
+import { createGrid, TgaArea, TgaGrid, TgaSizeContainer } from "./index.ts";
 import { bootstrap, cardGrid, contentGrid, listGrid, NONCE, PAGE } from "./test-utils/serverApp.ts";
 
 let html: string;
@@ -103,6 +103,43 @@ describe("server rendering", () => {
       { document, url: "/" },
     );
   }
+
+  it("has the size query CSS and a `size` container in the first paint", async () => {
+    const definition = defineLayout({
+      areas: ["a"],
+      sizeQueries: { short: "(max-height: 300px)" },
+      layouts: [{ template: "a", sizeQueries: { short: { template: "a", rows: "10px" } } }],
+    });
+    const Sized = createGrid(definition);
+
+    @Component({
+      selector: "app-root",
+      imports: [TgaSizeContainer, TgaGrid, TgaArea],
+      template: `<div tgaSizeContainer>
+        <div [tgaGrid]="Sized"><p [tgaArea]="Sized.a">A</p></div>
+      </div>`,
+    })
+    class Page {
+      protected readonly Sized = Sized;
+    }
+
+    const rendered = new Window().document as unknown as Document;
+    rendered.write(
+      await renderApplication(
+        context => bootstrapApplication(Page, { providers: [provideServerRendering()] }, context),
+        { document: PAGE, url: "/" },
+      ),
+    );
+
+    const { id } = gridMarkup(definition);
+    expect(rendered.head.querySelector(`style[${GRID_STYLE_ATTRIBUTE}]`)!.textContent).toContain(
+      `@container grid-${id} ((max-height: 300px))`,
+    );
+    const container = rendered.querySelector(`[data-grid-id="${id}"]`)!.parentElement!;
+    expect(container.getAttribute("style")).toMatch(
+      new RegExp(`^container-type: size; container-name: grid-${id};.* height: 100%;`),
+    );
+  });
 
   it("keeps CSS containing </style> inside its tag, escaped as the core renders it", async () => {
     const hostile = defineLayout({

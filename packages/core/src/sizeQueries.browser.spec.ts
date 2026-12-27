@@ -191,6 +191,45 @@ describe("size queries in a real browser", () => {
     expect(grid.templateAreas()).toBe('"chrome stage"');
   });
 
+  describe("content taller than the grid", () => {
+    const definition = defineLayout({
+      areas: ["stage", "chrome"],
+      sizeQueries: { landscapeCompact: `${short} and ${landscape}` },
+      layouts: [
+        {
+          template: "stage / chrome",
+          rows: "minmax(0, 1fr) auto",
+          sizeQueries: {
+            landscapeCompact: {
+              template: "chrome stage",
+              rows: "minmax(0, 1fr)",
+              columns: "100px 1fr",
+            },
+          },
+        },
+      ],
+    });
+    const slotHtml = { stage: '<div style="height: 1000px"></div>' };
+    const gridHeight = (grid: { slot: (area: "stage") => HTMLElement }) =>
+      (grid.slot("stage").parentElement as HTMLElement).getBoundingClientRect().height;
+
+    it("doesn't make a stacked grid grow past its parent", () => {
+      const grid = mountGrid(definition, { width: 600, height: 600, present, slotHtml });
+
+      expect(gridHeight(grid)).toBe(600);
+      expect(grid.rect("stage").height).toBe(590);
+      expect(grid.rect("chrome")).toMatchObject({ y: 590, height: 10 });
+    });
+
+    it("doesn't make a side-by-side grid grow past its parent", () => {
+      const grid = mountGrid(definition, { width: 600, height: 300, present, slotHtml });
+
+      expect(gridHeight(grid)).toBe(300);
+      expect(grid.rect("stage").height).toBe(300);
+      expect(grid.rect("chrome").height).toBe(300);
+    });
+  });
+
   describe("the zero-height warning", () => {
     const check = () => createSlotCheck(lightbox, { strayChildRemedy: "make it a slot" });
     const gridIn = (grid: { slot: (area: "stage") => HTMLElement }) =>

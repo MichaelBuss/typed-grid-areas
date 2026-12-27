@@ -124,6 +124,7 @@ export class TgaGrid implements OnChanges {
     "[style.display]": "markup()?.style?.display",
     "[style.grid-template-columns]": "markup()?.style?.gridTemplateColumns",
     "[style.height]": "markup()?.style?.height",
+    "[style.grid-template-rows]": "markup()?.style?.gridTemplateRows",
   },
 })
 export class TgaSizeContainer {

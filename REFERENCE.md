@@ -311,7 +311,11 @@ defineLayout({
     {
       template: "close / stage / chrome",
       sizeQueries: {
-        landscapeCompact: { template: "chrome stage", columns: "11rem 1fr" },
+        landscapeCompact: {
+          template: "chrome stage",
+          rows: "minmax(0, 1fr)",
+          columns: "11rem 1fr",
+        },
       },
     },
   ],
@@ -319,9 +323,11 @@ defineLayout({
 ```
 
 **The grid's parent needs a definite height.** With `sizeQueries`, the
-grid's size container has `container-type: size` and `height: 100%`, so it
-gets no height from the grid's content. With no height from outside, it is
-zero pixels tall. In development, in the browser, a grid warns once when
+grid's size container has `container-type: size`, `height: 100%` and
+`grid-template-rows: minmax(0, 1fr)`, so it gets no height from the grid's
+content, and tall content doesn't make the grid grow past it. With no height
+from outside, the grid is zero pixels tall, and its content spills out over
+what comes after it. In development, in the browser, a grid warns once when
 that happens. A server-only or precompiled grid can't measure, so it gets no
 warning. The container still takes its width from outside too, as with
 breakpoints.

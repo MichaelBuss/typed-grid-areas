@@ -10,7 +10,11 @@ export const lightbox = defineLayout({
       template: "stage / chrome",
       rows: "minmax(0, 1fr) auto",
       sizeQueries: {
-        landscapeCompact: { template: "chrome stage", columns: "9rem minmax(0, 1fr)" },
+        landscapeCompact: {
+          template: "chrome stage",
+          rows: "minmax(0, 1fr)",
+          columns: "9rem minmax(0, 1fr)",
+        },
       },
     },
   ],

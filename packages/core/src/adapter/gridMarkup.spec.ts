@@ -102,10 +102,12 @@ describe("gridMarkup with size queries", () => {
       display: "grid",
       gridTemplateColumns: "minmax(0, 1fr)",
       height: "100%",
+      gridTemplateRows: "minmax(0, 1fr)",
     });
     expect(sizeContainer?.styleText).toBe(
       `container-type: size; container-name: grid-${id}; display: grid; ` +
-        `grid-template-columns: minmax(0, 1fr); height: 100%;`,
+        `grid-template-columns: minmax(0, 1fr); height: 100%; ` +
+        `grid-template-rows: minmax(0, 1fr);`,
     );
     expect(sizeContainer?.attributes).toEqual({ "data-area": "content" });
     expect(grid.attributes).toEqual({ "data-grid-id": id });

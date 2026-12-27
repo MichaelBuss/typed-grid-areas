@@ -69,7 +69,9 @@ the element it styles, which is why the grid needs a wrapper of its own
 
 A [size query](/typed-grid-areas/concepts/size-queries/) is an `@container`
 query on the same wrapper. A definition with size queries gets
-`container-type: size` and `height: 100%` instead.
+`container-type: size`, `height: 100%` and `grid-template-rows:
+minmax(0, 1fr)` instead, so tall content doesn't make the grid grow past
+the wrapper.
 
 ### `@layer`
 

@@ -176,7 +176,11 @@ defineLayout({
     {
       template: "stage / chrome",
       sizeQueries: {
-        landscapeCompact: { template: "chrome stage", columns: "11rem minmax(0, 1fr)" },
+        landscapeCompact: {
+          template: "chrome stage",
+          rows: "minmax(0, 1fr)",
+          columns: "11rem minmax(0, 1fr)",
+        },
       },
     },
   ],
