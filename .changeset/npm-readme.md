@@ -1,5 +1,4 @@
 ---
-"@typed-grid-areas/angular": patch
 "typed-grid-areas": patch
 "@typed-grid-areas/lit": patch
 "@typed-grid-areas/octane": patch
