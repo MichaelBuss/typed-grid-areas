@@ -1,5 +1,15 @@
 # typed-grid-areas
 
+## 0.5.0
+
+### Minor Changes
+
+- [#91](https://github.com/MichaelBuss/typed-grid-areas/pull/91) [`83f5961`](https://github.com/MichaelBuss/typed-grid-areas/commit/83f5961e10dc9a0a3527668215a213b1ccc90a40) Thanks [@MichaelBuss](https://github.com/MichaelBuss)! - Switch a layout on the grid's height or aspect ratio with size queries: declare them by name in `sizeQueries`, and give a layout an arrangement per name. A matching size query beats any breakpoint of its layout, and the one written last wins. A grid with size queries needs a definite height from its parent.
+
+### Patch Changes
+
+- [#78](https://github.com/MichaelBuss/typed-grid-areas/pull/78) [`5bd0b3b`](https://github.com/MichaelBuss/typed-grid-areas/commit/5bd0b3b59ed0a0792bb1a05866314e2da581700e) Thanks [@MichaelBuss](https://github.com/MichaelBuss)! - The PreferenceCard example in `REFERENCE.md` and the agent skill now gives its tagless layout (`unless: ["cardTag"]`) its own `columns`. Without them the layout had `grid-template-columns: none`, so its two auto columns shared the free width and the icon drifted away from the title as the card widened. Copy the `columns: "min-content minmax(0, 1fr)"` line if you built on that example; a layout of your own that omits `columns` and sets `template` the same way needs it too. The library code is unchanged.
+
 ## 0.4.0
 
 ### Minor Changes
