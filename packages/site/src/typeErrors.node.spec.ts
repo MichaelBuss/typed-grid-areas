@@ -70,6 +70,8 @@ describe("the mistakes on the Reading type errors page", () => {
       raggedRow: "{ _raggedRow: { row: 2; cells: 1; expected: 2; }; }",
       columnCount: "{ _columnCountError: { expected: 2; got: 3; }; }",
       rowCount: "{ _rowCountError: { expected: 2; got: 1; }; }",
+      unknownSizeQuery: '_unknownSizeQuery: "shrot"',
+      sizeQueryText: 'Unknown feature \\"max-heigth\\"',
     };
     expect(Object.keys(errors).sort()).toEqual(Object.keys(useful).sort());
     for (const [name, part] of Object.entries(useful)) {

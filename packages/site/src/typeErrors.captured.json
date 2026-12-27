@@ -18,5 +18,13 @@
   "rowCount": {
     "line": 8,
     "message": "error TS2322: Type '\"auto\"' is not assignable to type '\"auto\" & { _rowCountError: { expected: 2; got: 1; }; }'.\n  Type 'string' is not assignable to type '{ _rowCountError: { expected: 2; got: 1; }; }'."
+  },
+  "unknownSizeQuery": {
+    "line": 9,
+    "message": "error TS2322: Type '{ template: \"information\"; }' is not assignable to type '{ readonly template: \"information\"; } & { _unknownSizeQuery: \"shrot\"; }'.\n  Property '_unknownSizeQuery' is missing in type '{ template: \"information\"; }' but required in type '{ _unknownSizeQuery: \"shrot\"; }'."
+  },
+  "sizeQueryText": {
+    "line": 5,
+    "message": "error TS2322: Type '\"(max-heigth: 500px)\"' is not assignable to type '\"(max-heigth: 500px)\" & { _sizeQueryError: \"Unknown feature \\\"max-heigth\\\"\"; }'.\n  Type 'string' is not assignable to type '{ _sizeQueryError: \"Unknown feature \\\"max-heigth\\\"\"; }'."
   }
 }
