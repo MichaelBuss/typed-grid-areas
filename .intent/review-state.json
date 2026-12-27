@@ -478,6 +478,18 @@
       "evidence": [
         "Changed: packages/core/src/template/templateTypes.ts at 29fa464e7731a4939e753846d04732abdb8add2e"
       ]
+    },
+    "source:.gitignore": {
+      "fingerprint": "a9565f32262874979683a800756881bea04157f6d951b84ce9b270e4d05f0f96",
+      "snapshot": {
+        ".gitignore": "2491880e9b68de035d147ec9e1103ffec2ca973b805809af6d87e195bfa76972"
+      },
+      "head": "982ed161ee93b7641de448341d66b0ab09e01ffc",
+      "outcome": "no-change",
+      "reason": "Only ignores the README, REFERENCE and LICENSE copies made at pack time. The skill and what ships are unaffected.",
+      "evidence": [
+        "Changed: .gitignore at 982ed161ee93b7641de448341d66b0ab09e01ffc"
+      ]
     }
   }
 }
