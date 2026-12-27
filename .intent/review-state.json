@@ -3,10 +3,10 @@
   "baseline": "5c28744021dd9d569588d59c256162bbf08d0457",
   "items": {
     "skill:packages/core/skills/typed-grid-areas/SKILL.md": {
-      "fingerprint": "218241d425aa74e5c4fe9e2d6b356c6f2664fad1e2a154035ffe8f035cfa87ab",
+      "fingerprint": "20c4a6f756ff3f3b6bc10cd8ace0765c6042cce06bc3e93bae4ad3bc9702d47c",
       "snapshot": {
-        "REFERENCE.md": "e4739ebd9cd922b5efa1b937190a8dc33dca64b15771d24c36490ad5d5c8080f",
-        "packages/core/skills/typed-grid-areas/SKILL.md": "6e7ea1a03bff7f05af38482656e2d72c7690fabe01c0842594f4a703ac23ca75",
+        "REFERENCE.md": "38b259e25c015b4b9a3f0f6f1a19260fa32b148b05bdc51e64c1c9b590ea2953",
+        "packages/core/skills/typed-grid-areas/SKILL.md": "49d49b6dc511fb4638c10110ea32d5e1f8b3860781310e3db608c01b2d65b16e",
         "packages/core/skills/typed-grid-areas/references/errors.md": "e442e110ef38bcbbb8844dc3100a0d659a06af0bcb33d8fefda1daafd8ed7a96",
         "packages/core/skills/typed-grid-areas/references/examples.md": "ba314316b8b9521630d7dce6e79225097eff49fdac93ea36299476e53369a733",
         "packages/core/src/adapter/slotCheck.ts": "51ed3cabde447005fb02cc130ce805de9bf9aa10462c7b322abbeb59a9a94106",
@@ -16,21 +16,21 @@
         "packages/core/src/sizeQueryProblem.ts": "475d640b4105b552665c8b915411451e49d954ec9940711a79e59bb98c211609",
         "packages/core/src/validateGridConfig.ts": "3416a207530a0bb6236f6af81cb1d7adc32583526bac8984a26112647cc4c018"
       },
-      "head": "29fa464e7731a4939e753846d04732abdb8add2e",
+      "head": "c5e1659ae935338e0effd8ce86b3d8fbd1bf5f61",
       "outcome": "updated",
-      "reason": "Added size queries: SKILL.md gained a Size queries section, vocabulary and precedence; errors.md gained the new type errors and warnings; sizeQueryProblem.ts is a new source. Other changes add no guidance beyond that and REFERENCE.md.",
+      "reason": "A size container now has a minmax(0, 1fr) row so tall content can't grow the grid past it. The SKILL.md and REFERENCE.md side-by-side examples set rows to match; the height requirement guidance still holds.",
       "evidence": [
-        "Changed: REFERENCE.md, packages/core/skills/typed-grid-areas/SKILL.md, packages/core/skills/typed-grid-areas/references/errors.md, packages/core/src/adapter/slotCheck.ts, packages/core/src/engine/derive.ts, packages/core/src/engine/rules.ts, packages/core/src/sizeQueryProblem.ts, packages/core/src/validateGridConfig.ts at 29fa464e7731a4939e753846d04732abdb8add2e"
+        "Changed: REFERENCE.md, packages/core/skills/typed-grid-areas/SKILL.md at c5e1659ae935338e0effd8ce86b3d8fbd1bf5f61"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "6a6e2ff792a92db2cc38733e5624004775f943f0be68b36bfefad258b6b776b6",
+      "fingerprint": "3bc8bd6feba25ccb466d0a00afb9048ab9ee54a5b7fad9923544c840b6e8652e",
       "snapshot": {
-        "REFERENCE.md": "e4739ebd9cd922b5efa1b937190a8dc33dca64b15771d24c36490ad5d5c8080f",
+        "REFERENCE.md": "38b259e25c015b4b9a3f0f6f1a19260fa32b148b05bdc51e64c1c9b590ea2953",
         "_artifacts/domain_map.yaml": "b860380083d88b4e652a56702d349bc68a9f96981c35aedb99c1ed765b64e660",
         "_artifacts/skill_spec.md": "41ff0c605a25d062ccc4020db2b618227934dca83f636683690c6223c2b1647d",
         "_artifacts/skill_tree.yaml": "eb185b7d800f8b1a29e85160add34b8516b3d4ba4b258d2c879ac31cccaeefd5",
-        "packages/core/skills/typed-grid-areas/SKILL.md": "6e7ea1a03bff7f05af38482656e2d72c7690fabe01c0842594f4a703ac23ca75",
+        "packages/core/skills/typed-grid-areas/SKILL.md": "49d49b6dc511fb4638c10110ea32d5e1f8b3860781310e3db608c01b2d65b16e",
         "packages/core/skills/typed-grid-areas/references/errors.md": "e442e110ef38bcbbb8844dc3100a0d659a06af0bcb33d8fefda1daafd8ed7a96",
         "packages/core/skills/typed-grid-areas/references/examples.md": "ba314316b8b9521630d7dce6e79225097eff49fdac93ea36299476e53369a733",
         "packages/core/src/adapter/slotCheck.ts": "51ed3cabde447005fb02cc130ce805de9bf9aa10462c7b322abbeb59a9a94106",
@@ -40,11 +40,11 @@
         "packages/core/src/sizeQueryProblem.ts": "475d640b4105b552665c8b915411451e49d954ec9940711a79e59bb98c211609",
         "packages/core/src/validateGridConfig.ts": "3416a207530a0bb6236f6af81cb1d7adc32583526bac8984a26112647cc4c018"
       },
-      "head": "29fa464e7731a4939e753846d04732abdb8add2e",
+      "head": "c5e1659ae935338e0effd8ce86b3d8fbd1bf5f61",
       "outcome": "updated",
-      "reason": "Added size queries: SKILL.md gained a Size queries section, vocabulary and precedence; errors.md gained the new type errors and warnings; sizeQueryProblem.ts is a new source. Other changes add no guidance beyond that and REFERENCE.md.",
+      "reason": "A size container now has a minmax(0, 1fr) row so tall content can't grow the grid past it. The SKILL.md and REFERENCE.md side-by-side examples set rows to match; the height requirement guidance still holds.",
       "evidence": [
-        "Changed: REFERENCE.md, _artifacts/skill_tree.yaml, packages/core/skills/typed-grid-areas/SKILL.md, packages/core/skills/typed-grid-areas/references/errors.md, packages/core/src/adapter/slotCheck.ts, packages/core/src/engine/derive.ts, packages/core/src/engine/rules.ts, packages/core/src/sizeQueryProblem.ts, packages/core/src/validateGridConfig.ts at 29fa464e7731a4939e753846d04732abdb8add2e"
+        "Changed: REFERENCE.md, packages/core/skills/typed-grid-areas/SKILL.md at c5e1659ae935338e0effd8ce86b3d8fbd1bf5f61"
       ]
     },
     "source:skills/typed-grid-areas/SKILL.md": {
@@ -96,15 +96,15 @@
       ]
     },
     "source:packages/angular/src/directives.ts": {
-      "fingerprint": "cc1204606bbe9e5b0e96cf30e994393b55a00d539195f7ef0cfd740ae9d73328",
+      "fingerprint": "1095748c19302b1a961c4881eb375181fbc5f3223a288dbd9f4c28dbf6d71eaa",
       "snapshot": {
-        "packages/angular/src/directives.ts": "a6a77bff10f749e76813c5e8221abf05fc7e996148d418b04754c7c5e6d9ff80"
+        "packages/angular/src/directives.ts": "576698c1d42f5c5e8338c695c6accde51ae979ccbad2db9dede8deda3cbb24e5"
       },
-      "head": "29fa464e7731a4939e753846d04732abdb8add2e",
+      "head": "c5e1659ae935338e0effd8ce86b3d8fbd1bf5f61",
       "outcome": "updated",
-      "reason": "Added size queries: SKILL.md gained a Size queries section, vocabulary and precedence; errors.md gained the new type errors and warnings; sizeQueryProblem.ts is a new source. Other changes add no guidance beyond that and REFERENCE.md.",
+      "reason": "A size container now has a minmax(0, 1fr) row so tall content can't grow the grid past it. The SKILL.md and REFERENCE.md side-by-side examples set rows to match; the height requirement guidance still holds.",
       "evidence": [
-        "Changed: packages/angular/src/directives.ts at 29fa464e7731a4939e753846d04732abdb8add2e"
+        "Changed: packages/angular/src/directives.ts at c5e1659ae935338e0effd8ce86b3d8fbd1bf5f61"
       ]
     },
     "source:packages/core/src/defineLayout.ts": {
@@ -408,15 +408,15 @@
       ]
     },
     "source:packages/core/src/adapter/gridMarkup.ts": {
-      "fingerprint": "f5739afb326671606595ad6c7c2bb95fdbfca9af42eebee1daa7458aa5a80800",
+      "fingerprint": "2b3f9273338ff0ebe1e9d142e64056ceee83798b02b63dcede825a3f572e69c9",
       "snapshot": {
-        "packages/core/src/adapter/gridMarkup.ts": "660a0defd6727f47e1673084e37e3208ec947caf1fa9f96ac77ab082308e897d"
+        "packages/core/src/adapter/gridMarkup.ts": "6fbad14428d2435c60cc2241097cbb885de2bd16adfc6f118f12a2590fd24759"
       },
-      "head": "29fa464e7731a4939e753846d04732abdb8add2e",
+      "head": "c5e1659ae935338e0effd8ce86b3d8fbd1bf5f61",
       "outcome": "updated",
-      "reason": "Added size queries: SKILL.md gained a Size queries section, vocabulary and precedence; errors.md gained the new type errors and warnings; sizeQueryProblem.ts is a new source. Other changes add no guidance beyond that and REFERENCE.md.",
+      "reason": "A size container now has a minmax(0, 1fr) row so tall content can't grow the grid past it. The SKILL.md and REFERENCE.md side-by-side examples set rows to match; the height requirement guidance still holds.",
       "evidence": [
-        "Changed: packages/core/src/adapter/gridMarkup.ts at 29fa464e7731a4939e753846d04732abdb8add2e"
+        "Changed: packages/core/src/adapter/gridMarkup.ts at c5e1659ae935338e0effd8ce86b3d8fbd1bf5f61"
       ]
     },
     "source:packages/core/src/engine/hiding.ts": {
