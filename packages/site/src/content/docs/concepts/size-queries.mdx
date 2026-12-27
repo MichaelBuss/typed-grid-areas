@@ -1,0 +1,89 @@
+---
+title: Size queries
+description: Switch a layout on the grid's height or aspect ratio.
+---
+
+import { Code } from "@astrojs/starlight/components";
+import { SizeQueryDemo } from "../../../components/sizeQueryDemo.tsx";
+import lightboxSource from "../../../lightbox.ts?raw";
+import { referenceLink } from "../../../reference.ts";
+
+A **size query** is a rule on the grid's height or aspect ratio at which a
+layout switches to a different arrangement.
+
+Take a photo lightbox. It is stacked by default. In a short, landscape window,
+the controls must move beside the photo. A landscape phone and a desktop
+window can have the same width, so a
+[breakpoint](/typed-grid-areas/concepts/breakpoints/) cannot tell them apart.
+
+## Name a query, then give it an arrangement
+
+Declare each query once, by name, in `sizeQueries`. Then give a layout an
+arrangement for that name:
+
+<Code code={lightboxSource} lang="ts" title="lightbox.ts" />
+
+- The query text is a container query: `(feature: value)` terms, joined by
+  `and` or `or`. It can use width, height, aspect ratio and orientation.
+- A layout uses names only. A name that you did not declare is a type error.
+- Each layout gives its own arrangement for a name. Like a breakpoint
+  arrangement, it inherits nothing from its layout.
+- Derived layouts get the size queries too.
+
+## Try it
+
+Drag the corner of the box, or use the controls. Change only the height, and
+the layout switches at the same width.
+
+<SizeQueryDemo client:load />
+
+## Order: which arrangement wins
+
+A matching size query beats every breakpoint of its layout. When two or more
+size queries match, **the one written last in the layout wins**:
+
+```ts
+defineLayout({
+  areas: ["stage", "chrome"],
+  sizeQueries: {
+    short: "(max-height: 500px)",
+    veryShort: "(max-height: 300px)",
+  },
+  layouts: [
+    {
+      template: "stage / chrome",
+      breakpoints: { "@2xl": { template: "stage chrome" } },
+      sizeQueries: {
+        short: { template: "chrome stage" },
+        // Also short, and written last: it wins below 300px.
+        veryShort: { template: "stage" },
+      },
+    },
+  ],
+});
+```
+
+## The grid needs a height from its parent
+
+A definition with `sizeQueries` gets a `size` container, not the
+`inline-size` container that breakpoints use. CSS cannot measure the height of
+a box that gets its height from its content. So the container takes no size
+from the grid inside it.
+
+**Give the grid's parent a definite height**, for example `height: 100dvh` for
+a full-screen lightbox. Without it, the grid is zero pixels tall. In
+development, the browser console warns you. A server-only or precompiled grid
+gives no warning.
+
+## Breakpoint or size query?
+
+| You want to switch on                  | Use          |
+| -------------------------------------- | ------------ |
+| Width only                             | A breakpoint |
+| Height, aspect ratio or orientation    | A size query |
+| Width and height together, as one rule | A size query |
+
+Use a breakpoint when you can. Its grid still takes its height from its
+content, so it works in a normal page that scrolls.
+
+Reference: <a href={referenceLink("sizeQueries")}>Size queries: height and aspect ratio</a>.

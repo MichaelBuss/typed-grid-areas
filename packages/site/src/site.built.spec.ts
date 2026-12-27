@@ -41,7 +41,7 @@ function codeOn(html: string): Array<string> {
 }
 
 describe("the built site", () => {
-  it("has the seven pages, in order, in its sidebar", () => {
+  it("has every page, in order, in its sidebar", () => {
     const sidebar = /<nav[^>]*aria-label="Main"[\s\S]*?<\/nav>/.exec(page(""))?.[0] ?? "";
     const links = Array.from(sidebar.matchAll(/href="([^"]+)"/g), match => match[1]).filter(href =>
       href?.startsWith(base),
@@ -52,6 +52,7 @@ describe("the built site", () => {
       `${base}concepts/areas/`,
       `${base}concepts/overrides/`,
       `${base}concepts/breakpoints/`,
+      `${base}concepts/size-queries/`,
       `${base}concepts/layers/`,
       `${base}concepts/nested-grids/`,
       `${base}how-it-works/`,

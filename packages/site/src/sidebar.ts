@@ -11,6 +11,7 @@ export const sidebar = [
       { label: "Areas, optional areas and derived layouts", slug: "concepts/areas" },
       { label: "Overrides", slug: "concepts/overrides" },
       { label: "Breakpoints", slug: "concepts/breakpoints" },
+      { label: "Size queries", slug: "concepts/size-queries" },
       { label: "Layers", slug: "concepts/layers" },
       { label: "Nested grids", slug: "concepts/nested-grids" },
     ],
