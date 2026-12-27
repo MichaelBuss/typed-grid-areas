@@ -3,46 +3,48 @@
   "baseline": "5c28744021dd9d569588d59c256162bbf08d0457",
   "items": {
     "skill:packages/core/skills/typed-grid-areas/SKILL.md": {
-      "fingerprint": "54d93e72a052a5fdbf6351168856401e01333bf986648bc237d502ab0c39887f",
+      "fingerprint": "218241d425aa74e5c4fe9e2d6b356c6f2664fad1e2a154035ffe8f035cfa87ab",
       "snapshot": {
-        "REFERENCE.md": "ac54537a7be1389e0a9f8e6d649568c176d9cf5f8a94bcf12667d1d6c361bb3c",
-        "packages/core/skills/typed-grid-areas/SKILL.md": "14d20e2253242af98cd082f08f69449089bde0c75a7905facd5d381445a91803",
-        "packages/core/skills/typed-grid-areas/references/errors.md": "c79976fb8f3eca723e5969093565ba4e0cf2783ecfc3b0a63db5b4d079240a52",
+        "REFERENCE.md": "e4739ebd9cd922b5efa1b937190a8dc33dca64b15771d24c36490ad5d5c8080f",
+        "packages/core/skills/typed-grid-areas/SKILL.md": "6e7ea1a03bff7f05af38482656e2d72c7690fabe01c0842594f4a703ac23ca75",
+        "packages/core/skills/typed-grid-areas/references/errors.md": "e442e110ef38bcbbb8844dc3100a0d659a06af0bcb33d8fefda1daafd8ed7a96",
         "packages/core/skills/typed-grid-areas/references/examples.md": "ba314316b8b9521630d7dce6e79225097eff49fdac93ea36299476e53369a733",
-        "packages/core/src/adapter/slotCheck.ts": "2874374a25c038e3a1b142010410d030155f03f4b699e64cdb7d33a9d5b1eafe",
+        "packages/core/src/adapter/slotCheck.ts": "51ed3cabde447005fb02cc130ce805de9bf9aa10462c7b322abbeb59a9a94106",
         "packages/core/src/engine/cells.ts": "585a1174441065edf99620cc7498ef86cbc2adb632e83c5bae04de0dd7ba50a7",
-        "packages/core/src/engine/derive.ts": "e4acadca1796ef8115cd7532333880e25fccb6f3d856f2a430361931f0365e00",
-        "packages/core/src/engine/rules.ts": "4d11dc599b95922e1e1506fd992d60c8df4b8ab9b85964232267ab6ea65c9b4c",
-        "packages/core/src/validateGridConfig.ts": "21e93e663a3e80896831419147d2efc0e4c7fcd81381c49fc83f8e31848f621b"
+        "packages/core/src/engine/derive.ts": "8748c3e7b3b05084e71e0e856b575519c84b3a9237cab715b9464b2c06fd33e7",
+        "packages/core/src/engine/rules.ts": "9d738a976f897e12eb036642c22c2809f8e3ca14d429e83f43d79de26982d09e",
+        "packages/core/src/sizeQueryProblem.ts": "475d640b4105b552665c8b915411451e49d954ec9940711a79e59bb98c211609",
+        "packages/core/src/validateGridConfig.ts": "3416a207530a0bb6236f6af81cb1d7adc32583526bac8984a26112647cc4c018"
       },
-      "head": "c36270e6b4ec4ad31adb0e5cdc3c35a179c7d9b7",
+      "head": "29fa464e7731a4939e753846d04732abdb8add2e",
       "outcome": "updated",
-      "reason": "Added a trap to SKILL.md step 7 and a note in examples.md: an override inherits no tracks, so without columns it emits grid-template-columns: none and auto tracks stretch. The PreferenceCard example's tagless override now sets its columns; REFERENCE.md and acceptance designs.ts carry the same fix.",
+      "reason": "Added size queries: SKILL.md gained a Size queries section, vocabulary and precedence; errors.md gained the new type errors and warnings; sizeQueryProblem.ts is a new source. Other changes add no guidance beyond that and REFERENCE.md.",
       "evidence": [
-        "Changed: REFERENCE.md, packages/core/skills/typed-grid-areas/SKILL.md, packages/core/skills/typed-grid-areas/references/examples.md at c36270e6b4ec4ad31adb0e5cdc3c35a179c7d9b7"
+        "Changed: REFERENCE.md, packages/core/skills/typed-grid-areas/SKILL.md, packages/core/skills/typed-grid-areas/references/errors.md, packages/core/src/adapter/slotCheck.ts, packages/core/src/engine/derive.ts, packages/core/src/engine/rules.ts, packages/core/src/sizeQueryProblem.ts, packages/core/src/validateGridConfig.ts at 29fa464e7731a4939e753846d04732abdb8add2e"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "ef81ce7a91afc58f448d3852d30a000392abf885a8ce26b2d5b89f340db2d363",
+      "fingerprint": "6a6e2ff792a92db2cc38733e5624004775f943f0be68b36bfefad258b6b776b6",
       "snapshot": {
-        "REFERENCE.md": "ac54537a7be1389e0a9f8e6d649568c176d9cf5f8a94bcf12667d1d6c361bb3c",
+        "REFERENCE.md": "e4739ebd9cd922b5efa1b937190a8dc33dca64b15771d24c36490ad5d5c8080f",
         "_artifacts/domain_map.yaml": "b860380083d88b4e652a56702d349bc68a9f96981c35aedb99c1ed765b64e660",
         "_artifacts/skill_spec.md": "41ff0c605a25d062ccc4020db2b618227934dca83f636683690c6223c2b1647d",
-        "_artifacts/skill_tree.yaml": "6ba8ae5e57334ae2d62b4aba9a6e57a467a88d279b1ffc533f5ea0f6cc5ced2f",
-        "packages/core/skills/typed-grid-areas/SKILL.md": "14d20e2253242af98cd082f08f69449089bde0c75a7905facd5d381445a91803",
-        "packages/core/skills/typed-grid-areas/references/errors.md": "c79976fb8f3eca723e5969093565ba4e0cf2783ecfc3b0a63db5b4d079240a52",
+        "_artifacts/skill_tree.yaml": "eb185b7d800f8b1a29e85160add34b8516b3d4ba4b258d2c879ac31cccaeefd5",
+        "packages/core/skills/typed-grid-areas/SKILL.md": "6e7ea1a03bff7f05af38482656e2d72c7690fabe01c0842594f4a703ac23ca75",
+        "packages/core/skills/typed-grid-areas/references/errors.md": "e442e110ef38bcbbb8844dc3100a0d659a06af0bcb33d8fefda1daafd8ed7a96",
         "packages/core/skills/typed-grid-areas/references/examples.md": "ba314316b8b9521630d7dce6e79225097eff49fdac93ea36299476e53369a733",
-        "packages/core/src/adapter/slotCheck.ts": "2874374a25c038e3a1b142010410d030155f03f4b699e64cdb7d33a9d5b1eafe",
+        "packages/core/src/adapter/slotCheck.ts": "51ed3cabde447005fb02cc130ce805de9bf9aa10462c7b322abbeb59a9a94106",
         "packages/core/src/engine/cells.ts": "585a1174441065edf99620cc7498ef86cbc2adb632e83c5bae04de0dd7ba50a7",
-        "packages/core/src/engine/derive.ts": "e4acadca1796ef8115cd7532333880e25fccb6f3d856f2a430361931f0365e00",
-        "packages/core/src/engine/rules.ts": "4d11dc599b95922e1e1506fd992d60c8df4b8ab9b85964232267ab6ea65c9b4c",
-        "packages/core/src/validateGridConfig.ts": "21e93e663a3e80896831419147d2efc0e4c7fcd81381c49fc83f8e31848f621b"
+        "packages/core/src/engine/derive.ts": "8748c3e7b3b05084e71e0e856b575519c84b3a9237cab715b9464b2c06fd33e7",
+        "packages/core/src/engine/rules.ts": "9d738a976f897e12eb036642c22c2809f8e3ca14d429e83f43d79de26982d09e",
+        "packages/core/src/sizeQueryProblem.ts": "475d640b4105b552665c8b915411451e49d954ec9940711a79e59bb98c211609",
+        "packages/core/src/validateGridConfig.ts": "3416a207530a0bb6236f6af81cb1d7adc32583526bac8984a26112647cc4c018"
       },
-      "head": "c36270e6b4ec4ad31adb0e5cdc3c35a179c7d9b7",
+      "head": "29fa464e7731a4939e753846d04732abdb8add2e",
       "outcome": "updated",
-      "reason": "Added a trap to SKILL.md step 7 and a note in examples.md: an override inherits no tracks, so without columns it emits grid-template-columns: none and auto tracks stretch. The PreferenceCard example's tagless override now sets its columns; REFERENCE.md and acceptance designs.ts carry the same fix.",
+      "reason": "Added size queries: SKILL.md gained a Size queries section, vocabulary and precedence; errors.md gained the new type errors and warnings; sizeQueryProblem.ts is a new source. Other changes add no guidance beyond that and REFERENCE.md.",
       "evidence": [
-        "Changed: REFERENCE.md, packages/core/skills/typed-grid-areas/SKILL.md, packages/core/skills/typed-grid-areas/references/examples.md at c36270e6b4ec4ad31adb0e5cdc3c35a179c7d9b7"
+        "Changed: REFERENCE.md, _artifacts/skill_tree.yaml, packages/core/skills/typed-grid-areas/SKILL.md, packages/core/skills/typed-grid-areas/references/errors.md, packages/core/src/adapter/slotCheck.ts, packages/core/src/engine/derive.ts, packages/core/src/engine/rules.ts, packages/core/src/sizeQueryProblem.ts, packages/core/src/validateGridConfig.ts at 29fa464e7731a4939e753846d04732abdb8add2e"
       ]
     },
     "source:skills/typed-grid-areas/SKILL.md": {
@@ -82,39 +84,39 @@
       ]
     },
     "source:packages/acceptance/src/bundles.ts": {
-      "fingerprint": "405847e73cb43896beb673866bed1fa26d4e9be6e87d1b6ffbe95f00e1742633",
+      "fingerprint": "5a9221553b3119225744acedb50d32713fcc6d752ce72e640a0461a7713f3486",
       "snapshot": {
-        "packages/acceptance/src/bundles.ts": "a86228da9d426ceb585bb959fb7315bb0e4758d089f6044a0a5e3f24a1d7b31d"
+        "packages/acceptance/src/bundles.ts": "e6dc6fa481b8be85d6f144c584e0ac4aca9df6a6172f3abc9a5360ed684d3b10"
       },
-      "head": "09f74620d77df855ee3a680a0ae52aee1aedde3a",
-      "outcome": "no-change",
-      "reason": "Development-only checks are now written so bundlers drop them from production builds (#46). The skill's guidance is unchanged: warnings are logged in development only, production builds log nothing, and the messages are the same; the README's adapter-authoring example changed how the slot check is gated, which the skill does not cover.",
+      "head": "29fa464e7731a4939e753846d04732abdb8add2e",
+      "outcome": "updated",
+      "reason": "Added size queries: SKILL.md gained a Size queries section, vocabulary and precedence; errors.md gained the new type errors and warnings; sizeQueryProblem.ts is a new source. Other changes add no guidance beyond that and REFERENCE.md.",
       "evidence": [
-        "Changed: packages/acceptance/src/bundles.ts at 09f74620d77df855ee3a680a0ae52aee1aedde3a"
+        "Changed: packages/acceptance/src/bundles.ts at 29fa464e7731a4939e753846d04732abdb8add2e"
       ]
     },
     "source:packages/angular/src/directives.ts": {
-      "fingerprint": "a0016a3a0bb7e6442646b8f626d2a19e09e8a67d221bd5b80a90dcf62f0aebc5",
+      "fingerprint": "cc1204606bbe9e5b0e96cf30e994393b55a00d539195f7ef0cfd740ae9d73328",
       "snapshot": {
-        "packages/angular/src/directives.ts": "db925b694dfe337eeba598c5648289c8b9e4963cac6cb2b0c15fd63438cccf45"
+        "packages/angular/src/directives.ts": "a6a77bff10f749e76813c5e8221abf05fc7e996148d418b04754c7c5e6d9ff80"
       },
-      "head": "09f74620d77df855ee3a680a0ae52aee1aedde3a",
-      "outcome": "no-change",
-      "reason": "Development-only checks are now written so bundlers drop them from production builds (#46). The skill's guidance is unchanged: warnings are logged in development only, production builds log nothing, and the messages are the same; the README's adapter-authoring example changed how the slot check is gated, which the skill does not cover.",
+      "head": "29fa464e7731a4939e753846d04732abdb8add2e",
+      "outcome": "updated",
+      "reason": "Added size queries: SKILL.md gained a Size queries section, vocabulary and precedence; errors.md gained the new type errors and warnings; sizeQueryProblem.ts is a new source. Other changes add no guidance beyond that and REFERENCE.md.",
       "evidence": [
-        "Changed: packages/angular/src/directives.ts at 09f74620d77df855ee3a680a0ae52aee1aedde3a"
+        "Changed: packages/angular/src/directives.ts at 29fa464e7731a4939e753846d04732abdb8add2e"
       ]
     },
     "source:packages/core/src/defineLayout.ts": {
-      "fingerprint": "451d7275311b6616c0e49e5d37298b0b11fb2eaee4489b526ae29aac65ef7b95",
+      "fingerprint": "4fe3aed31d6962b65558d2bd35088b09ea45480544e4ad0193d6313153b31c81",
       "snapshot": {
-        "packages/core/src/defineLayout.ts": "fdf598b80d69dab036e529e9c9a7ce2ca6a6f86348e5ed5ef3e9d8845d989dff"
+        "packages/core/src/defineLayout.ts": "75a269ec3d076d8ab62535e425750dfcd4575ffb06b6be2d5ccd74b2ef41b6e6"
       },
-      "head": "d76f5e0e99a6f87e20d2bc1739cd76513967ce1a",
+      "head": "29fa464e7731a4939e753846d04732abdb8add2e",
       "outcome": "updated",
-      "reason": "Breakpoints section and errors reference now state one unit per definition (named sizes are rem), the allowed units and why, and document _unsupportedBreakpoint, _mixedBreakpointUnits and the matching development warnings; px-threshold advice rewritten to put the whole definition in px",
+      "reason": "Added size queries: SKILL.md gained a Size queries section, vocabulary and precedence; errors.md gained the new type errors and warnings; sizeQueryProblem.ts is a new source. Other changes add no guidance beyond that and REFERENCE.md.",
       "evidence": [
-        "Changed: packages/core/src/defineLayout.ts at d76f5e0e99a6f87e20d2bc1739cd76513967ce1a"
+        "Changed: packages/core/src/defineLayout.ts at 29fa464e7731a4939e753846d04732abdb8add2e"
       ]
     },
     "source:packages/core/src/isDevelopment.ts": {
@@ -262,15 +264,15 @@
       ]
     },
     "source:GLOSSARY.md": {
-      "fingerprint": "ed229e9c831a72c3b41c55a830e26d7cdf999a76b4270c5804b74bd445990e12",
+      "fingerprint": "2c3766390e02e00351d96866ef263fd0f43e5488333b4d328dde2987edbf88b4",
       "snapshot": {
-        "GLOSSARY.md": "ec8d6ab74de4a54fef0b8b7fc6dca7542bf94f9bb57b37003d6e52dfc8e696b1"
+        "GLOSSARY.md": "d4f25c4982b40dd2a5f3a4d4e7e9c7ff06ce05daf9dc78e1893f395a90266773"
       },
-      "head": "2fc7ec84808cbebf1c8d5199246f58c5c3e0bbd1",
-      "outcome": "no-change",
-      "reason": "GLOSSARY.md adds Definition, narrows Grid to a rendered instance, and adds Server-only grid and Precompiled definition for features planned in #47 and #48; the skill already uses 'definition' for what defineLayout returns, and its guidance on writing, converting and debugging layouts is unaffected",
+      "head": "29fa464e7731a4939e753846d04732abdb8add2e",
+      "outcome": "updated",
+      "reason": "Added size queries: SKILL.md gained a Size queries section, vocabulary and precedence; errors.md gained the new type errors and warnings; sizeQueryProblem.ts is a new source. Other changes add no guidance beyond that and REFERENCE.md.",
       "evidence": [
-        "Changed: GLOSSARY.md at 2fc7ec84808cbebf1c8d5199246f58c5c3e0bbd1"
+        "Changed: GLOSSARY.md at 29fa464e7731a4939e753846d04732abdb8add2e"
       ]
     },
     "source:packages/acceptance/src/designs.ts": {
@@ -310,15 +312,15 @@
       ]
     },
     "source:README.md": {
-      "fingerprint": "f7278ba64fb4745056886dee8b17cdc155abad75e10286305e57fc16b5ccbe0f",
+      "fingerprint": "7fae055fd089ece1fd77fc6c8f222352c55a33ca989678c411ecbb3b71403803",
       "snapshot": {
-        "README.md": "9c55b217dc8dcb9f80ac955d9510cde31a78674b1ab23bb23dee924d865890f4"
+        "README.md": "703f23a4c84cdc6f7d254ea6c3e9f0882c4da3b1c2a45dad19811b48fbf500ca"
       },
-      "head": "0d885fd948d63fa745101189a9696d07f89c9b79",
-      "outcome": "no-change",
-      "reason": "The README's grid template areas picture now links its live version on the docs site, and two Learn more items each fit on one line; the skill relies on REFERENCE.md, which is unchanged, so its guidance still holds.",
+      "head": "29fa464e7731a4939e753846d04732abdb8add2e",
+      "outcome": "updated",
+      "reason": "Added size queries: SKILL.md gained a Size queries section, vocabulary and precedence; errors.md gained the new type errors and warnings; sizeQueryProblem.ts is a new source. Other changes add no guidance beyond that and REFERENCE.md.",
       "evidence": [
-        "README.md; REFERENCE.md unchanged"
+        "Changed: README.md at 29fa464e7731a4939e753846d04732abdb8add2e"
       ]
     },
     "source:packages/angular/finish-dist.ts": {
@@ -346,15 +348,15 @@
       ]
     },
     "source:packages/core/src/index.ts": {
-      "fingerprint": "c1fb9d207a77e4e549dbe322ea6a7f953dd20a8fe81dda490d9ca3deb63a55b2",
+      "fingerprint": "e60bb6a44af068be43ecc8fc9c4aa200a21985dececef0fe9f376b6c6c9b0b3f",
       "snapshot": {
-        "packages/core/src/index.ts": "f4889c8aed8240361fbcc161e27f9f7f27a20910bd674197c7adc80c3cec9db2"
+        "packages/core/src/index.ts": "5a189a38099d10cd45fc908f1be5b3fa6127809ed93ee2dca0b2b2645887dff1"
       },
-      "head": "d76f5e0e99a6f87e20d2bc1739cd76513967ce1a",
+      "head": "29fa464e7731a4939e753846d04732abdb8add2e",
       "outcome": "updated",
-      "reason": "Breakpoints section and errors reference now state one unit per definition (named sizes are rem), the allowed units and why, and document _unsupportedBreakpoint, _mixedBreakpointUnits and the matching development warnings; px-threshold advice rewritten to put the whole definition in px",
+      "reason": "Added size queries: SKILL.md gained a Size queries section, vocabulary and precedence; errors.md gained the new type errors and warnings; sizeQueryProblem.ts is a new source. Other changes add no guidance beyond that and REFERENCE.md.",
       "evidence": [
-        "Changed: packages/core/src/index.ts at d76f5e0e99a6f87e20d2bc1739cd76513967ce1a"
+        "Changed: packages/core/src/index.ts at 29fa464e7731a4939e753846d04732abdb8add2e"
       ]
     },
     "source:packages/core/src/template/breakpointTypes.ts": {
@@ -370,27 +372,27 @@
       ]
     },
     "source:packages/core/src/types.ts": {
-      "fingerprint": "492c5c30c5b66875cd5308324f12c17b8e25899492425aa8d9c99c69353000c5",
+      "fingerprint": "03398a0e29f229ffd2d8880e32073b4de349714e9dd576888a5af39bb44afd1f",
       "snapshot": {
-        "packages/core/src/types.ts": "0e6d4f2a8ec3756c85d3c11b32f3c8ff592fec2648907b52693657678e9a7589"
+        "packages/core/src/types.ts": "8a6bbc6655527d93e17f274e810775c925933e0538539569f602097b5dcfe4a2"
       },
-      "head": "d76f5e0e99a6f87e20d2bc1739cd76513967ce1a",
+      "head": "29fa464e7731a4939e753846d04732abdb8add2e",
       "outcome": "updated",
-      "reason": "Breakpoints section and errors reference now state one unit per definition (named sizes are rem), the allowed units and why, and document _unsupportedBreakpoint, _mixedBreakpointUnits and the matching development warnings; px-threshold advice rewritten to put the whole definition in px",
+      "reason": "Added size queries: SKILL.md gained a Size queries section, vocabulary and precedence; errors.md gained the new type errors and warnings; sizeQueryProblem.ts is a new source. Other changes add no guidance beyond that and REFERENCE.md.",
       "evidence": [
-        "Changed: packages/core/src/types.ts at d76f5e0e99a6f87e20d2bc1739cd76513967ce1a"
+        "Changed: packages/core/src/types.ts at 29fa464e7731a4939e753846d04732abdb8add2e"
       ]
     },
     "source:packages/core/src/test-utils/mountGrid.ts": {
-      "fingerprint": "92f40df22bec2e7b8d0a7ec540fadf0b0cb7f621c3faa469a251b5e4d4c6d494",
+      "fingerprint": "aa13e87b4313b4929c723786d5433ae6a81cde24bc9559e98a86157d0a4e0e11",
       "snapshot": {
-        "packages/core/src/test-utils/mountGrid.ts": "1d255503257fb4e70ed5c6fc5f4f60b7d5a23c73b7a8afbe5bb526b6956db684"
+        "packages/core/src/test-utils/mountGrid.ts": "ad9a426e4bd41a42b4485bd6c9029530dc44367744fd76de42a305126ee1d69f"
       },
-      "head": "da086056340ffff130810888226356ae4eea61f5",
-      "outcome": "no-change",
-      "reason": "Test-only change: layout specs and their mount helper moved from the React adapter into the core. No shipped code or skill guidance changed.",
+      "head": "29fa464e7731a4939e753846d04732abdb8add2e",
+      "outcome": "updated",
+      "reason": "Added size queries: SKILL.md gained a Size queries section, vocabulary and precedence; errors.md gained the new type errors and warnings; sizeQueryProblem.ts is a new source. Other changes add no guidance beyond that and REFERENCE.md.",
       "evidence": [
-        "Changed: packages/core/src/test-utils/mountGrid.ts at da086056340ffff130810888226356ae4eea61f5"
+        "Changed: packages/core/src/test-utils/mountGrid.ts at 29fa464e7731a4939e753846d04732abdb8add2e"
       ]
     },
     "source:packages/react/src/test-utils/mountGrid.tsx": {
@@ -403,6 +405,78 @@
       "reason": "Test-only change: layout specs and their mount helper moved from the React adapter into the core. No shipped code or skill guidance changed.",
       "evidence": [
         "Changed: packages/react/src/test-utils/mountGrid.tsx at da086056340ffff130810888226356ae4eea61f5"
+      ]
+    },
+    "source:packages/core/src/adapter/gridMarkup.ts": {
+      "fingerprint": "f5739afb326671606595ad6c7c2bb95fdbfca9af42eebee1daa7458aa5a80800",
+      "snapshot": {
+        "packages/core/src/adapter/gridMarkup.ts": "660a0defd6727f47e1673084e37e3208ec947caf1fa9f96ac77ab082308e897d"
+      },
+      "head": "29fa464e7731a4939e753846d04732abdb8add2e",
+      "outcome": "updated",
+      "reason": "Added size queries: SKILL.md gained a Size queries section, vocabulary and precedence; errors.md gained the new type errors and warnings; sizeQueryProblem.ts is a new source. Other changes add no guidance beyond that and REFERENCE.md.",
+      "evidence": [
+        "Changed: packages/core/src/adapter/gridMarkup.ts at 29fa464e7731a4939e753846d04732abdb8add2e"
+      ]
+    },
+    "source:packages/core/src/engine/hiding.ts": {
+      "fingerprint": "91b0f3158bcb3ec8e7a1a9327ad1ec91b63312ed9ab04cc76830ab26019f3f6f",
+      "snapshot": {
+        "packages/core/src/engine/hiding.ts": "468ca3a977727141656c4acd7fb670d1fe6a2e8c9bc4e08f848e9cd1d0a139f8"
+      },
+      "head": "29fa464e7731a4939e753846d04732abdb8add2e",
+      "outcome": "updated",
+      "reason": "Added size queries: SKILL.md gained a Size queries section, vocabulary and precedence; errors.md gained the new type errors and warnings; sizeQueryProblem.ts is a new source. Other changes add no guidance beyond that and REFERENCE.md.",
+      "evidence": [
+        "Changed: packages/core/src/engine/hiding.ts at 29fa464e7731a4939e753846d04732abdb8add2e"
+      ]
+    },
+    "source:packages/core/src/generateCss.ts": {
+      "fingerprint": "5520850ce721348f560a0a90866c52379c0c547619624e65da5a7cebee8ecf09",
+      "snapshot": {
+        "packages/core/src/generateCss.ts": "73e99358d7f777a24f604c66092f35e9e86f774f62ffceb8b96f7c2e96e7896e"
+      },
+      "head": "29fa464e7731a4939e753846d04732abdb8add2e",
+      "outcome": "updated",
+      "reason": "Added size queries: SKILL.md gained a Size queries section, vocabulary and precedence; errors.md gained the new type errors and warnings; sizeQueryProblem.ts is a new source. Other changes add no guidance beyond that and REFERENCE.md.",
+      "evidence": [
+        "Changed: packages/core/src/generateCss.ts at 29fa464e7731a4939e753846d04732abdb8add2e"
+      ]
+    },
+    "source:packages/core/src/markup.ts": {
+      "fingerprint": "bd8cf6efcdb4ca7c30c0dc4ef07b8775ac14fd4e0f89a5a240a76ae3cec1f4f3",
+      "snapshot": {
+        "packages/core/src/markup.ts": "7957089637ca0b2a1cb27341ae6773617eef5974f2f58e621d7d7cd309f33c1e"
+      },
+      "head": "29fa464e7731a4939e753846d04732abdb8add2e",
+      "outcome": "updated",
+      "reason": "Added size queries: SKILL.md gained a Size queries section, vocabulary and precedence; errors.md gained the new type errors and warnings; sizeQueryProblem.ts is a new source. Other changes add no guidance beyond that and REFERENCE.md.",
+      "evidence": [
+        "Changed: packages/core/src/markup.ts at 29fa464e7731a4939e753846d04732abdb8add2e"
+      ]
+    },
+    "source:packages/core/src/template/sizeQueryTypes.ts": {
+      "fingerprint": "b161c18c1a091ae224718c667b07e26bcf5c09b823d3a37c0984bbb141ce7c49",
+      "snapshot": {
+        "packages/core/src/template/sizeQueryTypes.ts": "c10ac5e1a78a63ca884c3a506e89c7a06dbadf967b5e9eae2b77e1e8e99db4cd"
+      },
+      "head": "29fa464e7731a4939e753846d04732abdb8add2e",
+      "outcome": "updated",
+      "reason": "Added size queries: SKILL.md gained a Size queries section, vocabulary and precedence; errors.md gained the new type errors and warnings; sizeQueryProblem.ts is a new source. Other changes add no guidance beyond that and REFERENCE.md.",
+      "evidence": [
+        "Changed: packages/core/src/template/sizeQueryTypes.ts at 29fa464e7731a4939e753846d04732abdb8add2e"
+      ]
+    },
+    "source:packages/core/src/template/templateTypes.ts": {
+      "fingerprint": "f6a69f82622150a74f04f5872456ceca0e75e9a91d88fde9c32ee7f7b832e65f",
+      "snapshot": {
+        "packages/core/src/template/templateTypes.ts": "b7b13abd39ec0d8593aa5fdecc8c8aab3f4d5b6215da3102b76150dd6c280927"
+      },
+      "head": "29fa464e7731a4939e753846d04732abdb8add2e",
+      "outcome": "updated",
+      "reason": "Added size queries: SKILL.md gained a Size queries section, vocabulary and precedence; errors.md gained the new type errors and warnings; sizeQueryProblem.ts is a new source. Other changes add no guidance beyond that and REFERENCE.md.",
+      "evidence": [
+        "Changed: packages/core/src/template/templateTypes.ts at 29fa464e7731a4939e753846d04732abdb8add2e"
       ]
     }
   }
