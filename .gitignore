@@ -4,3 +4,8 @@ coverage/
 *.log
 .DS_Store
 .vitest/
+
+# Copied in by each package's prepack. They must stay: npm reads README.md again after packing.
+packages/*/README.md
+packages/*/REFERENCE.md
+packages/*/LICENSE
