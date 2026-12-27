@@ -25,6 +25,7 @@ export const referenceSections = {
   optionalAreas: { package: core, heading: "Optional areas and derived layouts" },
   overrides: { package: core, heading: "Overrides: `when` and `unless`" },
   breakpoints: { package: core, heading: "Breakpoints" },
+  sizeQueries: { package: core, heading: "Size queries: height and aspect ratio" },
   layers: { package: core, heading: "Layers: `base+layer`" },
   tgaOver: { package: core, heading: "Restyling layered content: `--tga-over`" },
   withoutFramework: { package: core, heading: "Without React: `typed-grid-areas/adapter`" },

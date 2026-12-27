@@ -1,5 +1,5 @@
 import { gridId } from "./engine/gridId.ts";
-import { HideRule, toHideRules } from "./engine/hiding.ts";
+import { ContainerRange, HideRule, toHideRules } from "./engine/hiding.ts";
 import { parseCell } from "./engine/cells.ts";
 import { Placement, placeAreas } from "./engine/placement.ts";
 import { Arrangement, Condition, Rule, toRules } from "./engine/rules.ts";
@@ -55,7 +55,7 @@ function conditionSelector(scope: string, condition: Condition): string {
 
 /**
  * What every rule of one definition is scoped to: the grid container's id
- * attribute, and the name of its size container for breakpoints.
+ * attribute, and the name of its size container.
  */
 type Scope = {
   grid: string;
@@ -64,10 +64,18 @@ type Scope = {
 
 /**
  * Wraps CSS in a query on the grid's own size container, for the width
- * range [from, until). Either end may be open.
+ * range [from, until) (either end may be open), while every query in
+ * `matching` holds and none in `failing` does.
  */
-function inWidthRange(css: string, scope: Scope, from?: string, until?: string): string {
+function inContainer(
+  css: string,
+  scope: Scope,
+  { from, until, matching = [], failing = [] }: ContainerRange,
+): string {
+  // Parenthesised, so a query's own `or` stays within it.
   const parts = [
+    ...matching.map(query => `(${query})`),
+    ...failing.map(query => `(not (${query}))`),
     ...(from === undefined ? [] : [`(min-width: ${from})`]),
     ...(until === undefined ? [] : [`(not (min-width: ${until}))`]),
   ];
@@ -207,22 +215,25 @@ function ruleToCss(scope: Scope, rule: Rule, earlier: ReadonlyArray<Rule>): stri
     }
   }
 
-  return inWidthRange(lines.join("\n"), scope, rule.minWidth);
+  return inContainer(lines.join("\n"), scope, {
+    from: rule.minWidth,
+    matching: rule.query === undefined ? [] : [rule.query],
+  });
 }
 
-function hideRuleToCss(scope: Scope, { area, condition, except, from, until }: HideRule): string {
+function hideRuleToCss(scope: Scope, { area, condition, except, ...range }: HideRule): string {
   const notShown = except.map(showing => `:not(${conditionCompound(showing)})`).join("");
   const slot = `:where(${scope.grid}${conditionCompound(condition)}${notShown}) > :where(${areaSelector(area)})`;
   // Important, so a consumer's own `display` on the slot can't bring it back (ADR 0003).
-  return inWidthRange(`${slot} { display: none !important; }`, scope, from, until);
+  return inContainer(`${slot} { display: none !important; }`, scope, range);
 }
 
 /**
  * Generates the CSS for a grid definition.
  *
  * The CSS depends only on the definition and is scoped to grid containers
- * carrying `data-grid-id="${gridId(config)}"` (breakpoints to the size
- * container named `sizeContainerName(gridId(config))`), so every instance of
+ * carrying `data-grid-id="${gridId(config)}"` (breakpoints and size
+ * queries to the size container named `sizeContainerName(gridId(config))`), so every instance of
  * a definition shares it and it only needs emitting once.
  *
  * @param config - Grid definition from defineLayout()

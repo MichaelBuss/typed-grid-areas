@@ -226,7 +226,7 @@ globalThis.app = [
     [
       ...VALIDATION_MESSAGES,
       ...SLOT_CHECK_MESSAGES,
-      "a grid with breakpoints needs its own size container",
+      "a grid with breakpoints or size queries needs its own size",
     ],
     {
       external: ["@angular/core", "@angular/common", "rxjs"],

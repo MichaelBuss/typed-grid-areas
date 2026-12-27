@@ -6,6 +6,7 @@ sources:
   - src/engine/cells.ts
   - src/engine/rules.ts
   - src/validateGridConfig.ts
+  - src/sizeQueryProblem.ts
   - src/adapter/slotCheck.ts
   - MichaelBuss/typed-grid-areas:REFERENCE.md
 ---
@@ -21,10 +22,11 @@ Use these terms, in code comments and in what you tell the user:
 - **Grid**: one layout surface, one `defineLayout({ areas, layouts })`.
 - **Area**: a named region that exactly one slot fills. **Optional area**: declared with a trailing `?` (`"icon?"`), named without it everywhere else; its slot may be absent. Every other area is required.
 - **Slot**: the rendered element that fills an area, present or absent. A slot is always a direct child of its grid.
-- **Layout**: one arrangement of the areas (`template`, `rows`, `columns`, `align`), with optional `breakpoints`. An area a layout leaves out is hidden while it applies.
+- **Layout**: one arrangement of the areas (`template`, `rows`, `columns`, `align`), with optional `breakpoints` and `sizeQueries`. An area a layout leaves out is hidden while it applies.
 - **Base layout**: the layout without a condition, which applies when no other layout's condition matches. **Override**: a layout with a **condition** (`when`: areas that must be present, `unless`: areas that must be absent). Areas a condition doesn't name don't affect it.
 - **Derived layout**: what the library makes of an authored layout when some optional areas are absent, by leaving them out.
 - **Breakpoint**: a width at which a layout switches arrangement, measured against the space the grid itself is given.
+- **Size query**: a named rule on the grid's height or aspect ratio at which a layout switches arrangement.
 - **Layer**: an area drawn over cells another area owns, written `base+layer` in a cell.
 - **Nested grid**: a grid that is the slot of an area in another grid.
 - **Adapter**: the package that renders grids in one UI framework (`@typed-grid-areas/react`, `/vue`, `/svelte`, `/solid`, `/preact`, `/angular`, `/lit`, `/octane`).
@@ -33,7 +35,7 @@ Use these terms, in code comments and in what you tell the user:
 
 - **Writing or changing a layout**: [Write a layout](#write-a-layout). For a change, start at the first step it touches and walk again from step 6.
 - **Converting** a layout built from hand-written `:has()` classes, class toggles or layout JavaScript: [Convert a layout](#convert-a-layout).
-- **Responsive or layered designs**: [Write a layout](#write-a-layout), with [Breakpoints](#breakpoints) and [Layers](#layers) open beside it.
+- **Responsive or layered designs**: [Write a layout](#write-a-layout), with [Breakpoints](#breakpoints), [Size queries](#size-queries) and [Layers](#layers) open beside it.
 - **Debugging** a type error, a development warning or a layout that lands wrong: [Debug](#debug).
 
 Worked examples of the whole process, a nested card and a layered ID card, are in [references/examples.md](references/examples.md). Read them before your first definition.
@@ -52,9 +54,9 @@ Worked examples of the whole process, a nested card and a layered ID card, are i
 
    _Done when_ each grid has a base layout whose template places every area, and every track list has one track per template row or column.
 
-5. **Add the wider arrangements as breakpoints.** Each breakpoint key gets a complete arrangement of its own: `template`, `rows`, `columns` and `align` are never inherited from the layout. _Done when_ every wider arrangement in the design is a breakpoint with its own template and tracks.
+5. **Add the wider arrangements as breakpoints**, and any that depend on height or shape as [size queries](#size-queries). Each breakpoint key gets a complete arrangement of its own: `template`, `rows`, `columns` and `align` are never inherited from the layout. _Done when_ every wider arrangement in the design is a breakpoint with its own template and tracks.
 
-6. **Walk the derived layouts.** For every combination of absent optional areas, in every arrangement (the base and each breakpoint), apply the [derivation rules](#derivation-rules) and write the derived layout's template down. Then check every present slot's box in it against the design: which cells the slot covers, with its alignment. An area the design puts in a corner of another must cover a corner of that area's cells and less than all of them, so watch for a layer that grows to the host's full width or height once a neighbouring track is dropped. Mark each one _as designed_ or _wrong_. _Done when_ every combination of every arrangement of every layout, overrides included, has a derived layout and a mark: for a grid with three optional areas and one breakpoint, the base layout alone has 8 × 2 = 16.
+6. **Walk the derived layouts.** For every combination of absent optional areas, in every arrangement (the base, each breakpoint and each size query), apply the [derivation rules](#derivation-rules) and write the derived layout's template down. Then check every present slot's box in it against the design: which cells the slot covers, with its alignment. An area the design puts in a corner of another must cover a corner of that area's cells and less than all of them, so watch for a layer that grows to the host's full width or height once a neighbouring track is dropped. Mark each one _as designed_ or _wrong_. _Done when_ every combination of every arrangement of every layout, overrides included, has a derived layout and a mark: for a grid with three optional areas and one breakpoint, the base layout alone has 8 × 2 = 16.
 
 7. **Write an override for each _wrong_ case, and only those.** Its condition names just the areas that decide the case (`unless: ["cardTag"]`, or `when: ["cardTag"], unless: ["icon"]`), and it is declared after the layout it replaces. When most cases come out _wrong_ and a few share one arrangement, swap the roles: draw the arrangement most combinations share as the base layout, and make the few the override. Two traps:
    - An override replaces every arrangement of the earlier layout, its breakpoints included: an override without `breakpoints` applies at every width. Give it its own breakpoints when it should still change with width.
@@ -122,7 +124,7 @@ The fill order is a convention. When a different neighbour should grow, or the r
 
 - A layout applies when every `when` area is present and every `unless` area is absent. Name only the areas that decide the case; areas left unnamed keep being derived.
 - The last applicable layout wins, however many areas each one names, so declare the base layout first and narrower overrides after the ones they refine.
-- A breakpoint arrangement beats its own layout's base arrangement; a later layout beats an earlier layout's breakpoints.
+- A breakpoint arrangement beats its own layout's base arrangement, and a size query beats both; a later layout beats all of an earlier layout's.
 - Every layout sets all tracks, placement and alignment while it applies: nothing leaks in from a layout it beats.
 - Leave a required area out of a template to hide it at that width or in that case (`display: none !important`, which the slot's own `display` can't undo). Its slot is still rendered.
 
@@ -159,6 +161,36 @@ defineLayout({
 - **They measure the space the grid itself is given**, never the viewport or a container above it. Choose each threshold from the width of the area the grid fills, the grid's own padding and border included: a nested grid switches at a wider card width than a flat one, because it measures only its own area. A design spec that gives the switch as a card width needs translating to the nested grid's own width.
 - **Size containment.** A grid with breakpoints renders inside its own size container (a wrapper element with `container-type: inline-size`), so it can't size to its content: in an `auto` or `min-content` track of an outer grid it collapses to zero width. Give its area a `1fr` or `minmax(0, 1fr)` track, or a fixed one.
 - Grids without breakpoints get no wrapper and are no size container.
+
+## Size queries
+
+Use one when the design switches on the grid's height or aspect ratio (a short, landscape window). Don't write a media query outside the library for it.
+
+```ts
+import { defineLayout } from "typed-grid-areas";
+
+defineLayout({
+  areas: ["stage", "chrome"],
+  sizeQueries: { landscapeCompact: "(max-height: 500px) and (min-aspect-ratio: 3/2)" },
+  layouts: [
+    {
+      template: "stage / chrome",
+      sizeQueries: {
+        landscapeCompact: {
+          template: "chrome stage",
+          rows: "minmax(0, 1fr)",
+          columns: "11rem minmax(0, 1fr)",
+        },
+      },
+    },
+  ],
+});
+```
+
+- **Declare the text once**, by name; layouts refer to the name. Terms are `(feature: value)` joined by `and` or `or`; features are `width`, `height`, `inline-size`, `block-size`, `aspect-ratio` (each also `min-`/`max-`) and `orientation`.
+- **Order.** A matching size query beats every breakpoint of its layout. When several match, the one written last in the layout wins.
+- **A definite height is required.** The grid's wrapper becomes a `size` container, which gets no height from its content. Its parent must have a height (`h-dvh`, a `1fr` track, a stretched flex child). Otherwise it is zero tall, and development warns.
+- Each arrangement is complete, like a breakpoint's. Derived layouts get it too. An override needs its own `sizeQueries`.
 
 ## Layers
 

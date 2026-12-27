@@ -295,6 +295,61 @@ but in an `auto` or `min-content` track of a parent grid it collapses to zero
 width. A nested grid with breakpoints also switches at a wider outer width
 than a flat one would, since it measures only its own area.
 
+## Size queries: height and aspect ratio
+
+A breakpoint only measures width. To switch on the grid's **height** or
+**aspect ratio**, declare named **size queries** and give a layout an
+arrangement per name:
+
+```ts
+defineLayout({
+  areas: ["close", "stage", "chrome"],
+  sizeQueries: {
+    landscapeCompact: "(max-height: 500px) and (min-aspect-ratio: 3/2)",
+  },
+  layouts: [
+    {
+      template: "close / stage / chrome",
+      sizeQueries: {
+        landscapeCompact: {
+          template: "chrome stage",
+          rows: "minmax(0, 1fr)",
+          columns: "11rem 1fr",
+        },
+      },
+    },
+  ],
+});
+```
+
+**The grid's parent needs a definite height.** With `sizeQueries`, the
+grid's size container has `container-type: size`, `height: 100%` and
+`grid-template-rows: minmax(0, 1fr)`, so it gets no height from the grid's
+content, and tall content doesn't make the grid grow past it. With no height
+from outside, the grid is zero pixels tall, and its content spills out over
+what comes after it. In development, in the browser, a grid warns once when
+that happens. A server-only or precompiled grid can't measure, so it gets no
+warning. The container still takes its width from outside too, as with
+breakpoints.
+
+- **Query text** is a container query: `(feature: value)` terms joined by
+  `and` or `or` (use parentheses to mix them). The features are `width`,
+  `height`, `inline-size`, `block-size` and `aspect-ratio`, each also with
+  `min-` and `max-`, and `orientation`. The types report a wrong feature name
+  or an unbalanced parenthesis; a bad value (`500pz`) is a development
+  warning.
+- **Names** used in a layout must be declared, or it's a type error. A layout
+  can't write query text itself.
+- **Order.** A matching size query beats every breakpoint of its layout.
+  When several match, the one written last in the layout wins. A later layout
+  still beats an earlier one.
+- A size query arrangement is complete, like a breakpoint's: `template`,
+  `rows`, `columns` and `align`, none inherited. It can leave areas out to
+  hide them. Derived layouts get it too, and an override's size queries apply
+  only while its condition holds.
+- **Measures the grid's own space**, like a breakpoint. Breakpoints keep
+  working next to size queries.
+
 ## Layers: `base+layer`
 
 A cell written `base+layer` (or `base+layer+layer…`) is owned by `base` as
@@ -450,7 +505,7 @@ function Example() {
   `data-grid-id`, which the generated CSS gives `display: grid` (layered, so
   your own class can change it), taking `className`, `style`, `ref`,
   `children` and any other `div` props. When the definition has breakpoints
-  the grid sits inside its own size container (a wrapper `div`); your props
+  or size queries the grid sits inside its own size container (a wrapper `div`); your props
   still go on the grid itself.
 - **`<Card.icon>`** is the slot for the `icon` area: a static component per
   area, named exactly like the area, so `<Card.iconn>` is a type error. It
@@ -520,8 +575,8 @@ function Example() {
 ```
 
 `<Card.content>` is both the `content` slot of `Card` and the root of
-`Content`. If the nested grid has breakpoints, the outer grid's area goes on
-its size container, the outermost element. Nest where the design has panels
+`Content`. If the nested grid has breakpoints or size queries, the outer grid's area
+goes on its size container, the outermost element. Nest where the design has panels
 of their own (padding, background, border): it also keeps each grid's
 optional areas, and so its CSS, small.
 
@@ -534,7 +589,8 @@ In development (`process.env.NODE_ENV === "development"`), a grid warns on
 the console when:
 
 - a required area's slot isn't rendered, or
-- it has a direct child that isn't one of its slots.
+- it has a direct child that isn't one of its slots, or
+- it has size queries and its size container has zero height.
 
 `defineLayout` also warns, once per definition, about areas and layers that
 aren't rectangles.
@@ -750,10 +806,10 @@ export class CardComponent {
   (`Card.inputt`, `Card.content.iconn`), a plain string or a grid reference
   doesn't compile. Slots must be direct children of their grid's element;
   make an optional area absent with `@if`.
-- **`tgaSizeContainer`** marks the element around a grid with breakpoints as
-  its size container (a directive can't wrap its own element). It gets the
+- **`tgaSizeContainer`** marks the element around a grid with breakpoints or
+  size queries as its size container (a directive can't wrap its own element). It gets the
   container styles, and when the grid is nested, the outer grid's
-  `data-area`. Leave it out for grids without breakpoints.
+  `data-area`. Leave it out for grids with neither.
 
 **Your own element as a slot** needs nothing extra: put `[tgaArea]` (or
 `[tgaGrid]`) on any element, including a component's host element
@@ -771,7 +827,8 @@ adding a second copy. Nothing to set up either way.
 **Development warnings.** In development mode (`isDevMode()`), in the
 browser, a grid warns on the console after every render when a required
 area's slot is missing, when it has a direct child that isn't one of its
-slots, or when it has breakpoints but its parent isn't its size container.
+slots, or when it has breakpoints or size queries but its parent isn't its
+size container.
 Production builds and server rendering log nothing.
 
 ## Rendering with Vue: `@typed-grid-areas/vue`
@@ -816,7 +873,7 @@ const Card = createGridComponent(
 
 - **`<Card>`** renders the grid, a `div` taking `class`, `style` and any other
   attribute (inside its own size container when the definition has
-  breakpoints; your attributes still go on the grid). **`<Card.input>`** is
+  breakpoints or size queries; your attributes still go on the grid). **`<Card.input>`** is
   the slot for the `input` area, a `div` marked `data-area="input"`.
   **`<Card.content>`** is both the `content` slot and the nested grid, so
   `<Card.content.icon>` is one of its slots. Leave an optional area out with
@@ -1246,8 +1303,8 @@ customElements.define("preference-card", PreferenceCard);
 
 - **`Card(content, { class, style, ref })`** renders the grid: a `div` with
   the definition's `data-grid-id`, with `content` as its slots. When the
-  definition has breakpoints the grid sits inside its own size container;
-  the options still go on the grid. Lit can't spread arbitrary attributes,
+  definition has breakpoints or size queries the grid sits inside its own size
+  container; the options still go on the grid. Lit can't spread arbitrary attributes,
   so the grid takes only `class`, `style` (text, or an object as `styleMap`
   takes it) and `ref` (as Lit's `ref` directive takes it): for other
   attributes or event listeners on the grid, use `ref`.
@@ -1399,7 +1456,7 @@ const markup = gridMarkup(cardGrid);
 
 // Per instance. Pass the outer grid's area when this grid fills one.
 const { sizeContainer, grid } = markup.elements("content");
-// sizeContainer: undefined without breakpoints; otherwise the element that
+// sizeContainer: undefined without breakpoints or size queries; otherwise the element that
 //   wraps the grid: { attributes: { "data-area": "content" }, style, styleText }
 // grid.attributes: { "data-grid-id": markup.id }, plus the outer "data-area"
 //   when there's no size container
@@ -1411,7 +1468,7 @@ insertGridStyle(document, cardGrid);
 // ...or in server-rendered <head>.
 const head = gridStyleTags([cardGrid]);
 
-// In development, after each render: what to warn about the grid's slots.
+// In development, after each render: what to warn about the grid.
 try {
   if (process.env.NODE_ENV === "development") {
     const checkSlots = createSlotCheck(cardGrid, {
@@ -1439,8 +1496,8 @@ id>">` in `<head>` (ahead of the page's other styles, reusing a tag the
   server rendered), and `gridStyleTags` renders those tags as an HTML string.
   A framework with its own way to emit a style once can key it by
   `markup.cssKey` instead.
-- **Slot check.** One check per grid instance; it reports a set of problems
-  once. `strayChildRemedy` says how your framework makes an element a slot.
+- **Slot check.** One check per grid instance; it reports a set of slot
+  problems once, and a size container with no height once. `strayChildRemedy` says how your framework makes an element a slot.
   Gate it on your framework's development flag, or read
   `process.env.NODE_ENV` as above: bundlers replace it, so production builds
   drop the check. Behind a call, such as `isDevelopment()`, they keep it.

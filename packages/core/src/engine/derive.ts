@@ -273,15 +273,17 @@ function arrangementKey({ cells, rows, columns, align }: Arrangement): string {
  * Adds the derived layouts for one authored layout.
  *
  * `rules` are the authored layout's rules (its own arrangement, then its
- * breakpoint arrangements from narrowest to widest), all with the layout's
- * condition. Each combination of the optional areas the layout uses and its
+ * breakpoint arrangements from narrowest to widest, then its size query
+ * arrangements), all with the layout's condition. Each combination of the optional areas the layout uses and its
  * condition doesn't mention gets the same rules again, derived, with the
  * absent areas added to `unless`.
  *
  * Combinations come fewest-absent first, so for any set of absent areas the
  * last matching rule is the one derived for exactly that set. A derived rule
  * that would lay the grid out exactly like the rule that already applies for
- * its combination and width isn't emitted.
+ * its combination and width isn't emitted. A size query's rule always is:
+ * queries don't nest as widths do, and it has to come after every derived
+ * width rule to keep beating them.
  */
 export function withDerivedRules(
   rules: ReadonlyArray<Rule>,
@@ -313,7 +315,7 @@ export function withDerivedRules(
       const current = [...emitted]
         .reverse()
         .find(entry => entry.level <= level && [...entry.absent].every(area => absent.has(area)));
-      if (current?.key === key) {
+      if (rule.query === undefined && current?.key === key) {
         return;
       }
       emitted.push({ absent, level, key });

@@ -4,6 +4,8 @@ import type { GridConfig } from "../types.ts";
 interface MountGridOptions<TAreaName extends string> {
   /** Width in px of the wrapper the grid is rendered into. */
   width: number;
+  /** Height in px of that wrapper; without it, the wrapper's height comes from its content. */
+  height?: number;
   /** The slots to render; every other area is left absent. */
   present: ReadonlyArray<TAreaName>;
   /** Consumer classes to put on individual slots. */
@@ -61,6 +63,7 @@ export function mountGrid<TAreaName extends string>(
   config: GridConfig<TAreaName>,
   {
     width,
+    height,
     present,
     slotClassNames,
     slotHtml,
@@ -107,7 +110,7 @@ export function mountGrid<TAreaName extends string>(
   }
 
   const wrapper = document.createElement("div");
-  setStyle(wrapper, { width });
+  setStyle(wrapper, height === undefined ? { width } : { width, height });
   wrapper.append(outermost);
 
   let root = wrapper;

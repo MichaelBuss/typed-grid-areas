@@ -84,3 +84,32 @@ describe("gridMarkup", () => {
     expect(gridMarkup(flat).slot("icon")).toEqual({ "data-area": "icon" });
   });
 });
+
+describe("gridMarkup with size queries", () => {
+  const queried = defineLayout({
+    areas: ["icon", "info"],
+    sizeQueries: { short: "(max-height: 500px)" },
+    layouts: [{ template: "info", sizeQueries: { short: { template: "icon info" } } }],
+  });
+
+  it("wraps the grid in a size container that fills its parent's height", () => {
+    const { id } = gridMarkup(queried);
+    const { sizeContainer, grid } = gridMarkup(queried).elements("content");
+
+    expect(sizeContainer?.style).toEqual({
+      containerType: "size",
+      containerName: `grid-${id}`,
+      display: "grid",
+      gridTemplateColumns: "minmax(0, 1fr)",
+      height: "100%",
+      gridTemplateRows: "minmax(0, 1fr)",
+    });
+    expect(sizeContainer?.styleText).toBe(
+      `container-type: size; container-name: grid-${id}; display: grid; ` +
+        `grid-template-columns: minmax(0, 1fr); height: 100%; ` +
+        `grid-template-rows: minmax(0, 1fr);`,
+    );
+    expect(sizeContainer?.attributes).toEqual({ "data-area": "content" });
+    expect(grid.attributes).toEqual({ "data-grid-id": id });
+  });
+});

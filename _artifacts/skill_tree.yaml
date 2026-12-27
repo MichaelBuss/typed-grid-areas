@@ -21,6 +21,7 @@ skills:
       - src/engine/cells.ts
       - src/engine/rules.ts
       - src/validateGridConfig.ts
+      - src/sizeQueryProblem.ts
       - src/adapter/slotCheck.ts
       - MichaelBuss/typed-grid-areas:REFERENCE.md
     requires: []

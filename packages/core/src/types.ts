@@ -49,6 +49,32 @@ export type ArbitraryBreakpoint = `@[${number}${BreakpointUnit}]`;
 export type BreakpointKey = ContainerBreakpoint | ArbitraryBreakpoint;
 
 /**
+ * The features a size query can ask about: a size container's, with `min-`
+ * and `max-` where CSS allows them.
+ */
+export const SIZE_FEATURES = [
+  "width",
+  "min-width",
+  "max-width",
+  "height",
+  "min-height",
+  "max-height",
+  "inline-size",
+  "min-inline-size",
+  "max-inline-size",
+  "block-size",
+  "min-block-size",
+  "max-block-size",
+  "aspect-ratio",
+  "min-aspect-ratio",
+  "max-aspect-ratio",
+  "orientation",
+] as const;
+
+/** A feature a size query can ask about. */
+export type SizeFeature = (typeof SIZE_FEATURES)[number];
+
+/**
  * The name an area declaration declares. Areas are declared by name, with a
  * `?` suffix marking an optional area: `"icon?"` declares `"icon"`.
  */
@@ -121,6 +147,8 @@ export type LayoutConfig<TAreaName extends string> = {
   align?: AreaAlignments<TAreaName>;
   /** Responsive breakpoint overrides */
   breakpoints?: Partial<Record<BreakpointKey, BreakpointLayoutConfig<TAreaName>>>;
+  /** Arrangements by size query name, applied after the breakpoints; a later one wins. */
+  sizeQueries?: Partial<Record<string, BreakpointLayoutConfig<TAreaName>>>;
 };
 
 /**
@@ -148,6 +176,8 @@ export type GridConfig<TAreaName extends string> = {
    * combination of absent optional areas.
    */
   optionalAreas?: ReadonlyArray<TAreaName>;
+  /** The size queries layouts refer to: each name's container query text. */
+  sizeQueries?: Readonly<Record<string, string>>;
   /** Layout configurations */
   layouts: Array<LayoutConfig<TAreaName>>;
 };

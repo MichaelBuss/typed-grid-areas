@@ -129,8 +129,8 @@ describe("in development", () => {
 
     await render(Uncontained);
     expect(warnings()).toEqual([
-      "typed-grid-areas: a grid with breakpoints needs its own size container as its parent " +
-        "element. Wrap the grid in an element marked tgaSizeContainer.",
+      "typed-grid-areas: a grid with breakpoints or size queries needs its own size container " +
+        "as its parent element. Wrap the grid in an element marked tgaSizeContainer.",
     ]);
   });
 });

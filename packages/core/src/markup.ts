@@ -1,7 +1,7 @@
 /**
  * What a grid's rendered elements carry so the generated CSS can find them:
  * the slots' attributes, and the grid's own size container when it has
- * breakpoints.
+ * breakpoints or size queries.
  */
 import { GridConfig, SlotProps } from "./types.ts";
 
@@ -32,10 +32,19 @@ export function sizeContainerName(id: string): string {
 }
 
 /**
- * Whether any layout in the config has breakpoints, i.e. whether the grid
- * needs its own size container.
+ * The `container-type` of the grid's own size container, or undefined when it
+ * needs none: `size` when the definition has size queries (which measure
+ * height too), else `inline-size` when any layout has breakpoints.
  */
-export function hasBreakpoints(config: GridConfig<string>): boolean {
+export function containerType(config: GridConfig<string>): "size" | "inline-size" | undefined {
+  if (Object.keys(config.sizeQueries ?? {}).length > 0) {
+    return "size";
+  }
+  return hasBreakpoints(config) ? "inline-size" : undefined;
+}
+
+/** Whether any layout in the config has breakpoints. */
+function hasBreakpoints(config: GridConfig<string>): boolean {
   return config.layouts.some(
     ({ breakpoints }) => breakpoints !== undefined && Object.keys(breakpoints).length > 0,
   );

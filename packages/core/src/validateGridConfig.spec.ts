@@ -480,3 +480,61 @@ describe("validateGridConfig", () => {
     });
   });
 });
+
+describe("validateGridConfig size queries", () => {
+  const validate = (query: string) =>
+    validateGridConfig({
+      areas: ["icon"],
+      sizeQueries: { q: query },
+      layouts: [{ cells: [["icon"]], sizeQueries: { q: { cells: [["icon"]] } } }],
+    });
+
+  it.each([
+    "(max-height: 500px)",
+    "(max-height: 500px) and (min-aspect-ratio: 3/2)",
+    "(orientation: portrait) or (aspect-ratio: 1.5) or (width: 0)",
+    "((height: 1px) or (min-width: calc(1px + (2px)))) and (max-inline-size: 9em)",
+    "(min-block-size: 50dvh)",
+    "(MAX-HEIGHT: 500PX)",
+    "(max-height: round(500px, 1px)) and (min-height: +5e2px)",
+  ])("accepts %s", query => {
+    expect(validate(query)).toEqual([]);
+  });
+
+  it.each([
+    ["(min-heigth: 500px)", 'Unknown feature "min-heigth"'],
+    ["(max-height: 500px", "Unbalanced parentheses"],
+    ["(max-height: 500px))", "Unbalanced parentheses"],
+    ["max-height: 500px", "in parentheses"],
+    ["(max-height)", '"(feature: value)"'],
+    ["(height: 1px) (width: 1px)", 'with "and" or "or"'],
+    ["(height: 1px) and (width: 1px) or (width: 2px)", "mix"],
+    ["(max-height: 500pz)", 'Bad value "500pz"'],
+    ["(max-height: 500)", 'Bad value "500"'],
+    ["(min-aspect-ratio: 3:2)", 'Bad value "3:2"'],
+    ["(orientation: wide)", 'Bad value "wide"'],
+    ["", "in parentheses"],
+  ])("reports %j", (query, message) => {
+    expect(validate(query)).toEqual([expect.stringContaining(message)]);
+    expect(validate(query)[0]).toContain('Size query "q"');
+  });
+
+  it("reports a layout that names an undeclared query", () => {
+    const errors = validateGridConfig({
+      areas: ["icon"],
+      layouts: [{ cells: [["icon"]], sizeQueries: { q: { cells: [["icon"]] } } }],
+    });
+
+    expect(errors).toEqual([expect.stringContaining('unknown size query "q"')]);
+  });
+
+  it("checks a size query's arrangement", () => {
+    const errors = validateGridConfig({
+      areas: ["icon"],
+      sizeQueries: { q: "(height: 1px)" },
+      layouts: [{ cells: [["icon"]], sizeQueries: { q: { cells: [["nope" as "icon"]] } } }],
+    });
+
+    expect(errors).toEqual([expect.stringContaining('Layout 0, size query "q"')]);
+  });
+});

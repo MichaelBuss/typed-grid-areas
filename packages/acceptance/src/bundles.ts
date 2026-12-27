@@ -17,6 +17,7 @@ export const VALIDATION_MESSAGES = ["isn't a rectangle", "Malformed cell"];
 export const SLOT_CHECK_MESSAGES = [
   "no slot for the required area",
   "is a direct child of the grid but not",
+  "size container has zero height",
 ];
 
 export type Bundler = "esbuild" | "vite";

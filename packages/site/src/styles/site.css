@@ -81,6 +81,77 @@
   margin: 0 0 1rem;
 }
 
+/* The size queries demo: a lightbox in a box you resize in both directions. */
+.tga-size-demo button {
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--sl-color-gray-4);
+  border-radius: 999px;
+  background: var(--sl-color-bg);
+  color: var(--sl-color-white);
+  cursor: pointer;
+}
+
+.tga-size-demo button[aria-pressed="true"] {
+  border-color: var(--sl-color-accent);
+  background: var(--sl-color-accent-low);
+}
+
+.tga-size-readout {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--sl-color-gray-5);
+  border-inline-start: 4px solid var(--sl-color-gray-4);
+}
+
+.tga-size-readout[data-matches="true"] {
+  border-inline-start-color: var(--sl-color-accent);
+}
+
+.tga-size-readout p {
+  margin: 0;
+  font-weight: 600;
+}
+
+.tga-size-readout ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+  color: var(--sl-color-gray-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.tga-size-frame {
+  min-height: 200px;
+  padding: 0;
+  resize: both;
+}
+
+.tga-lightbox-stage {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  background: linear-gradient(135deg, #3b6ea8, #8a4fa3);
+  color: white;
+}
+
+.tga-lightbox-chrome {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  align-items: center;
+  gap: 0.25rem 1rem;
+  padding: 0.75rem;
+  background: var(--sl-color-gray-6);
+  color: var(--sl-color-white);
+  text-align: center;
+}
+
+.tga-lightbox-actions {
+  display: flex;
+  gap: 1.25rem;
+}
+
 /* The ID card's name turns white while it sits over the photo. */
 @container style(--tga-over: photo) {
   .tga-identity-name {

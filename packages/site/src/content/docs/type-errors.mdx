@@ -6,14 +6,15 @@ description: Each template reports one error, and the useful part is on its seco
 import Mistake from "../../components/Mistake.astro";
 
 TypeScript checks every area name in a definition, every template's shape
-and every track list against its template. The errors come from the
+every track list against its template, and every size query's name and
+text. The errors come from the
 types, so they read a little oddly at first; once you know where to look,
 each one names the problem exactly.
 
 ## Where to look
 
 Each error is reported on the property at fault (`template`, `columns`,
-`rows`), and has two lines:
+`rows`, a size query), and has two lines:
 
 1. The first line echoes your string, and says it isn't assignable to
    your string `&` something. Skip it.
@@ -63,6 +64,24 @@ strings that aren't literals.
 
 A breakpoint arrangement inherits nothing from its layout: when its
 template has a different shape, it needs its own `columns` and `rows`.
+
+## A size query name that isn't declared: `_unknownSizeQuery`
+
+A layout's `sizeQueries` names a query the definition doesn't declare.
+Usually a typo. Fix the name, or declare it. Here the second line says a
+property named `_unknownSizeQuery` is missing: its value is the wrong name.
+
+<Mistake name="unknownSizeQuery" />
+
+## Malformed size query text: `_sizeQueryError`
+
+The text of a [size query](/typed-grid-areas/concepts/size-queries/) has an
+unknown feature, unbalanced parentheses, a term that isn't
+`(feature: value)`, or `and` mixed with `or` without parentheses. The message
+says which. Values aren't type-checked: a bad value such as `500pz` is a
+development warning.
+
+<Mistake name="sizeQueryText" />
 
 ## Other mistakes
 

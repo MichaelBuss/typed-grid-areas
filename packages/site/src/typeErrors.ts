@@ -9,10 +9,13 @@ export type Mistake = {
   code: string;
 };
 
-const card = (layout: string) => `import { defineLayout } from "typed-grid-areas";
+const card = (
+  layout: string,
+  sizeQueries?: string,
+) => `import { defineLayout } from "typed-grid-areas";
 
 defineLayout({
-  areas: ["icon?", "information", "cardTag?"],
+  areas: ["icon?", "information", "cardTag?"],${sizeQueries === undefined ? "" : `\n  sizeQueries: ${sizeQueries},`}
   layouts: [
 ${layout}
   ],
@@ -45,5 +48,19 @@ export const mistakes: ReadonlyArray<Mistake> = [
       template: "icon cardTag / information information",
       rows: "auto",
     },`),
+  },
+  {
+    name: "unknownSizeQuery",
+    code: card(
+      `    {
+      template: "icon information cardTag",
+      sizeQueries: { shrot: { template: "information" } },
+    },`,
+      `{ short: "(max-height: 500px)" }`,
+    ),
+  },
+  {
+    name: "sizeQueryText",
+    code: card(`    { template: "icon information cardTag" },`, `{ short: "(max-heigth: 500px)" }`),
   },
 ];
