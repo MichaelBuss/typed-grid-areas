@@ -1,6 +1,6 @@
 {
   "name": "@typed-grid-areas/lit",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Lit adapter for typed-grid-areas: render a grid definition as a typed template function.",
   "keywords": [
     "css-grid",
@@ -41,7 +41,7 @@
     "lit": "^3.0.0"
   },
   "dependencies": {
-    "typed-grid-areas": "^0.5.0"
+    "typed-grid-areas": "^0.5.1"
   },
   "devDependencies": {
     "@lit-labs/ssr": "^4.1.0",
