@@ -1,6 +1,6 @@
+import { sizeQueryProblem } from "./sizeQueryProblem.ts";
 import {
   BreakpointLayoutConfig,
-  BreakpointKey,
   GridLayout,
   LayoutConfig,
   TrackSize,
@@ -193,37 +193,34 @@ function validateCells({ cells, areas, context }: ValidateCellsOptions): Array<s
   return errors;
 }
 
-interface ValidateBreakpointsOptions {
-  breakpoints: Partial<Record<BreakpointKey, BreakpointLayoutConfig<string>>> | undefined;
+interface ValidateArrangementsOptions {
+  arrangements: Partial<Record<string, BreakpointLayoutConfig<string>>> | undefined;
   areas: ReadonlyArray<string>;
-  layoutIndex: number;
+  /** What a key of `arrangements` is, for error messages. */
+  context: (key: string) => string;
 }
 
 /**
- * Validates breakpoint configurations.
+ * Validates the arrangements of a layout's breakpoints or size queries.
  *
  * @param options - Validation options
- * @param options.breakpoints - Optional breakpoint config
+ * @param options.arrangements - Optional arrangements by breakpoint or query name
  * @param options.areas - Valid area names
- * @param options.layoutIndex - Index of the parent layout for error messages
+ * @param options.context - Describes one key, for error messages
  * @returns {Array<string>} Array of error messages
  */
-function validateBreakpoints({
-  breakpoints,
+function validateArrangements({
+  arrangements,
   areas,
-  layoutIndex,
-}: ValidateBreakpointsOptions): Array<string> {
-  if (breakpoints === undefined) {
-    return [];
-  }
-
+  context: describe,
+}: ValidateArrangementsOptions): Array<string> {
   const errors: Array<string> = [];
 
-  for (const [breakpoint, config] of Object.entries(breakpoints)) {
+  for (const [key, config] of Object.entries(arrangements ?? {})) {
     if (config === undefined) {
       continue;
     }
-    const context = `Layout ${layoutIndex}, breakpoint "${breakpoint}"`;
+    const context = describe(key);
 
     errors.push(
       ...validateLayoutDimensions({
@@ -318,6 +315,26 @@ function validateBreakpointKeys<TAreaName extends string>(
 }
 
 /**
+ * Reports size queries whose text is wrong, and layouts naming a query the
+ * definition doesn't declare.
+ */
+function validateSizeQueries<TAreaName extends string>({
+  sizeQueries = {},
+  layouts,
+}: GridConfig<TAreaName>): Array<string> {
+  const malformed = Object.entries(sizeQueries).flatMap(([name, query]) => {
+    const problem = sizeQueryProblem(query);
+    return problem === undefined ? [] : [`Size query "${name}": ${problem}`];
+  });
+  const unknown = layouts.flatMap((layout, i) =>
+    Object.keys(layout.sizeQueries ?? {})
+      .filter(name => !Object.hasOwn(sizeQueries, name))
+      .map(name => `Layout ${i}: unknown size query "${name}". Declare it in 'sizeQueries'.`),
+  );
+  return [...malformed, ...unknown];
+}
+
+/**
  * Validates a grid configuration and returns an array of error messages.
  * Returns an empty array if the configuration is valid.
  *
@@ -342,6 +359,7 @@ export function validateGridConfig<TAreaName extends string>(
 
   errors.push(...validateDuplicateConditions(layouts));
   errors.push(...validateBreakpointKeys(layouts));
+  errors.push(...validateSizeQueries(config));
 
   // Validate each layout
   for (let i = 0; i < layouts.length; i++) {
@@ -363,7 +381,16 @@ export function validateGridConfig<TAreaName extends string>(
     errors.push(...validateConditionAreas("when", layoutConfig.when, areas, context));
     errors.push(...validateConditionAreas("unless", layoutConfig.unless, areas, context));
     errors.push(
-      ...validateBreakpoints({ breakpoints: layoutConfig.breakpoints, areas, layoutIndex: i }),
+      ...validateArrangements({
+        arrangements: layoutConfig.breakpoints,
+        areas,
+        context: key => `${context}, breakpoint "${key}"`,
+      }),
+      ...validateArrangements({
+        arrangements: layoutConfig.sizeQueries,
+        areas,
+        context: name => `${context}, size query "${name}"`,
+      }),
     );
   }
 

@@ -111,6 +111,11 @@ defineLayout({
     { when: ["cardTag"], template: "icon", breakpoints: { "@[500px]": { template: "icon" } } },
   ],
 });
+defineLayout({
+  areas,
+  sizeQueries: { short: "(min-heigth: 500px)" },
+  layouts: [{ template: "icon", sizeQueries: { shrot: { template: "icon" } } }],
+});
 `;
 
 /**
@@ -205,5 +210,7 @@ describe("defineLayout at compile time", () => {
     expect(output).toContain(`{ _mixedBreakpointUnits: "${mixed}: ch is mixed with px, rem"; }`);
     expect(output).toContain(`{ _mixedBreakpointUnits: "${mixed}: rem is mixed with px, ch"; }`);
     expect(output).toContain(`{ _mixedBreakpointUnits: "${mixed}: px is mixed with rem, ch"; }`);
+    expect(output).toContain('{ _sizeQueryError: "Unknown feature \\"min-heigth\\""; }');
+    expect(output).toContain('{ _unknownSizeQuery: "shrot"; }');
   });
 });

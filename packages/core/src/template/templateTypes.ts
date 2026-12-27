@@ -7,7 +7,7 @@
  * compile speed: tail-recursive, one pass over each string where possible.
  */
 
-type Replace<
+export type Replace<
   S extends string,
   From extends string,
   To extends string,
@@ -51,7 +51,7 @@ type CellAreas<Cell extends string> = Cell extends `${infer First}+${infer Rest}
   ? First | CellAreas<Rest>
   : Cell;
 
-type Increment<Count extends Array<0>> = [...Count, 0];
+export type Increment<Count extends Array<0>> = [...Count, 0];
 
 /** The first row (1-based) whose cell count differs from the first row's. */
 type RaggedRow<
@@ -82,13 +82,13 @@ type TemplateProblem<Rows extends Array<Array<string>>, TAreaName extends string
     : { _unknownArea: Unknown }
   : never;
 
-type Occurrences<
+export type Occurrences<
   S extends string,
   Char extends string,
   Found extends Array<0> = [],
 > = S extends `${string}${Char}${infer Rest}` ? Occurrences<Rest, Char, Increment<Found>> : Found;
 
-type DropFirst<T extends Array<0>, Count extends Array<0>> = Count extends [
+export type DropFirst<T extends Array<0>, Count extends Array<0>> = Count extends [
   0,
   ...infer CountRest extends Array<0>,
 ]

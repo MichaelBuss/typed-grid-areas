@@ -1,4 +1,6 @@
+import { containerType, sizeContainerName } from "../markup.ts";
 import { GridConfig } from "../types.ts";
+import { gridMarkup } from "./gridMarkup.ts";
 
 /** Options of `createSlotCheck`. */
 export type SlotCheckOptions = {
@@ -11,13 +13,15 @@ export type SlotCheckOptions = {
 };
 
 /**
- * A grid instance's slot check: given the mounted grid element, the warnings
- * to log about how its slots are wired. Those are required areas with no
- * slot among the grid's direct children, and direct children that aren't
- * one of its slots, each prefixed `typed-grid-areas: `.
+ * A grid instance's development check: given the mounted grid element, the
+ * warnings to log about how it is wired, each prefixed `typed-grid-areas: `.
+ * Those are required areas with no slot among the grid's direct children,
+ * direct children that aren't one of its slots, and, for a definition with
+ * size queries, a size container with no height.
  *
- * A set of problems is reported once: checking again returns no warnings
- * until the set changes. Create one check per grid instance.
+ * A set of slot problems is reported once: checking again returns no warnings
+ * until the set changes. The height warning is given once. Create one check
+ * per grid instance.
  *
  * The check runs wherever it's called; gate it on your framework's own
  * development flag, or read `process.env.NODE_ENV` at the call site as
@@ -28,17 +32,41 @@ export function createSlotCheck(
   { strayChildRemedy }: SlotCheckOptions,
 ): (grid: Element) => Array<string> {
   let lastReported = "";
+  let heightReported = false;
   return grid => {
-    const warnings = slotWarnings(grid, config, strayChildRemedy).map(
-      warning => `typed-grid-areas: ${warning}`,
-    );
+    let warnings = slotWarnings(grid, config, strayChildRemedy);
     const key = warnings.join("\n");
     if (key === lastReported) {
-      return [];
+      warnings = [];
     }
     lastReported = key;
-    return warnings;
+    if (!heightReported && hasNoHeight(grid, config)) {
+      heightReported = true;
+      warnings.push(
+        "the grid's size container has zero height, so its size queries can't work. A grid " +
+          "with size queries gets no height from its content: give its parent a definite height.",
+      );
+    }
+    return warnings.map(warning => `typed-grid-areas: ${warning}`);
   };
+}
+
+/**
+ * Whether the grid sits in its own `size` container and that container is
+ * laid out with zero height. Not when nothing is laid out (a hidden or
+ * detached grid, or a DOM without layout).
+ */
+function hasNoHeight(grid: Element, config: GridConfig<string>): boolean {
+  const container = grid.parentElement;
+  const view = grid.ownerDocument.defaultView;
+  return (
+    containerType(config) === "size" &&
+    container !== null &&
+    view !== null &&
+    view.getComputedStyle(container).containerName === sizeContainerName(gridMarkup(config).id) &&
+    container.getClientRects().length > 0 &&
+    container.clientHeight === 0
+  );
 }
 
 function slotWarnings(

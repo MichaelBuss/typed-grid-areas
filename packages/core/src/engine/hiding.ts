@@ -3,7 +3,8 @@ import { Condition, Rule, widthRank } from "./rules.ts";
 
 /**
  * Hides one area while a rule applies and none of the later rules that
- * would show the area applies, within a width range.
+ * would show the area applies, within a width range and for one outcome of
+ * the size queries involved.
  *
  * Hiding has to beat a consumer's own `display`, so it is emitted as an
  * important declaration, and an important declaration can't be undone by a
@@ -19,10 +20,56 @@ export type HideRule = {
   from?: string;
   /** Applies while the grid is given less than this width (no limit when absent). */
   until?: string;
+  /** Size queries that must match. */
+  matching: ReadonlyArray<string>;
+  /** Size queries that must not match. */
+  failing: ReadonlyArray<string>;
 };
 
 function isUnconditional({ when, unless }: Condition): boolean {
   return when.length === 0 && unless.length === 0;
+}
+
+type QueryCase = Pick<HideRule, "matching" | "failing" | "except">;
+
+/**
+ * The cases in which an area is hidden within one width range: `showing` are
+ * the later rules that would show it there. Size queries can't be ordered
+ * like widths, so each one among them is split into matching and not, and the
+ * two are merged again when it makes no difference.
+ */
+function queryCases(
+  showing: ReadonlyArray<Rule>,
+  matching: ReadonlyArray<string>,
+  failing: ReadonlyArray<string>,
+): Array<QueryCase> {
+  const query = showing.find(
+    rule => rule.query !== undefined && !matching.includes(rule.query),
+  )?.query;
+
+  if (query === undefined) {
+    return showing.some(rule => isUnconditional(rule.condition))
+      ? []
+      : [{ matching, failing, except: showing.map(rule => rule.condition) }];
+  }
+
+  const whenMatching = queryCases(showing, [...matching, query], failing);
+  const whenFailing = queryCases(
+    showing.filter(rule => rule.query !== query),
+    matching,
+    [...failing, query],
+  );
+  const without = (queries: ReadonlyArray<string>) => queries.filter(other => other !== query);
+  const unsplit = (cases: ReadonlyArray<QueryCase>) =>
+    cases.map(each => ({
+      ...each,
+      matching: without(each.matching),
+      failing: without(each.failing),
+    }));
+  const merged = unsplit(whenMatching);
+  return JSON.stringify(merged) === JSON.stringify(unsplit(whenFailing))
+    ? merged
+    : [...whenMatching, ...whenFailing];
 }
 
 /**
@@ -64,16 +111,11 @@ export function toHideRules(
         const active = laterRulesShowingArea.filter(
           later => widthRank(later.minWidth) <= widthRank(from),
         );
-        if (active.some(later => isUnconditional(later.condition))) {
-          return;
+        const until = lowerBounds[boundIndex + 1];
+        const required = rule.query === undefined ? [] : [rule.query];
+        for (const queryCase of queryCases(active, required, [])) {
+          hideRules.push({ area, condition: rule.condition, from, until, ...queryCase });
         }
-        hideRules.push({
-          area,
-          condition: rule.condition,
-          except: active.map(later => later.condition),
-          from,
-          until: lowerBounds[boundIndex + 1],
-        });
       });
     }
   });

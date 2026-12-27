@@ -1,5 +1,6 @@
 import { parseTemplate, parseTracks } from "./template/parseTemplate.ts";
 import { BreakpointKeyCheck, DefinitionUnits } from "./template/breakpointTypes.ts";
+import { SizeQueriesCheck } from "./template/sizeQueryTypes.ts";
 import { ArrangementCheck } from "./template/templateTypes.ts";
 import {
   AreaAlignments,
@@ -39,13 +40,31 @@ export type LayoutInput<TAreaName extends string> = ArrangementInput<TAreaName> 
   unless?: ReadonlyArray<TAreaName>;
   /** Arrangements that replace this one once the grid is given at least the breakpoint's width. */
   breakpoints?: Partial<Record<BreakpointKey, ArrangementInput<TAreaName>>>;
+  /**
+   * Arrangements that replace this one while the named size query matches,
+   * after any breakpoint; when several match, the one written last wins.
+   */
+  sizeQueries?: Partial<Record<string, ArrangementInput<TAreaName>>>;
 };
 
 /**
  * The checks one layout must also pass. `TUnits` are the units of every
- * breakpoint in the definition, which each breakpoint key is checked against.
+ * breakpoint in the definition, which each breakpoint key is checked against,
+ * and `TQueries` the definition's size queries.
  */
-type LayoutCheck<TLayout, TAreaName extends string, TUnits> = ArrangementCheck<TLayout, TAreaName> &
+type LayoutCheck<TLayout, TAreaName extends string, TUnits, TQueries> = ArrangementCheck<
+  TLayout,
+  TAreaName
+> &
+  (TLayout extends { sizeQueries: infer TUsed }
+    ? {
+        sizeQueries?: {
+          [K in keyof TUsed]: K extends keyof TQueries
+            ? ArrangementCheck<TUsed[K], TAreaName>
+            : { _unknownSizeQuery: K };
+        };
+      }
+    : unknown) &
   (TLayout extends { breakpoints: infer TBreakpoints }
     ? {
         breakpoints?: {
@@ -56,9 +75,9 @@ type LayoutCheck<TLayout, TAreaName extends string, TUnits> = ArrangementCheck<T
     : unknown);
 
 /** Each layout, intersected with the checks it must also pass. */
-type CheckedLayouts<TLayouts, TAreaName extends string> = {
+type CheckedLayouts<TLayouts, TAreaName extends string, TQueries> = {
   [K in keyof TLayouts]: TLayouts[K] &
-    NoInfer<LayoutCheck<TLayouts[K], TAreaName, DefinitionUnits<TLayouts>>>;
+    NoInfer<LayoutCheck<TLayouts[K], TAreaName, DefinitionUnits<TLayouts>, TQueries>>;
 };
 
 function toArrangement<TAreaName extends string>(
@@ -72,6 +91,18 @@ function toArrangement<TAreaName extends string>(
   };
 }
 
+function toArrangements<TAreaName extends string>(
+  arrangements: Partial<Record<string, ArrangementInput<TAreaName>>> | undefined,
+): Record<string, BreakpointLayoutConfig<TAreaName>> | undefined {
+  return arrangements === undefined
+    ? undefined
+    : Object.fromEntries(
+        Object.entries(arrangements).flatMap(([key, arrangement]) =>
+          arrangement === undefined ? [] : [[key, toArrangement(arrangement)]],
+        ),
+      );
+}
+
 function toLayout<TAreaName extends string>(
   layout: LayoutInput<TAreaName>,
 ): LayoutConfig<TAreaName> {
@@ -79,14 +110,8 @@ function toLayout<TAreaName extends string>(
     ...toArrangement(layout),
     when: layout.when === undefined ? undefined : [...layout.when],
     unless: layout.unless === undefined ? undefined : [...layout.unless],
-    breakpoints:
-      layout.breakpoints === undefined
-        ? undefined
-        : Object.fromEntries(
-            Object.entries(layout.breakpoints).flatMap(([key, arrangement]) =>
-              arrangement === undefined ? [] : [[key, toArrangement(arrangement)]],
-            ),
-          ),
+    breakpoints: toArrangements(layout.breakpoints),
+    sizeQueries: toArrangements(layout.sizeQueries),
   };
 }
 
@@ -127,11 +152,18 @@ function toLayout<TAreaName extends string>(
 export function defineLayout<
   const TAreas extends ReadonlyArray<string>,
   const TLayouts extends ReadonlyArray<LayoutInput<AreaName<TAreas[number]>>>,
+  const TQueries extends Record<string, string> = {},
 >(definition: {
   /** The grid's area names. A trailing `?` marks an area optional. */
   areas: TAreas;
   /** The layouts, in precedence order: when several apply, the later one wins. */
-  layouts: CheckedLayouts<TLayouts, AreaName<TAreas[number]>>;
+  layouts: CheckedLayouts<TLayouts, AreaName<TAreas[number]>, TQueries>;
+  /**
+   * Named container queries on the grid's own height or aspect ratio, which
+   * layouts give arrangements for. With any, the grid needs a definite height
+   * from its parent.
+   */
+  sizeQueries?: TQueries & SizeQueriesCheck<TQueries>;
 }): LayoutDefinition<AreaName<TAreas[number]>> {
   type TAreaName = AreaName<TAreas[number]>;
 
@@ -140,6 +172,7 @@ export function defineLayout<
     optionalAreas: definition.areas
       .filter(area => area.endsWith("?"))
       .map(area => area.slice(0, -1) as TAreaName),
+    sizeQueries: definition.sizeQueries,
     layouts: definition.layouts.map(layout => toLayout<TAreaName>(layout)),
   };
 

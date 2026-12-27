@@ -42,6 +42,11 @@ export type Rule = {
    * least this width (a CSS length).
    */
   minWidth?: string;
+  /**
+   * Present for an arrangement that only applies while the grid's size
+   * container matches this container query.
+   */
+  query?: string;
   arrangement: Arrangement;
 };
 
@@ -99,8 +104,9 @@ function arrangementOf({
 /**
  * Turns a grid definition into its ordered list of rules, layout by layout in
  * the order they were declared: each layout's own arrangement, followed by
- * its breakpoint arrangements from narrowest to widest, then the same again
- * for each of its derived layouts.
+ * its breakpoint arrangements from narrowest to widest and its size query
+ * arrangements as written, then the same again for each of its derived
+ * layouts.
  */
 export function toRules(config: GridConfig<string>): Array<Rule> {
   const rules: Array<Rule> = [];
@@ -124,6 +130,14 @@ export function toRules(config: GridConfig<string>): Array<Rule> {
     }
     breakpointRules.sort((a, b) => widthRank(a.minWidth) - widthRank(b.minWidth));
     layoutRules.push(...breakpointRules);
+
+    for (const [name, queryConfig] of Object.entries(layoutConfig.sizeQueries ?? {})) {
+      const query = config.sizeQueries?.[name];
+      if (query === undefined || queryConfig === undefined) {
+        continue;
+      }
+      layoutRules.push({ condition, query, arrangement: arrangementOf(queryConfig) });
+    }
     rules.push(...withDerivedRules(layoutRules, config.optionalAreas ?? []));
   }
 

@@ -85,8 +85,9 @@ export class TgaGrid implements OnChanges {
             !(this.hasOwnSizeContainer() && this.sizeContainer?.element === host.parentElement);
           if (uncontained && !wasUncontained) {
             warnings.push(
-              "typed-grid-areas: a grid with breakpoints needs its own size container as its " +
-                "parent element. Wrap the grid in an element marked tgaSizeContainer.",
+              "typed-grid-areas: a grid with breakpoints or size queries needs its own size " +
+                "container as its parent element. Wrap the grid in an element marked " +
+                "tgaSizeContainer.",
             );
           }
           wasUncontained = uncontained;
@@ -111,7 +112,7 @@ export class TgaGrid implements OnChanges {
 
 /**
  * Makes the element it's on the size container of the grid inside it, which
- * a grid with breakpoints needs: `<div tgaSizeContainer><div [tgaGrid]="Content">`.
+ * a grid with breakpoints or size queries needs: `<div tgaSizeContainer><div [tgaGrid]="Content">`.
  * When that grid fills an outer grid's area, the size container is the slot.
  */
 @Directive({
@@ -122,6 +123,7 @@ export class TgaGrid implements OnChanges {
     "[style.container-name]": "markup()?.style?.containerName",
     "[style.display]": "markup()?.style?.display",
     "[style.grid-template-columns]": "markup()?.style?.gridTemplateColumns",
+    "[style.height]": "markup()?.style?.height",
   },
 })
 export class TgaSizeContainer {

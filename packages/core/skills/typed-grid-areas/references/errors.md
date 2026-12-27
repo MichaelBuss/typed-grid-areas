@@ -112,6 +112,45 @@ defineLayout({
 });
 ```
 
+### `{ _unknownSizeQuery: "…" }` on a `sizeQueries` key of a layout
+
+The layout names a size query the definition doesn't declare. Fix the name, or add it to the definition's `sizeQueries`.
+
+```ts
+import { defineLayout } from "typed-grid-areas";
+
+defineLayout({
+  areas: ["icon", "information"],
+  sizeQueries: { short: "(max-height: 500px)" },
+  layouts: [
+    {
+      template: "icon / information",
+      sizeQueries: {
+        // @ts-expect-error -- { _unknownSizeQuery: "shrot" }
+        shrot: { template: "icon information" },
+      },
+    },
+  ],
+});
+```
+
+### `{ _sizeQueryError: "…" }` on a query in `sizeQueries`
+
+The query text is malformed: an unknown feature, unbalanced parentheses, a term that isn't `(feature: value)`, or `and` mixed with `or` without parentheses. The message says which.
+
+```ts
+import { defineLayout } from "typed-grid-areas";
+
+defineLayout({
+  areas: ["icon", "information"],
+  sizeQueries: {
+    // @ts-expect-error -- unknown feature "min-heigth"
+    tall: "(min-heigth: 500px)",
+  },
+  layouts: [{ template: "icon information" }],
+});
+```
+
 ### `Type '"iconn"' is not assignable to type '"icon" | …'` on `when` or `unless`
 
 A condition names an area that isn't in `areas`. Name areas without their `?`.
@@ -167,6 +206,8 @@ Logged with `console.warn` in development only (`process.env.NODE_ENV === "devel
 - **`Malformed cell "…" at row …, column …`**: a cell that isn't `.`, an area name, or a base (an area name or `.`) and layers (area names) joined by `+`, each name at most once: a stray `+`, `photo+.`, `photo+photo`. Fix the cell.
 - **`Unknown area name "…"`**, **`Unknown area "…" in 'when' clause`**, **`Row 1 has 1 columns, but row 0 has 2`**, **`columns array length (3) doesn't match layout column count (2)`**: the type errors above, for templates, conditions and track lists that aren't literals, so the types couldn't check them.
 - **`Layout 0: Breakpoint "@[50%]" isn't supported. …`** and **`Breakpoints mix units: "@[20ch]" (ch), "@sm" (rem). …`**: the breakpoint type errors above, for keys that aren't literals. The second is logged once per definition and names every key with its unit.
+- **`Size query "short": Bad value "500pz" for "max-height".`** (or an unknown feature, or malformed text) The browser would ignore the query, so its arrangement never applies. Fix the text.
+- **`Layout 0: unknown size query "short". Declare it in 'sizeQueries'.`** The type error above, for definitions the types couldn't check.
 - **`Layout 2 has the same condition as Layout 1 (unless: cardTag). Layout 2 will override Layout 1 since it appears later.`** Two layouts have the same `when` and `unless`; the earlier one never applies. Merge them, or delete the earlier one.
 
 ### From a grid, after it renders
@@ -175,4 +216,5 @@ Prefixed `typed-grid-areas:`, once per distinct set of problems.
 
 - **`no slot for the required area "information". Render its slot component, or declare the area optional ("information?").`** A required area's slot isn't a direct child of the grid. Render it, also while a layout hides the area. If the component really can render without it, mark the area optional and walk the derived layouts for its absence.
 - **`<div> at index 2 is a direct child of the grid but not one of its slots (icon, information, cardTag). Put it inside a slot, or …`** Only slots may be direct children of a grid. The usual causes: content placed straight in the grid, a wrapper element around a slot, or a component that renders its own root around the slot. Move the element into a slot, or make it the slot with the adapter's own-element option (the message ends with the one for your framework).
-- **`a grid with breakpoints needs its own size container as its parent element. Wrap the grid in an element marked tgaSizeContainer.`** (Angular only): a `[tgaGrid]` whose definition has breakpoints isn't the only child of a `tgaSizeContainer` element. Wrap it in one; when the grid is nested, the wrapper is what fills the outer area.
+- **`the grid's size container has zero height, so its size queries can't work. …`** A grid with size queries gets no height from its content. Give its parent a definite height.
+- **`a grid with breakpoints or size queries needs its own size container as its parent element. Wrap the grid in an element marked tgaSizeContainer.`** (Angular only): a `[tgaGrid]` whose definition has breakpoints or size queries isn't the only child of a `tgaSizeContainer` element. Wrap it in one; when the grid is nested, the wrapper is what fills the outer area.

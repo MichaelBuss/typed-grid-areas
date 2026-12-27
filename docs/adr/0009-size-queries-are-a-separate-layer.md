@@ -6,7 +6,7 @@ status: accepted
 
 Some layouts must switch on the grid's height or aspect ratio, which a width breakpoint can't express (#81). We add **size queries**: a definition declares named container queries (`sizeQueries`), and a layout gives an arrangement per name. Breakpoints stay width-only, sorted and in one unit. A size query applies after every breakpoint of its layout; when several match, the one written last wins. We chose a separate layer so each layer has one ordering rule. Query text can't be ranked by value, so mixing it into breakpoint keys would need two ordering rules under one name.
 
-Using `sizeQueries` makes the grid's size container (ADR 0002) a `size` container instead of `inline-size`, for the whole definition. A `size` container gets no height from its content, so the grid needs a definite height from its parent. In the browser in development, a grid whose container measures zero height warns once.
+Using `sizeQueries` makes the grid's size container (ADR 0002) a `size` container instead of `inline-size`, for the whole definition. A `size` container gets no height from its content, so the grid needs a definite height from its parent. The wrapper is also `height: 100%`: a block parent with a height would otherwise leave it at zero. In the browser in development, a grid whose container measures zero height warns once.
 
 Derived layouts carry the size-query arrangements of the layout they come from, with the same areas left out.
 

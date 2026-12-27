@@ -308,3 +308,102 @@ describe("defineLayout type checks", () => {
     >();
   });
 });
+
+describe("size query type checks", () => {
+  const layouts = [{ template: "icon information" }] as const;
+
+  it("accepts well-formed queries and the names declared", () => {
+    const nonLiteral: string = "(max-height: 500px)";
+
+    defineLayout({
+      areas,
+      sizeQueries: {
+        short: "(max-height: 500px)",
+        landscapeCompact: "(max-height: 500px) and (min-aspect-ratio: 3/2)",
+        either: "(orientation: landscape) or (min-block-size: 20rem) or (width: 0)",
+        nested: "((height: 1px) or (min-width: calc(1px + (2px)))) and (max-inline-size: 9em)",
+        multiline: `(max-height: 500px)
+          and (min-aspect-ratio: 3 / 2)`,
+        nonLiteral,
+      },
+      layouts: [
+        {
+          template: "icon information",
+          sizeQueries: {
+            short: { template: "information icon" },
+            nested: { template: "icon / information", rows: "auto auto" },
+          },
+        },
+      ],
+    });
+  });
+
+  it("rejects a query name that isn't declared", () => {
+    defineLayout({
+      areas,
+      sizeQueries: { short: "(max-height: 500px)" },
+      layouts: [
+        {
+          template: "icon information",
+          sizeQueries: {
+            // @ts-expect-error -- { _unknownSizeQuery: "shrot" }
+            shrot: { template: "information icon" },
+          },
+        },
+      ],
+    });
+    defineLayout({
+      areas,
+      layouts: [
+        {
+          template: "icon information",
+          sizeQueries: {
+            // @ts-expect-error -- { _unknownSizeQuery: "short" }
+            short: { template: "information icon" },
+          },
+        },
+      ],
+    });
+  });
+
+  it("checks a size query's arrangement like any other", () => {
+    defineLayout({
+      areas,
+      sizeQueries: { short: "(max-height: 500px)" },
+      layouts: [
+        {
+          template: "icon information",
+          // @ts-expect-error -- { _unknownArea: "iconn" }
+          sizeQueries: { short: { template: "information iconn" } },
+        },
+      ],
+    });
+  });
+
+  it("rejects malformed query text", () => {
+    defineLayout({
+      areas,
+      sizeQueries: {
+        // @ts-expect-error -- unknown feature "min-heigth"
+        typo: "(min-heigth: 500px)",
+        // @ts-expect-error -- unbalanced parentheses
+        open: "(max-height: 500px",
+        // @ts-expect-error -- unbalanced parentheses
+        closed: "(max-height: 500px))",
+        // @ts-expect-error -- expected a term in parentheses
+        bare: "max-height: 500px",
+        // @ts-expect-error -- expected "(feature: value)"
+        noValue: "(max-height)",
+        // @ts-expect-error -- join terms with "and" or "or"
+        unjoined: "(max-height: 500px) (min-width: 1px)",
+        // @ts-expect-error -- don't mix "and" and "or"
+        mixed: "(height: 1px) and (width: 1px) or (width: 2px)",
+        // @ts-expect-error -- unknown feature "min-orientation"
+        orientation: "(min-orientation: landscape)",
+        // @ts-expect-error -- unknown feature in the second term
+        second: "(height: 1px) and (ratio: 3/2)",
+      },
+      layouts,
+    });
+  });
+});

@@ -1,17 +1,19 @@
 import { gridId } from "../engine/gridId.ts";
 import { generateCss } from "../generateCss.ts";
-import { hasBreakpoints, sizeContainerName } from "../markup.ts";
+import { containerType, sizeContainerName } from "../markup.ts";
 import { GridConfig, SlotProps } from "../types.ts";
 
 /** The inline styles of a grid's size container, as camelCase properties. */
 export type SizeContainerStyle = {
-  containerType: "inline-size";
+  containerType: "inline-size" | "size";
   containerName: string;
   display: "grid";
   gridTemplateColumns: "minmax(0, 1fr)";
+  /** Set for a `size` container, which gets no height from its content. */
+  height?: "100%";
 };
 
-/** The element a grid with breakpoints sits inside: its own size container. */
+/** The element a grid with breakpoints or size queries sits inside: its own size container. */
 export type SizeContainerMarkup = {
   attributes: { "data-area"?: string };
   /** The styles as an object, for frameworks that take one (React, Vue, Lit's `styleMap`). */
@@ -22,7 +24,7 @@ export type SizeContainerMarkup = {
 
 /** The elements one grid instance renders, outermost first. */
 export type GridElements = {
-  /** Present when the definition has breakpoints; it then wraps the grid. */
+  /** Present when the definition has breakpoints or size queries; it then wraps the grid. */
   sizeContainer: SizeContainerMarkup | undefined;
   grid: { attributes: { "data-area"?: string; "data-grid-id": string } };
 };
@@ -68,20 +70,24 @@ export function gridMarkup<TAreaName extends string>(
   }
 
   const id = gridId(config);
-  const style: SizeContainerStyle | undefined = hasBreakpoints(config)
-    ? {
-        containerType: "inline-size",
-        containerName: sizeContainerName(id),
-        // Lets the grid fill its size container in both axes, as it would its cell.
-        display: "grid",
-        gridTemplateColumns: "minmax(0, 1fr)",
-      }
-    : undefined;
+  const type = containerType(config);
+  const style: SizeContainerStyle | undefined =
+    type === undefined
+      ? undefined
+      : {
+          containerType: type,
+          containerName: sizeContainerName(id),
+          // Lets the grid fill its size container in both axes, as it would its cell.
+          display: "grid",
+          gridTemplateColumns: "minmax(0, 1fr)",
+          ...(type === "size" ? { height: "100%" as const } : {}),
+        };
   const styleText =
     style === undefined
       ? ""
       : `container-type: ${style.containerType}; container-name: ${style.containerName}; ` +
-        `display: ${style.display}; grid-template-columns: ${style.gridTemplateColumns};`;
+        `display: ${style.display}; grid-template-columns: ${style.gridTemplateColumns};` +
+        (style.height === undefined ? "" : ` height: ${style.height};`);
 
   const markup: GridMarkup<string> = {
     id,
