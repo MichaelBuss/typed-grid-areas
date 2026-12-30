@@ -121,6 +121,7 @@ handles that case. A misspelled area or a ragged row is a compile error.
 | Angular               | `npm i typed-grid-areas @typed-grid-areas/angular` | [Rendering with Angular](https://github.com/MichaelBuss/typed-grid-areas/blob/main/REFERENCE.md#rendering-with-angular-grid-directives)                   |
 | Lit                   | `npm i typed-grid-areas @typed-grid-areas/lit`     | [Rendering with Lit](https://github.com/MichaelBuss/typed-grid-areas/blob/main/REFERENCE.md#rendering-with-lit-grid-template-functions)                   |
 | Octane (experimental) | `npm i typed-grid-areas @typed-grid-areas/octane`  | [Rendering with Octane](https://github.com/MichaelBuss/typed-grid-areas/blob/main/REFERENCE.md#rendering-with-octane-typed-grid-areasoctane-experimental) |
+| Vite build plugin     | `npm i typed-grid-areas @typed-grid-areas/vite`    | [Precompiling with Vite](https://github.com/MichaelBuss/typed-grid-areas/blob/main/REFERENCE.md#precompiling-with-vite-typed-grid-areasvite)              |
 | No framework          | `npm i typed-grid-areas`                           | [Without React](https://github.com/MichaelBuss/typed-grid-areas/blob/main/REFERENCE.md#without-react-typed-grid-areasadapter)                             |
 
 ## Install
@@ -145,5 +146,4 @@ npx @tanstack/intent@latest install
 - [Docs](https://michaelbuss.github.io/typed-grid-areas/): how it works, the concepts, and live examples.
 - [Try it in your browser](https://michaelbuss.github.io/typed-grid-areas/try-it/): a playground, and an example app per framework.
 - [The full API reference](https://github.com/MichaelBuss/typed-grid-areas/blob/main/REFERENCE.md):
-  every option and every adapter. It also ships in every package, matching
-  the version you installed: `node_modules/typed-grid-areas/REFERENCE.md`.
+  every option, every adapter and the Vite plugin. It also ships in every package, matching the version you installed: `node_modules/typed-grid-areas/REFERENCE.md`.

@@ -218,3 +218,11 @@ Prefixed `typed-grid-areas:`, once per distinct set of problems (the height warn
 - **`<div> at index 2 is a direct child of the grid but not one of its slots (icon, information, cardTag). Put it inside a slot, or …`** Only slots may be direct children of a grid. The usual causes: content placed straight in the grid, a wrapper element around a slot, or a component that renders its own root around the slot. Move the element into a slot, or make it the slot with the adapter's own-element option (the message ends with the one for your framework).
 - **`the grid's size container has zero height, so its size queries can't work. …`** A grid with size queries gets no height from its content. Give its parent a definite height.
 - **`a grid with breakpoints or size queries needs its own size container as its parent element. Wrap the grid in an element marked tgaSizeContainer.`** (Angular only): a `[tgaGrid]` whose definition has breakpoints or size queries isn't the only child of a `tgaSizeContainer` element. Wrap it in one; when the grid is nested, the wrapper is what fills the outer area.
+
+## Build warnings from `@typed-grid-areas/vite`
+
+### `typed-grid-areas: src/card.ts:12:5: defineLayout runs in the browser here, since …`
+
+The Vite plugin couldn't precompile this `defineLayout` call, so it runs in the browser as without the plugin: the grid still works, but the CSS-generation code stays in the bundle. The plugin evaluates only literals and constants declared at the top of the same file; the message names what stopped it, such as `` `areas` is imported from another module`` or `a template literal with \`${}\` isn't static`. Move that value into the file as a literal or a top-level `const`. With `typedGridAreas({ strict: true })` this is a build error.
+
+The plugin also reports, as build warnings, the `defineLayout:` development warnings above for each definition it precompiles, since they no longer reach the browser's console.

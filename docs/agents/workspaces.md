@@ -13,6 +13,7 @@ The repo is an npm-workspaces monorepo (ADR 0004). Every package is a workspace 
 | `packages/angular`    | `@typed-grid-areas/angular`    | yes, from `dist/` |
 | `packages/lit`        | `@typed-grid-areas/lit`        | yes               |
 | `packages/octane`     | `@typed-grid-areas/octane`     | yes, as source    |
+| `packages/vite`       | `@typed-grid-areas/vite`       | yes               |
 | `packages/acceptance` | `@typed-grid-areas/acceptance` | never (`private`) |
 | `packages/site`       | `@typed-grid-areas/site`       | never (`private`) |
 
