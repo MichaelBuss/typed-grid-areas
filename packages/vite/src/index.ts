@@ -68,6 +68,7 @@ export default function typedGridAreas(options: TypedGridAreasOptions = {}): Arr
         }
         const result = precompile(code, file);
         if (result === undefined) {
+          precompiledModules.delete(id);
           return undefined;
         }
         const where = (problem: Problem) =>
@@ -84,7 +85,9 @@ export default function typedGridAreas(options: TypedGridAreasOptions = {}): Arr
         for (const [key, css] of result.stylesheets) {
           stylesheets.set(key, css);
         }
-        if (result.transformed !== undefined) {
+        if (result.transformed === undefined) {
+          precompiledModules.delete(id);
+        } else {
           precompiledModules.add(id);
         }
         return result.transformed;
