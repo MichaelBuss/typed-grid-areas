@@ -3,11 +3,11 @@
   "baseline": "5c28744021dd9d569588d59c256162bbf08d0457",
   "items": {
     "skill:packages/core/skills/typed-grid-areas/SKILL.md": {
-      "fingerprint": "84f6192778cc484e2d9f9cd3d5fa155e1e9bbc2b014b287e82a377725784fd9e",
+      "fingerprint": "b67d5ea826d8c0ab7bc4e8c25e92611049b5cae5ad53562635b56719b3d4cb64",
       "snapshot": {
-        "REFERENCE.md": "7e1b61c9bca022ac76686c960a336c7fe8d5034b2caf21da973473f7acd10476",
-        "packages/core/skills/typed-grid-areas/SKILL.md": "49d49b6dc511fb4638c10110ea32d5e1f8b3860781310e3db608c01b2d65b16e",
-        "packages/core/skills/typed-grid-areas/references/errors.md": "e442e110ef38bcbbb8844dc3100a0d659a06af0bcb33d8fefda1daafd8ed7a96",
+        "REFERENCE.md": "8983003aeacec5a2676130264b3ceb13112057891a9bfc89b8ddd01ca36f3509",
+        "packages/core/skills/typed-grid-areas/SKILL.md": "eea5bd9547b80de297352723d8c5d7421ece390a1a56de3037a8606d0d9637c5",
+        "packages/core/skills/typed-grid-areas/references/errors.md": "83a0d2d1179a3e7bd9467864e8c2473a56af28725c1a67ef3d59cf6c09e5718b",
         "packages/core/skills/typed-grid-areas/references/examples.md": "ba314316b8b9521630d7dce6e79225097eff49fdac93ea36299476e53369a733",
         "packages/core/src/adapter/slotCheck.ts": "51ed3cabde447005fb02cc130ce805de9bf9aa10462c7b322abbeb59a9a94106",
         "packages/core/src/engine/cells.ts": "585a1174441065edf99620cc7498ef86cbc2adb632e83c5bae04de0dd7ba50a7",
@@ -16,22 +16,22 @@
         "packages/core/src/sizeQueryProblem.ts": "475d640b4105b552665c8b915411451e49d954ec9940711a79e59bb98c211609",
         "packages/core/src/validateGridConfig.ts": "3416a207530a0bb6236f6af81cb1d7adc32583526bac8984a26112647cc4c018"
       },
-      "head": "49b1f7c15e1e8b91891a151bbaaec51dcf04e42d",
-      "outcome": "no-change",
-      "reason": "#66 moves the precompiled-definition check and the per-render style collector into typed-grid-areas/adapter. It is adapter-author API only; app-facing usage, defineLayout and adapter components are unchanged, so the skill's guidance still holds.",
+      "head": "41fae61d7fbfb3a40d3365c9f9e9fb046634a808",
+      "outcome": "updated",
+      "reason": "Vite plugin (#48): SKILL.md defines precompiled definitions and asks for literal or same-file constant arguments; errors.md explains the plugin's build warning and strict mode; REFERENCE documents the plugin. Core and plugin source changes don't alter layout guidance.",
       "evidence": [
-        "Changed: REFERENCE.md at 49b1f7c15e1e8b91891a151bbaaec51dcf04e42d"
+        "Changed: REFERENCE.md, packages/core/skills/typed-grid-areas/SKILL.md, packages/core/skills/typed-grid-areas/references/errors.md at 41fae61d7fbfb3a40d3365c9f9e9fb046634a808"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "bc75840fb9c5742eb0971530558a75331fbb8301c24744a1d4e305c3b6f55968",
+      "fingerprint": "51e1000dda70f02408b6ad48ebc5f9d35ea08b7185ae840c778a9e1ffef9459d",
       "snapshot": {
-        "REFERENCE.md": "7e1b61c9bca022ac76686c960a336c7fe8d5034b2caf21da973473f7acd10476",
+        "REFERENCE.md": "8983003aeacec5a2676130264b3ceb13112057891a9bfc89b8ddd01ca36f3509",
         "_artifacts/domain_map.yaml": "b860380083d88b4e652a56702d349bc68a9f96981c35aedb99c1ed765b64e660",
         "_artifacts/skill_spec.md": "41ff0c605a25d062ccc4020db2b618227934dca83f636683690c6223c2b1647d",
         "_artifacts/skill_tree.yaml": "eb185b7d800f8b1a29e85160add34b8516b3d4ba4b258d2c879ac31cccaeefd5",
-        "packages/core/skills/typed-grid-areas/SKILL.md": "49d49b6dc511fb4638c10110ea32d5e1f8b3860781310e3db608c01b2d65b16e",
-        "packages/core/skills/typed-grid-areas/references/errors.md": "e442e110ef38bcbbb8844dc3100a0d659a06af0bcb33d8fefda1daafd8ed7a96",
+        "packages/core/skills/typed-grid-areas/SKILL.md": "eea5bd9547b80de297352723d8c5d7421ece390a1a56de3037a8606d0d9637c5",
+        "packages/core/skills/typed-grid-areas/references/errors.md": "83a0d2d1179a3e7bd9467864e8c2473a56af28725c1a67ef3d59cf6c09e5718b",
         "packages/core/skills/typed-grid-areas/references/examples.md": "ba314316b8b9521630d7dce6e79225097eff49fdac93ea36299476e53369a733",
         "packages/core/src/adapter/slotCheck.ts": "51ed3cabde447005fb02cc130ce805de9bf9aa10462c7b322abbeb59a9a94106",
         "packages/core/src/engine/cells.ts": "585a1174441065edf99620cc7498ef86cbc2adb632e83c5bae04de0dd7ba50a7",
@@ -40,11 +40,11 @@
         "packages/core/src/sizeQueryProblem.ts": "475d640b4105b552665c8b915411451e49d954ec9940711a79e59bb98c211609",
         "packages/core/src/validateGridConfig.ts": "3416a207530a0bb6236f6af81cb1d7adc32583526bac8984a26112647cc4c018"
       },
-      "head": "49b1f7c15e1e8b91891a151bbaaec51dcf04e42d",
-      "outcome": "no-change",
-      "reason": "#66 moves the precompiled-definition check and the per-render style collector into typed-grid-areas/adapter. It is adapter-author API only; app-facing usage, defineLayout and adapter components are unchanged, so the skill's guidance still holds.",
+      "head": "41fae61d7fbfb3a40d3365c9f9e9fb046634a808",
+      "outcome": "updated",
+      "reason": "Vite plugin (#48): SKILL.md defines precompiled definitions and asks for literal or same-file constant arguments; errors.md explains the plugin's build warning and strict mode; REFERENCE documents the plugin. Core and plugin source changes don't alter layout guidance.",
       "evidence": [
-        "Changed: REFERENCE.md at 49b1f7c15e1e8b91891a151bbaaec51dcf04e42d"
+        "Changed: REFERENCE.md, packages/core/skills/typed-grid-areas/SKILL.md, packages/core/skills/typed-grid-areas/references/errors.md at 41fae61d7fbfb3a40d3365c9f9e9fb046634a808"
       ]
     },
     "source:skills/typed-grid-areas/SKILL.md": {
@@ -108,15 +108,15 @@
       ]
     },
     "source:packages/core/src/defineLayout.ts": {
-      "fingerprint": "4fe3aed31d6962b65558d2bd35088b09ea45480544e4ad0193d6313153b31c81",
+      "fingerprint": "c289f203706a8043444617309c1a1df0fb28d413abd6c7f8c26edfb6725054bf",
       "snapshot": {
-        "packages/core/src/defineLayout.ts": "75a269ec3d076d8ab62535e425750dfcd4575ffb06b6be2d5ccd74b2ef41b6e6"
+        "packages/core/src/defineLayout.ts": "34fbaa298a8428c86cc19de1fde5261dc87248d36b228064138110d1c1376925"
       },
-      "head": "29fa464e7731a4939e753846d04732abdb8add2e",
+      "head": "41fae61d7fbfb3a40d3365c9f9e9fb046634a808",
       "outcome": "updated",
-      "reason": "Added size queries: SKILL.md gained a Size queries section, vocabulary and precedence; errors.md gained the new type errors and warnings; sizeQueryProblem.ts is a new source. Other changes add no guidance beyond that and REFERENCE.md.",
+      "reason": "Vite plugin (#48): SKILL.md defines precompiled definitions and asks for literal or same-file constant arguments; errors.md explains the plugin's build warning and strict mode; REFERENCE documents the plugin. Core and plugin source changes don't alter layout guidance.",
       "evidence": [
-        "Changed: packages/core/src/defineLayout.ts at 29fa464e7731a4939e753846d04732abdb8add2e"
+        "Changed: packages/core/src/defineLayout.ts at 41fae61d7fbfb3a40d3365c9f9e9fb046634a808"
       ]
     },
     "source:packages/core/src/isDevelopment.ts": {
@@ -312,15 +312,15 @@
       ]
     },
     "source:README.md": {
-      "fingerprint": "7fae055fd089ece1fd77fc6c8f222352c55a33ca989678c411ecbb3b71403803",
+      "fingerprint": "6a067a4ecf91344afabdd693e76e11cc3b2f14593990e08cc9bb5285c22b1ace",
       "snapshot": {
-        "README.md": "703f23a4c84cdc6f7d254ea6c3e9f0882c4da3b1c2a45dad19811b48fbf500ca"
+        "README.md": "8300b5182a9a5b07eee6318202b365c66fc43c5c1111c8ff9c54a57686db524e"
       },
-      "head": "29fa464e7731a4939e753846d04732abdb8add2e",
+      "head": "41fae61d7fbfb3a40d3365c9f9e9fb046634a808",
       "outcome": "updated",
-      "reason": "Added size queries: SKILL.md gained a Size queries section, vocabulary and precedence; errors.md gained the new type errors and warnings; sizeQueryProblem.ts is a new source. Other changes add no guidance beyond that and REFERENCE.md.",
+      "reason": "Vite plugin (#48): SKILL.md defines precompiled definitions and asks for literal or same-file constant arguments; errors.md explains the plugin's build warning and strict mode; REFERENCE documents the plugin. Core and plugin source changes don't alter layout guidance.",
       "evidence": [
-        "Changed: README.md at 29fa464e7731a4939e753846d04732abdb8add2e"
+        "Changed: README.md at 41fae61d7fbfb3a40d3365c9f9e9fb046634a808"
       ]
     },
     "source:packages/angular/finish-dist.ts": {
@@ -408,15 +408,15 @@
       ]
     },
     "source:packages/core/src/adapter/gridMarkup.ts": {
-      "fingerprint": "5f4d9055a5a7c32d2109be2119c216c6f767c4ab2a7f4aa817b675f5ea28cc08",
+      "fingerprint": "96def2998094e0c8a96c50d6531bde008503b03ce48975a5fbc29bde9e4b794a",
       "snapshot": {
-        "packages/core/src/adapter/gridMarkup.ts": "ea91093bf9a6e2148e66caf1884a62ce65c75f10d70e560513b52c73bbb80b95"
+        "packages/core/src/adapter/gridMarkup.ts": "adb26423f0b6eecdfa09e0168979b9462b9fe421255afcc8f1c70854b929c475"
       },
-      "head": "49b1f7c15e1e8b91891a151bbaaec51dcf04e42d",
-      "outcome": "no-change",
-      "reason": "#66 moves the precompiled-definition check and the per-render style collector into typed-grid-areas/adapter. It is adapter-author API only; app-facing usage, defineLayout and adapter components are unchanged, so the skill's guidance still holds.",
+      "head": "41fae61d7fbfb3a40d3365c9f9e9fb046634a808",
+      "outcome": "updated",
+      "reason": "Vite plugin (#48): SKILL.md defines precompiled definitions and asks for literal or same-file constant arguments; errors.md explains the plugin's build warning and strict mode; REFERENCE documents the plugin. Core and plugin source changes don't alter layout guidance.",
       "evidence": [
-        "Changed: packages/core/src/adapter/gridMarkup.ts at 49b1f7c15e1e8b91891a151bbaaec51dcf04e42d"
+        "Changed: packages/core/src/adapter/gridMarkup.ts at 41fae61d7fbfb3a40d3365c9f9e9fb046634a808"
       ]
     },
     "source:packages/core/src/engine/hiding.ts": {
@@ -432,15 +432,15 @@
       ]
     },
     "source:packages/core/src/generateCss.ts": {
-      "fingerprint": "5520850ce721348f560a0a90866c52379c0c547619624e65da5a7cebee8ecf09",
+      "fingerprint": "c1587732eeb21c4d26fbeff9c7681943f15fdeb9d698f40da84e3ac603b3d2d8",
       "snapshot": {
-        "packages/core/src/generateCss.ts": "73e99358d7f777a24f604c66092f35e9e86f774f62ffceb8b96f7c2e96e7896e"
+        "packages/core/src/generateCss.ts": "6bf8206048897922fdcce9080328b5674f7d78d4697ea90503dd3e0c994c9b5a"
       },
-      "head": "29fa464e7731a4939e753846d04732abdb8add2e",
+      "head": "41fae61d7fbfb3a40d3365c9f9e9fb046634a808",
       "outcome": "updated",
-      "reason": "Added size queries: SKILL.md gained a Size queries section, vocabulary and precedence; errors.md gained the new type errors and warnings; sizeQueryProblem.ts is a new source. Other changes add no guidance beyond that and REFERENCE.md.",
+      "reason": "Vite plugin (#48): SKILL.md defines precompiled definitions and asks for literal or same-file constant arguments; errors.md explains the plugin's build warning and strict mode; REFERENCE documents the plugin. Core and plugin source changes don't alter layout guidance.",
       "evidence": [
-        "Changed: packages/core/src/generateCss.ts at 29fa464e7731a4939e753846d04732abdb8add2e"
+        "Changed: packages/core/src/generateCss.ts at 41fae61d7fbfb3a40d3365c9f9e9fb046634a808"
       ]
     },
     "source:packages/core/src/markup.ts": {
@@ -528,15 +528,15 @@
       ]
     },
     "source:packages/core/src/adapter/precompiled.ts": {
-      "fingerprint": "818f88640b6ae6991e6dda8b5f7350395ab58769973a9f6f1291454ec15a43ea",
+      "fingerprint": "7be76ad680f29494ab1f19f56ae793a5197ae692d8f855ecfb0ac40d6dffc7d2",
       "snapshot": {
-        "packages/core/src/adapter/precompiled.ts": "28d208da4cc80418484b5909f6166841548c081dc3bcd73a318dcfed0c9cf5ef"
+        "packages/core/src/adapter/precompiled.ts": "2b65bb52144c383c90662cb02624328ca5c49212da8f16762a344a890e5b8806"
       },
-      "head": "49b1f7c15e1e8b91891a151bbaaec51dcf04e42d",
-      "outcome": "no-change",
-      "reason": "#66 moves the precompiled-definition check and the per-render style collector into typed-grid-areas/adapter. It is adapter-author API only; app-facing usage, defineLayout and adapter components are unchanged, so the skill's guidance still holds.",
+      "head": "41fae61d7fbfb3a40d3365c9f9e9fb046634a808",
+      "outcome": "updated",
+      "reason": "Vite plugin (#48): SKILL.md defines precompiled definitions and asks for literal or same-file constant arguments; errors.md explains the plugin's build warning and strict mode; REFERENCE documents the plugin. Core and plugin source changes don't alter layout guidance.",
       "evidence": [
-        "Changed: packages/core/src/adapter/precompiled.ts at 49b1f7c15e1e8b91891a151bbaaec51dcf04e42d"
+        "Changed: packages/core/src/adapter/precompiled.ts at 41fae61d7fbfb3a40d3365c9f9e9fb046634a808"
       ]
     },
     "source:packages/lit/src/styleSheets.ts": {
@@ -585,6 +585,126 @@
       "reason": "#66 moves the precompiled-definition check and the per-render style collector into typed-grid-areas/adapter. It is adapter-author API only; app-facing usage, defineLayout and adapter components are unchanged, so the skill's guidance still holds.",
       "evidence": [
         "Changed: packages/vue/src/gridStyles.ts at 49b1f7c15e1e8b91891a151bbaaec51dcf04e42d"
+      ]
+    },
+    "source:packages/vite/src/definitionInput.ts": {
+      "fingerprint": "b0de90be087f23c8391e61a92f81e77277689d634e5ac2a703ca9ef5493ab6be",
+      "snapshot": {
+        "packages/vite/src/definitionInput.ts": "06cca24abc5cdcfc8670c64e07bee9b1d8279ad992405d5b491353ab6e28fa30"
+      },
+      "head": "41fae61d7fbfb3a40d3365c9f9e9fb046634a808",
+      "outcome": "updated",
+      "reason": "Vite plugin (#48): SKILL.md defines precompiled definitions and asks for literal or same-file constant arguments; errors.md explains the plugin's build warning and strict mode; REFERENCE documents the plugin. Core and plugin source changes don't alter layout guidance.",
+      "evidence": [
+        "Changed: packages/vite/src/definitionInput.ts at 41fae61d7fbfb3a40d3365c9f9e9fb046634a808"
+      ]
+    },
+    "source:packages/vite/src/fixtures/imported/app.ts": {
+      "fingerprint": "205f5eba80b063c9d840fe476e7c0d1ad0e2529bcb724d8d2ea42dbfb5ae7756",
+      "snapshot": {
+        "packages/vite/src/fixtures/imported/app.ts": "8984d84450f04da5589aaed293214b82819b1261acd435f03b30a4b6c5c79b7b"
+      },
+      "head": "41fae61d7fbfb3a40d3365c9f9e9fb046634a808",
+      "outcome": "updated",
+      "reason": "Vite plugin (#48): SKILL.md defines precompiled definitions and asks for literal or same-file constant arguments; errors.md explains the plugin's build warning and strict mode; REFERENCE documents the plugin. Core and plugin source changes don't alter layout guidance.",
+      "evidence": [
+        "Changed: packages/vite/src/fixtures/imported/app.ts at 41fae61d7fbfb3a40d3365c9f9e9fb046634a808"
+      ]
+    },
+    "source:packages/vite/src/fixtures/imported/areas.ts": {
+      "fingerprint": "e35fd7cbd32d93a51edd83ba527c5c693c16c4554154e2957d497d29e5af5c50",
+      "snapshot": {
+        "packages/vite/src/fixtures/imported/areas.ts": "384366a17a0e06e5112f67718fcb84b9f6b3927d28be4d9cc58f4a9dd10960d3"
+      },
+      "head": "41fae61d7fbfb3a40d3365c9f9e9fb046634a808",
+      "outcome": "updated",
+      "reason": "Vite plugin (#48): SKILL.md defines precompiled definitions and asks for literal or same-file constant arguments; errors.md explains the plugin's build warning and strict mode; REFERENCE documents the plugin. Core and plugin source changes don't alter layout guidance.",
+      "evidence": [
+        "Changed: packages/vite/src/fixtures/imported/areas.ts at 41fae61d7fbfb3a40d3365c9f9e9fb046634a808"
+      ]
+    },
+    "source:packages/vite/src/fixtures/precompiled/app.ts": {
+      "fingerprint": "61298083a894552fb65d4d2443872717f0c6e1632490fbee18155a818d5a2178",
+      "snapshot": {
+        "packages/vite/src/fixtures/precompiled/app.ts": "02105726cd3026feea9c63faaf4d9c77364e0e115defe0cd90342af3e09c3ae7"
+      },
+      "head": "41fae61d7fbfb3a40d3365c9f9e9fb046634a808",
+      "outcome": "updated",
+      "reason": "Vite plugin (#48): SKILL.md defines precompiled definitions and asks for literal or same-file constant arguments; errors.md explains the plugin's build warning and strict mode; REFERENCE documents the plugin. Core and plugin source changes don't alter layout guidance.",
+      "evidence": [
+        "Changed: packages/vite/src/fixtures/precompiled/app.ts at 41fae61d7fbfb3a40d3365c9f9e9fb046634a808"
+      ]
+    },
+    "source:packages/vite/src/index.ts": {
+      "fingerprint": "751842f4a95a460d9a8579921712205a6845ea8ca6ca3b12888558d3e3e6f0ee",
+      "snapshot": {
+        "packages/vite/src/index.ts": "2a8a7e25c2d29bb14a4f4202e1d4a83ead0a551156691e6846c3ba90dbb46ab7"
+      },
+      "head": "41fae61d7fbfb3a40d3365c9f9e9fb046634a808",
+      "outcome": "updated",
+      "reason": "Vite plugin (#48): SKILL.md defines precompiled definitions and asks for literal or same-file constant arguments; errors.md explains the plugin's build warning and strict mode; REFERENCE documents the plugin. Core and plugin source changes don't alter layout guidance.",
+      "evidence": [
+        "Changed: packages/vite/src/index.ts at 41fae61d7fbfb3a40d3365c9f9e9fb046634a808"
+      ]
+    },
+    "source:packages/vite/src/precompile.ts": {
+      "fingerprint": "316ffd28852ecffa21f40ff34679912ed5cf60db20a0d6b7c6a2fca0cc430820",
+      "snapshot": {
+        "packages/vite/src/precompile.ts": "f3e46e813bd1fa077a170d77fd85ca8ee3951594b8dd1b133d4c4ccd62927e7b"
+      },
+      "head": "41fae61d7fbfb3a40d3365c9f9e9fb046634a808",
+      "outcome": "updated",
+      "reason": "Vite plugin (#48): SKILL.md defines precompiled definitions and asks for literal or same-file constant arguments; errors.md explains the plugin's build warning and strict mode; REFERENCE documents the plugin. Core and plugin source changes don't alter layout guidance.",
+      "evidence": [
+        "Changed: packages/vite/src/precompile.ts at 41fae61d7fbfb3a40d3365c9f9e9fb046634a808"
+      ]
+    },
+    "source:packages/vite/src/staticValue.ts": {
+      "fingerprint": "c208181a21d4c5c38043b86327d20c77fca3abe539e064b952c4c176f76dbb2a",
+      "snapshot": {
+        "packages/vite/src/staticValue.ts": "0284378eba4c7f27cc72b99b65f19898f2b3be5220d19ecacd1a0a897b7fd3e0"
+      },
+      "head": "41fae61d7fbfb3a40d3365c9f9e9fb046634a808",
+      "outcome": "updated",
+      "reason": "Vite plugin (#48): SKILL.md defines precompiled definitions and asks for literal or same-file constant arguments; errors.md explains the plugin's build warning and strict mode; REFERENCE documents the plugin. Core and plugin source changes don't alter layout guidance.",
+      "evidence": [
+        "Changed: packages/vite/src/staticValue.ts at 41fae61d7fbfb3a40d3365c9f9e9fb046634a808"
+      ]
+    },
+    "source:packages/vite/tsconfig.build.json": {
+      "fingerprint": "e528239b2178e5c2f655532546c15c52a06ebe6b54311af589e240ef07c87f11",
+      "snapshot": {
+        "packages/vite/tsconfig.build.json": "1490d06a46b68259de89bc170d7c348bcf1430617ffabd5ed822b3d31a36ad5e"
+      },
+      "head": "41fae61d7fbfb3a40d3365c9f9e9fb046634a808",
+      "outcome": "updated",
+      "reason": "Vite plugin (#48): SKILL.md defines precompiled definitions and asks for literal or same-file constant arguments; errors.md explains the plugin's build warning and strict mode; REFERENCE documents the plugin. Core and plugin source changes don't alter layout guidance.",
+      "evidence": [
+        "Changed: packages/vite/tsconfig.build.json at 41fae61d7fbfb3a40d3365c9f9e9fb046634a808"
+      ]
+    },
+    "source:packages/vite/tsconfig.json": {
+      "fingerprint": "a8ca42420d1187d0a4c2f7c9bdff6afab8e16d7d9ebfb65d11b38d3050922fc9",
+      "snapshot": {
+        "packages/vite/tsconfig.json": "473497ed354be11251460812becc723b8d5ce933608f132e80d0f82c0c1b0792"
+      },
+      "head": "41fae61d7fbfb3a40d3365c9f9e9fb046634a808",
+      "outcome": "updated",
+      "reason": "Vite plugin (#48): SKILL.md defines precompiled definitions and asks for literal or same-file constant arguments; errors.md explains the plugin's build warning and strict mode; REFERENCE documents the plugin. Core and plugin source changes don't alter layout guidance.",
+      "evidence": [
+        "Changed: packages/vite/tsconfig.json at 41fae61d7fbfb3a40d3365c9f9e9fb046634a808"
+      ]
+    },
+    "source:packages/vite/vitest.config.ts": {
+      "fingerprint": "27b8b0c25f54d84650bd6a92fcf7595d81731c63a269ffe80885b058bea50662",
+      "snapshot": {
+        "packages/vite/vitest.config.ts": "55fe3e7c0cfb6bd487ff72bf71960e6a3cd69bb59cf1937250d6bd1f3aef8fec"
+      },
+      "head": "41fae61d7fbfb3a40d3365c9f9e9fb046634a808",
+      "outcome": "updated",
+      "reason": "Vite plugin (#48): SKILL.md defines precompiled definitions and asks for literal or same-file constant arguments; errors.md explains the plugin's build warning and strict mode; REFERENCE documents the plugin. Core and plugin source changes don't alter layout guidance.",
+      "evidence": [
+        "Changed: packages/vite/vitest.config.ts at 41fae61d7fbfb3a40d3365c9f9e9fb046634a808"
       ]
     }
   }
