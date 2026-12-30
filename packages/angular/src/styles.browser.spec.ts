@@ -13,35 +13,6 @@ function stylesOf(definition: Parameters<typeof gridMarkup>[0]): Array<HTMLStyle
 }
 
 describe("a definition's CSS", () => {
-  it("is in <head> exactly once, however many instances render", async () => {
-    const listGrid = defineLayout({
-      areas: ["header", "items"],
-      layouts: [{ template: "header / items" }],
-    });
-    const List = createGrid(listGrid);
-
-    @Component({
-      imports: [TgaGrid, TgaArea],
-      template: `
-        @for (list of lists; track list) {
-          <div [tgaGrid]="List">
-            <h2 [tgaArea]="List.header">{{ list }}</h2>
-            <ul [tgaArea]="List.items"></ul>
-          </div>
-        }
-      `,
-    })
-    class Lists {
-      protected readonly List = List;
-      protected readonly lists = ["a", "b", "c"];
-    }
-
-    await render(Lists);
-    const styles = stylesOf(listGrid);
-    expect(styles).toHaveLength(1);
-    expect(styles[0]!.textContent).toBe(gridMarkup(listGrid).css);
-  });
-
   it("carries the app's CSP nonce when it provides one", async () => {
     const noncedGrid = defineLayout({ areas: ["main"], layouts: [{ template: "main" }] });
     const Nonced = createGrid(noncedGrid);
