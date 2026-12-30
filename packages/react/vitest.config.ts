@@ -31,6 +31,8 @@ const developmentSpecs = "src/**/*.development.browser.spec.{ts,tsx}";
 const developmentDefine = { "process.env.NODE_ENV": JSON.stringify("development") };
 
 export default defineConfig({
+  // Optimized up front, so Vite doesn't reload a browser spec that first imports one.
+  optimizeDeps: { include: ["react-dom/client", "react-dom/server"] },
   test: {
     globals: true,
     projects: [
@@ -40,7 +42,7 @@ export default defineConfig({
           name: "unit",
           environment: "happy-dom",
           include: ["src/**/*.spec.{ts,tsx}"],
-          exclude: ["src/**/*.browser.spec.{ts,tsx}", "src/**/*.node.spec.ts"],
+          exclude: ["src/**/*.browser.spec.{ts,tsx}", "src/**/*.node.spec.{ts,tsx}"],
           setupFiles: ["src/test-setup.ts"],
         },
       },
@@ -50,7 +52,7 @@ export default defineConfig({
         test: {
           name: "node",
           environment: "node",
-          include: ["src/**/*.node.spec.ts"],
+          include: ["src/**/*.node.spec.{ts,tsx}"],
         },
       },
       {
