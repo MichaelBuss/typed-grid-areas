@@ -3,9 +3,9 @@
   "baseline": "5c28744021dd9d569588d59c256162bbf08d0457",
   "items": {
     "skill:packages/core/skills/typed-grid-areas/SKILL.md": {
-      "fingerprint": "5869607c5f4e887cac549c7571e1b8adb9fc8e10e887fddf4e4af20b5bd2cee6",
+      "fingerprint": "777c74803a2f489c2d39c5e11e8e4bfd1fc259a918bb795b981a05f4286c133f",
       "snapshot": {
-        "REFERENCE.md": "53b6e9db1766102890444834c698cb5fce41c0479bec0b8c763ab634ac7811d7",
+        "REFERENCE.md": "c83793fe5602ef8ff03debf3790bec3b3a419690d360253b423c741dc455d181",
         "packages/core/skills/typed-grid-areas/SKILL.md": "dfe89669d35d9ad4601ad34f0db5fd6375c38e78d0a84ddd789263bd1b6eda8f",
         "packages/core/skills/typed-grid-areas/references/errors.md": "83a0d2d1179a3e7bd9467864e8c2473a56af28725c1a67ef3d59cf6c09e5718b",
         "packages/core/skills/typed-grid-areas/references/examples.md": "ba314316b8b9521630d7dce6e79225097eff49fdac93ea36299476e53369a733",
@@ -16,17 +16,17 @@
         "packages/core/src/sizeQueryProblem.ts": "475d640b4105b552665c8b915411451e49d954ec9940711a79e59bb98c211609",
         "packages/core/src/validateGridConfig.ts": "3416a207530a0bb6236f6af81cb1d7adc32583526bac8984a26112647cc4c018"
       },
-      "head": "7b55eccb90cc79a3d21d2a4630b6a047cad12f14",
-      "outcome": "updated",
-      "reason": "Debug step for a class on a slot that does nothing: declare the typed-grid-areas layer first (Tailwind v4, #98).",
+      "head": "a386e675c92965822ad8aa175445960d6bd5495c",
+      "outcome": "no-change",
+      "reason": "The skill's guidance on precompiled definitions still holds: these changes run the acceptance and conformance suites with precompiled definitions, make the plugin work after Analog's Angular plugin, and add a Zero JavaScript table to the README and REFERENCE.md. No API, warning or error message the skill documents changed.",
       "evidence": [
-        "Changed: REFERENCE.md, packages/core/skills/typed-grid-areas/SKILL.md at 7b55eccb90cc79a3d21d2a4630b6a047cad12f14"
+        "Changed: REFERENCE.md at a386e675c92965822ad8aa175445960d6bd5495c"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "0f2d608cf8239947595d186440d7dfff4f17995072bb72cd85a5da01dc90855f",
+      "fingerprint": "8fd25c0a77e190d885f504e5b7294fe9e0c823eddc90fda9923c48888b816ff1",
       "snapshot": {
-        "REFERENCE.md": "53b6e9db1766102890444834c698cb5fce41c0479bec0b8c763ab634ac7811d7",
+        "REFERENCE.md": "c83793fe5602ef8ff03debf3790bec3b3a419690d360253b423c741dc455d181",
         "_artifacts/domain_map.yaml": "b860380083d88b4e652a56702d349bc68a9f96981c35aedb99c1ed765b64e660",
         "_artifacts/skill_spec.md": "41ff0c605a25d062ccc4020db2b618227934dca83f636683690c6223c2b1647d",
         "_artifacts/skill_tree.yaml": "eb185b7d800f8b1a29e85160add34b8516b3d4ba4b258d2c879ac31cccaeefd5",
@@ -40,11 +40,11 @@
         "packages/core/src/sizeQueryProblem.ts": "475d640b4105b552665c8b915411451e49d954ec9940711a79e59bb98c211609",
         "packages/core/src/validateGridConfig.ts": "3416a207530a0bb6236f6af81cb1d7adc32583526bac8984a26112647cc4c018"
       },
-      "head": "7b55eccb90cc79a3d21d2a4630b6a047cad12f14",
-      "outcome": "updated",
-      "reason": "Debug step for a class on a slot that does nothing: declare the typed-grid-areas layer first (Tailwind v4, #98).",
+      "head": "a386e675c92965822ad8aa175445960d6bd5495c",
+      "outcome": "no-change",
+      "reason": "The skill's guidance on precompiled definitions still holds: these changes run the acceptance and conformance suites with precompiled definitions, make the plugin work after Analog's Angular plugin, and add a Zero JavaScript table to the README and REFERENCE.md. No API, warning or error message the skill documents changed.",
       "evidence": [
-        "Changed: REFERENCE.md, packages/core/skills/typed-grid-areas/SKILL.md at 7b55eccb90cc79a3d21d2a4630b6a047cad12f14"
+        "Changed: REFERENCE.md at a386e675c92965822ad8aa175445960d6bd5495c"
       ]
     },
     "source:skills/typed-grid-areas/SKILL.md": {
@@ -252,15 +252,15 @@
       ]
     },
     "source:packages/react/vitest.config.ts": {
-      "fingerprint": "575c5267a59b232304fc23e89235395c8c8d2020880914e00a6d03754422f4eb",
+      "fingerprint": "4e8432200f2fc28814dbbc9c49c8eaa79776da54a1c524ec21168bfeda822628",
       "snapshot": {
-        "packages/react/vitest.config.ts": "c103a1f4e42e38a3bce149fb57ed69c257551cbe26828f3e2b06057931699304"
+        "packages/react/vitest.config.ts": "c91d4805d186a0b3766fd45f8196f785a2edecaa8e82b89483137c5388ee06d3"
       },
-      "head": "dd28d95c9134d225ba076459990545eac6a1cf08",
+      "head": "a386e675c92965822ad8aa175445960d6bd5495c",
       "outcome": "no-change",
-      "reason": "Test-only change: the adapter conformance suite and shared test helpers. No adapter or core behaviour, API or docs changed, so the guidance still holds.",
+      "reason": "The skill's guidance on precompiled definitions still holds: these changes run the acceptance and conformance suites with precompiled definitions, make the plugin work after Analog's Angular plugin, and add a Zero JavaScript table to the README and REFERENCE.md. No API, warning or error message the skill documents changed.",
       "evidence": [
-        "Changed: packages/react/vitest.config.ts at dd28d95c9134d225ba076459990545eac6a1cf08"
+        "Changed: packages/react/vitest.config.ts at a386e675c92965822ad8aa175445960d6bd5495c"
       ]
     },
     "source:GLOSSARY.md": {
@@ -312,15 +312,15 @@
       ]
     },
     "source:README.md": {
-      "fingerprint": "5eb4e985777f0ecf29e73bbd3013e155993393f60d908491d5b2b3c56b205233",
+      "fingerprint": "4387d644831e23d214f13d93e7b6b4873e89acfade7c0195cc792f6c20f6cf37",
       "snapshot": {
-        "README.md": "8f7f62e2b8456b377fbd71ff91af4d41327d82d5d4ee2bd771c695cf09b9d32b"
+        "README.md": "a5f54a0c36c5b456e60b536003933237befa83b8a45114d26d9a386972605831"
       },
-      "head": "7b55eccb90cc79a3d21d2a4630b6a047cad12f14",
-      "outcome": "updated",
-      "reason": "Debug step for a class on a slot that does nothing: declare the typed-grid-areas layer first (Tailwind v4, #98).",
+      "head": "a386e675c92965822ad8aa175445960d6bd5495c",
+      "outcome": "no-change",
+      "reason": "The skill's guidance on precompiled definitions still holds: these changes run the acceptance and conformance suites with precompiled definitions, make the plugin work after Analog's Angular plugin, and add a Zero JavaScript table to the README and REFERENCE.md. No API, warning or error message the skill documents changed.",
       "evidence": [
-        "Changed: README.md at 7b55eccb90cc79a3d21d2a4630b6a047cad12f14"
+        "Changed: README.md at a386e675c92965822ad8aa175445960d6bd5495c"
       ]
     },
     "source:packages/angular/finish-dist.ts": {
@@ -636,15 +636,15 @@
       ]
     },
     "source:packages/vite/src/index.ts": {
-      "fingerprint": "751842f4a95a460d9a8579921712205a6845ea8ca6ca3b12888558d3e3e6f0ee",
+      "fingerprint": "700f0e5f7da573b4113f1bf69c59bdae51bf559e3a1fb7dfebec888dfb0501f7",
       "snapshot": {
-        "packages/vite/src/index.ts": "2a8a7e25c2d29bb14a4f4202e1d4a83ead0a551156691e6846c3ba90dbb46ab7"
+        "packages/vite/src/index.ts": "b9de59d60509c2cdb89024b4ee00d6724268debae69e359200da6a6c5223efa6"
       },
-      "head": "41fae61d7fbfb3a40d3365c9f9e9fb046634a808",
-      "outcome": "updated",
-      "reason": "Vite plugin (#48): SKILL.md defines precompiled definitions and asks for literal or same-file constant arguments; errors.md explains the plugin's build warning and strict mode; REFERENCE documents the plugin. Core and plugin source changes don't alter layout guidance.",
+      "head": "a386e675c92965822ad8aa175445960d6bd5495c",
+      "outcome": "no-change",
+      "reason": "The skill's guidance on precompiled definitions still holds: these changes run the acceptance and conformance suites with precompiled definitions, make the plugin work after Analog's Angular plugin, and add a Zero JavaScript table to the README and REFERENCE.md. No API, warning or error message the skill documents changed.",
       "evidence": [
-        "Changed: packages/vite/src/index.ts at 41fae61d7fbfb3a40d3365c9f9e9fb046634a808"
+        "Changed: packages/vite/src/index.ts at a386e675c92965822ad8aa175445960d6bd5495c"
       ]
     },
     "source:packages/vite/src/precompile.ts": {
@@ -708,15 +708,15 @@
       ]
     },
     "source:packages/acceptance/src/conformance/cssOnce.ts": {
-      "fingerprint": "3f551fbc9cc63fc5ab70c214015ba340b1ebf2e2130b4824386a65451b03c2cc",
+      "fingerprint": "d95cb297333a190374df1efbfab06056fb2c5fd9f46c90d6780d72acd8b87c6f",
       "snapshot": {
-        "packages/acceptance/src/conformance/cssOnce.ts": "b8d25ca1b1e8f0bcaf5d46944f137ff17c9baa1b3ea39fad76afb4d88cf4316d"
+        "packages/acceptance/src/conformance/cssOnce.ts": "f6e5d59bd0e2d56fef156761bad3559cc00dbd571538bee066834c6c20067c91"
       },
-      "head": "dd28d95c9134d225ba076459990545eac6a1cf08",
+      "head": "a386e675c92965822ad8aa175445960d6bd5495c",
       "outcome": "no-change",
-      "reason": "Test-only change: the adapter conformance suite and shared test helpers. No adapter or core behaviour, API or docs changed, so the guidance still holds.",
+      "reason": "The skill's guidance on precompiled definitions still holds: these changes run the acceptance and conformance suites with precompiled definitions, make the plugin work after Analog's Angular plugin, and add a Zero JavaScript table to the README and REFERENCE.md. No API, warning or error message the skill documents changed.",
       "evidence": [
-        "Changed: packages/acceptance/src/conformance/cssOnce.ts at dd28d95c9134d225ba076459990545eac6a1cf08"
+        "Changed: packages/acceptance/src/conformance/cssOnce.ts at a386e675c92965822ad8aa175445960d6bd5495c"
       ]
     },
     "source:packages/acceptance/src/conformance/domContract.ts": {
@@ -744,15 +744,15 @@
       ]
     },
     "source:packages/acceptance/src/conformance/index.ts": {
-      "fingerprint": "d6aa06299499f7b7d75aadd83a1ebff7f93f369ea6cc9c21c34366a042c5ef06",
+      "fingerprint": "cd6e70aa2bf95585af9b278abfbef14facb6696363f1474440eee18dd9fd803d",
       "snapshot": {
-        "packages/acceptance/src/conformance/index.ts": "c9d9072ac927959dd6c88c494e6ee0242e5b7ed41f3969d12e825fdfd4d5b1b6"
+        "packages/acceptance/src/conformance/index.ts": "f0c4393a57c47112469092c58e67b54a99e95305f6b3e3a930c4add8e7217b01"
       },
-      "head": "dd28d95c9134d225ba076459990545eac6a1cf08",
+      "head": "a386e675c92965822ad8aa175445960d6bd5495c",
       "outcome": "no-change",
-      "reason": "Test-only change: the adapter conformance suite and shared test helpers. No adapter or core behaviour, API or docs changed, so the guidance still holds.",
+      "reason": "The skill's guidance on precompiled definitions still holds: these changes run the acceptance and conformance suites with precompiled definitions, make the plugin work after Analog's Angular plugin, and add a Zero JavaScript table to the README and REFERENCE.md. No API, warning or error message the skill documents changed.",
       "evidence": [
-        "Changed: packages/acceptance/src/conformance/index.ts at dd28d95c9134d225ba076459990545eac6a1cf08"
+        "Changed: packages/acceptance/src/conformance/index.ts at a386e675c92965822ad8aa175445960d6bd5495c"
       ]
     },
     "source:packages/acceptance/src/conformance/serverRendering.ts": {
@@ -981,6 +981,294 @@
       "reason": "Test-only change: the adapter conformance suite and shared test helpers. No adapter or core behaviour, API or docs changed, so the guidance still holds.",
       "evidence": [
         "Changed: packages/vue/src/test-utils/serverDefinitions.ts at dd28d95c9134d225ba076459990545eac6a1cf08"
+      ]
+    },
+    "source:packages/acceptance/src/conformance/output.ts": {
+      "fingerprint": "ab0ec67ceac7d3f826992754592aa0e4897116c2bd01eddcc886b509e965b878",
+      "snapshot": {
+        "packages/acceptance/src/conformance/output.ts": "79a8ecb210c87a8c9c8bf9d3c0e1f95dab312e98402bded6e357869b35c61ea8"
+      },
+      "head": "a386e675c92965822ad8aa175445960d6bd5495c",
+      "outcome": "no-change",
+      "reason": "The skill's guidance on precompiled definitions still holds: these changes run the acceptance and conformance suites with precompiled definitions, make the plugin work after Analog's Angular plugin, and add a Zero JavaScript table to the README and REFERENCE.md. No API, warning or error message the skill documents changed.",
+      "evidence": [
+        "Changed: packages/acceptance/src/conformance/output.ts at a386e675c92965822ad8aa175445960d6bd5495c"
+      ]
+    },
+    "source:packages/angular/src/__snapshots__/output.css": {
+      "fingerprint": "68c3f0d7d8c28d255af698a3330b17b2d7e57fdf6a01f858d4f6e2da6e45dc1d",
+      "snapshot": {
+        "packages/angular/src/__snapshots__/output.css": "1d3a2dd0e62d374916b905ac9e5dd7cc4f6f3c35e55035e17f43aae6f61ad3c6"
+      },
+      "head": "a386e675c92965822ad8aa175445960d6bd5495c",
+      "outcome": "no-change",
+      "reason": "The skill's guidance on precompiled definitions still holds: these changes run the acceptance and conformance suites with precompiled definitions, make the plugin work after Analog's Angular plugin, and add a Zero JavaScript table to the README and REFERENCE.md. No API, warning or error message the skill documents changed.",
+      "evidence": [
+        "Changed: packages/angular/src/__snapshots__/output.css at a386e675c92965822ad8aa175445960d6bd5495c"
+      ]
+    },
+    "source:packages/angular/src/__snapshots__/output.html": {
+      "fingerprint": "254bee238e4c276fb06a60a97388dd9343f78070dccdd90844104a43ffa0f610",
+      "snapshot": {
+        "packages/angular/src/__snapshots__/output.html": "25f41b817956d4aa05fb6f0559c0e233cc7cbd287b7a136114e3ca423e108356"
+      },
+      "head": "a386e675c92965822ad8aa175445960d6bd5495c",
+      "outcome": "no-change",
+      "reason": "The skill's guidance on precompiled definitions still holds: these changes run the acceptance and conformance suites with precompiled definitions, make the plugin work after Analog's Angular plugin, and add a Zero JavaScript table to the README and REFERENCE.md. No API, warning or error message the skill documents changed.",
+      "evidence": [
+        "Changed: packages/angular/src/__snapshots__/output.html at a386e675c92965822ad8aa175445960d6bd5495c"
+      ]
+    },
+    "source:packages/angular/vitest.config.ts": {
+      "fingerprint": "ed25a20c1212d8643c9ed03fe5c98464522a0341bc48ef6bb15b5f8c88e5e184",
+      "snapshot": {
+        "packages/angular/vitest.config.ts": "a0621cca35666c97ff2c4a727edde9f321bd89cc1d4b3fd6fcfa792556045410"
+      },
+      "head": "a386e675c92965822ad8aa175445960d6bd5495c",
+      "outcome": "no-change",
+      "reason": "The skill's guidance on precompiled definitions still holds: these changes run the acceptance and conformance suites with precompiled definitions, make the plugin work after Analog's Angular plugin, and add a Zero JavaScript table to the README and REFERENCE.md. No API, warning or error message the skill documents changed.",
+      "evidence": [
+        "Changed: packages/angular/vitest.config.ts at a386e675c92965822ad8aa175445960d6bd5495c"
+      ]
+    },
+    "source:packages/lit/src/__snapshots__/output.css": {
+      "fingerprint": "73884119953941b1650ee07e2e3fbfdd81d9cbcc68ce8d6c864fe744b772d003",
+      "snapshot": {
+        "packages/lit/src/__snapshots__/output.css": "1d3a2dd0e62d374916b905ac9e5dd7cc4f6f3c35e55035e17f43aae6f61ad3c6"
+      },
+      "head": "a386e675c92965822ad8aa175445960d6bd5495c",
+      "outcome": "no-change",
+      "reason": "The skill's guidance on precompiled definitions still holds: these changes run the acceptance and conformance suites with precompiled definitions, make the plugin work after Analog's Angular plugin, and add a Zero JavaScript table to the README and REFERENCE.md. No API, warning or error message the skill documents changed.",
+      "evidence": [
+        "Changed: packages/lit/src/__snapshots__/output.css at a386e675c92965822ad8aa175445960d6bd5495c"
+      ]
+    },
+    "source:packages/lit/src/__snapshots__/output.html": {
+      "fingerprint": "0ae5a46c8a78f1cdff6688a6475e3cf34f5eae3a10bd11340ff3e1df1ac86679",
+      "snapshot": {
+        "packages/lit/src/__snapshots__/output.html": "1a5032d972f0aa403ce8277f9a8bdb733e2d6ea8a70543cbad160939b71d8104"
+      },
+      "head": "a386e675c92965822ad8aa175445960d6bd5495c",
+      "outcome": "no-change",
+      "reason": "The skill's guidance on precompiled definitions still holds: these changes run the acceptance and conformance suites with precompiled definitions, make the plugin work after Analog's Angular plugin, and add a Zero JavaScript table to the README and REFERENCE.md. No API, warning or error message the skill documents changed.",
+      "evidence": [
+        "Changed: packages/lit/src/__snapshots__/output.html at a386e675c92965822ad8aa175445960d6bd5495c"
+      ]
+    },
+    "source:packages/lit/vitest.config.ts": {
+      "fingerprint": "6081a06b9e6249df5cc44087c39f8ee69437c289409a0937890222cf0e5d466e",
+      "snapshot": {
+        "packages/lit/vitest.config.ts": "354b0487c00c61c53b25c4aa947e34ec830e247db78b6b40af2dd82c3d9deccc"
+      },
+      "head": "a386e675c92965822ad8aa175445960d6bd5495c",
+      "outcome": "no-change",
+      "reason": "The skill's guidance on precompiled definitions still holds: these changes run the acceptance and conformance suites with precompiled definitions, make the plugin work after Analog's Angular plugin, and add a Zero JavaScript table to the README and REFERENCE.md. No API, warning or error message the skill documents changed.",
+      "evidence": [
+        "Changed: packages/lit/vitest.config.ts at a386e675c92965822ad8aa175445960d6bd5495c"
+      ]
+    },
+    "source:packages/octane/src/__snapshots__/output.css": {
+      "fingerprint": "fd58e50a1b448582d47f45a45e31bf59db820e99cde017ac0e02ad57449f1633",
+      "snapshot": {
+        "packages/octane/src/__snapshots__/output.css": "1d3a2dd0e62d374916b905ac9e5dd7cc4f6f3c35e55035e17f43aae6f61ad3c6"
+      },
+      "head": "a386e675c92965822ad8aa175445960d6bd5495c",
+      "outcome": "no-change",
+      "reason": "The skill's guidance on precompiled definitions still holds: these changes run the acceptance and conformance suites with precompiled definitions, make the plugin work after Analog's Angular plugin, and add a Zero JavaScript table to the README and REFERENCE.md. No API, warning or error message the skill documents changed.",
+      "evidence": [
+        "Changed: packages/octane/src/__snapshots__/output.css at a386e675c92965822ad8aa175445960d6bd5495c"
+      ]
+    },
+    "source:packages/octane/src/__snapshots__/output.html": {
+      "fingerprint": "33c9e8d7ede5b9410e6379f5f5d11d25f04f7fdcdb3b9be2dbe146f0d9e91f4c",
+      "snapshot": {
+        "packages/octane/src/__snapshots__/output.html": "6bbac6d7e02f68a5064631f7f6a7f0062fe2f01938a1546ecfd374c57362fa7a"
+      },
+      "head": "a386e675c92965822ad8aa175445960d6bd5495c",
+      "outcome": "no-change",
+      "reason": "The skill's guidance on precompiled definitions still holds: these changes run the acceptance and conformance suites with precompiled definitions, make the plugin work after Analog's Angular plugin, and add a Zero JavaScript table to the README and REFERENCE.md. No API, warning or error message the skill documents changed.",
+      "evidence": [
+        "Changed: packages/octane/src/__snapshots__/output.html at a386e675c92965822ad8aa175445960d6bd5495c"
+      ]
+    },
+    "source:packages/octane/vitest.config.ts": {
+      "fingerprint": "28d4d8d5a50a6be13b8758d38c38cfb5f08c540e01c505b32b7bc674863cd40b",
+      "snapshot": {
+        "packages/octane/vitest.config.ts": "4da130c01b32cfa98062d06dde87bfb3caa8e207a8bcf6643de7da6c0d3998ed"
+      },
+      "head": "a386e675c92965822ad8aa175445960d6bd5495c",
+      "outcome": "no-change",
+      "reason": "The skill's guidance on precompiled definitions still holds: these changes run the acceptance and conformance suites with precompiled definitions, make the plugin work after Analog's Angular plugin, and add a Zero JavaScript table to the README and REFERENCE.md. No API, warning or error message the skill documents changed.",
+      "evidence": [
+        "Changed: packages/octane/vitest.config.ts at a386e675c92965822ad8aa175445960d6bd5495c"
+      ]
+    },
+    "source:packages/preact/src/__snapshots__/output.css": {
+      "fingerprint": "57ca0bceb1f09f7d79eab8e000859f999d25624ed7dc5cb985ce9faeafb5acfb",
+      "snapshot": {
+        "packages/preact/src/__snapshots__/output.css": "1d3a2dd0e62d374916b905ac9e5dd7cc4f6f3c35e55035e17f43aae6f61ad3c6"
+      },
+      "head": "a386e675c92965822ad8aa175445960d6bd5495c",
+      "outcome": "no-change",
+      "reason": "The skill's guidance on precompiled definitions still holds: these changes run the acceptance and conformance suites with precompiled definitions, make the plugin work after Analog's Angular plugin, and add a Zero JavaScript table to the README and REFERENCE.md. No API, warning or error message the skill documents changed.",
+      "evidence": [
+        "Changed: packages/preact/src/__snapshots__/output.css at a386e675c92965822ad8aa175445960d6bd5495c"
+      ]
+    },
+    "source:packages/preact/src/__snapshots__/output.html": {
+      "fingerprint": "0209a9383fbdad4b043dca9831712d989f649f46fe25c8d5f408f3640db92381",
+      "snapshot": {
+        "packages/preact/src/__snapshots__/output.html": "6bbac6d7e02f68a5064631f7f6a7f0062fe2f01938a1546ecfd374c57362fa7a"
+      },
+      "head": "a386e675c92965822ad8aa175445960d6bd5495c",
+      "outcome": "no-change",
+      "reason": "The skill's guidance on precompiled definitions still holds: these changes run the acceptance and conformance suites with precompiled definitions, make the plugin work after Analog's Angular plugin, and add a Zero JavaScript table to the README and REFERENCE.md. No API, warning or error message the skill documents changed.",
+      "evidence": [
+        "Changed: packages/preact/src/__snapshots__/output.html at a386e675c92965822ad8aa175445960d6bd5495c"
+      ]
+    },
+    "source:packages/preact/vitest.config.ts": {
+      "fingerprint": "78fc0492767a694dd95034b61ed7b486b8d90a7716cfe72a501ed67e61965dec",
+      "snapshot": {
+        "packages/preact/vitest.config.ts": "789db7e81e7832bf828fe15a4408be82aa0f56fcc4546d1b068c982430c5976b"
+      },
+      "head": "a386e675c92965822ad8aa175445960d6bd5495c",
+      "outcome": "no-change",
+      "reason": "The skill's guidance on precompiled definitions still holds: these changes run the acceptance and conformance suites with precompiled definitions, make the plugin work after Analog's Angular plugin, and add a Zero JavaScript table to the README and REFERENCE.md. No API, warning or error message the skill documents changed.",
+      "evidence": [
+        "Changed: packages/preact/vitest.config.ts at a386e675c92965822ad8aa175445960d6bd5495c"
+      ]
+    },
+    "source:packages/react/src/__snapshots__/output.css": {
+      "fingerprint": "ff1e9a7535eabb98e22f30200a4fff455a007e0d7b8d0ba4aaf55953c9809830",
+      "snapshot": {
+        "packages/react/src/__snapshots__/output.css": "1d3a2dd0e62d374916b905ac9e5dd7cc4f6f3c35e55035e17f43aae6f61ad3c6"
+      },
+      "head": "a386e675c92965822ad8aa175445960d6bd5495c",
+      "outcome": "no-change",
+      "reason": "The skill's guidance on precompiled definitions still holds: these changes run the acceptance and conformance suites with precompiled definitions, make the plugin work after Analog's Angular plugin, and add a Zero JavaScript table to the README and REFERENCE.md. No API, warning or error message the skill documents changed.",
+      "evidence": [
+        "Changed: packages/react/src/__snapshots__/output.css at a386e675c92965822ad8aa175445960d6bd5495c"
+      ]
+    },
+    "source:packages/react/src/__snapshots__/output.html": {
+      "fingerprint": "88d8574659ea966dc4168233d74250b1abd06769f11e146e948c37eda6d59f27",
+      "snapshot": {
+        "packages/react/src/__snapshots__/output.html": "6bbac6d7e02f68a5064631f7f6a7f0062fe2f01938a1546ecfd374c57362fa7a"
+      },
+      "head": "a386e675c92965822ad8aa175445960d6bd5495c",
+      "outcome": "no-change",
+      "reason": "The skill's guidance on precompiled definitions still holds: these changes run the acceptance and conformance suites with precompiled definitions, make the plugin work after Analog's Angular plugin, and add a Zero JavaScript table to the README and REFERENCE.md. No API, warning or error message the skill documents changed.",
+      "evidence": [
+        "Changed: packages/react/src/__snapshots__/output.html at a386e675c92965822ad8aa175445960d6bd5495c"
+      ]
+    },
+    "source:packages/solid/src/__snapshots__/output.css": {
+      "fingerprint": "de21b6b6540b834d6e86e15fea0335acef8475d7266f22ee97fc1f3e30168f0e",
+      "snapshot": {
+        "packages/solid/src/__snapshots__/output.css": "1d3a2dd0e62d374916b905ac9e5dd7cc4f6f3c35e55035e17f43aae6f61ad3c6"
+      },
+      "head": "a386e675c92965822ad8aa175445960d6bd5495c",
+      "outcome": "no-change",
+      "reason": "The skill's guidance on precompiled definitions still holds: these changes run the acceptance and conformance suites with precompiled definitions, make the plugin work after Analog's Angular plugin, and add a Zero JavaScript table to the README and REFERENCE.md. No API, warning or error message the skill documents changed.",
+      "evidence": [
+        "Changed: packages/solid/src/__snapshots__/output.css at a386e675c92965822ad8aa175445960d6bd5495c"
+      ]
+    },
+    "source:packages/solid/src/__snapshots__/output.html": {
+      "fingerprint": "32eab544f9a201607e41a171fe246b4f293e140fcc8733e3a36456ae5bdaa54e",
+      "snapshot": {
+        "packages/solid/src/__snapshots__/output.html": "6bbac6d7e02f68a5064631f7f6a7f0062fe2f01938a1546ecfd374c57362fa7a"
+      },
+      "head": "a386e675c92965822ad8aa175445960d6bd5495c",
+      "outcome": "no-change",
+      "reason": "The skill's guidance on precompiled definitions still holds: these changes run the acceptance and conformance suites with precompiled definitions, make the plugin work after Analog's Angular plugin, and add a Zero JavaScript table to the README and REFERENCE.md. No API, warning or error message the skill documents changed.",
+      "evidence": [
+        "Changed: packages/solid/src/__snapshots__/output.html at a386e675c92965822ad8aa175445960d6bd5495c"
+      ]
+    },
+    "source:packages/solid/vitest.config.ts": {
+      "fingerprint": "9f32208807d05937380913358780a2411d7db1dafb6c7e62a4e2971e051cd5e2",
+      "snapshot": {
+        "packages/solid/vitest.config.ts": "f6f6bee8fe84a5b605f159cc863f63d8db6fc2be40247b817c805aafc7e3d722"
+      },
+      "head": "a386e675c92965822ad8aa175445960d6bd5495c",
+      "outcome": "no-change",
+      "reason": "The skill's guidance on precompiled definitions still holds: these changes run the acceptance and conformance suites with precompiled definitions, make the plugin work after Analog's Angular plugin, and add a Zero JavaScript table to the README and REFERENCE.md. No API, warning or error message the skill documents changed.",
+      "evidence": [
+        "Changed: packages/solid/vitest.config.ts at a386e675c92965822ad8aa175445960d6bd5495c"
+      ]
+    },
+    "source:packages/svelte/src/__snapshots__/output.css": {
+      "fingerprint": "9f95f56d1975aae019980b9c210455ad05cc9c8cfe3b00a910428b79f4120a9a",
+      "snapshot": {
+        "packages/svelte/src/__snapshots__/output.css": "1d3a2dd0e62d374916b905ac9e5dd7cc4f6f3c35e55035e17f43aae6f61ad3c6"
+      },
+      "head": "a386e675c92965822ad8aa175445960d6bd5495c",
+      "outcome": "no-change",
+      "reason": "The skill's guidance on precompiled definitions still holds: these changes run the acceptance and conformance suites with precompiled definitions, make the plugin work after Analog's Angular plugin, and add a Zero JavaScript table to the README and REFERENCE.md. No API, warning or error message the skill documents changed.",
+      "evidence": [
+        "Changed: packages/svelte/src/__snapshots__/output.css at a386e675c92965822ad8aa175445960d6bd5495c"
+      ]
+    },
+    "source:packages/svelte/src/__snapshots__/output.html": {
+      "fingerprint": "ad85442dc5117ccad970c4a0ba187e6264090b2576f304d7585d246873434d36",
+      "snapshot": {
+        "packages/svelte/src/__snapshots__/output.html": "b5eaca9cb2e60a990a28b28dfe313d633cbc4603292c37e7fdb63dbd240b1e5b"
+      },
+      "head": "a386e675c92965822ad8aa175445960d6bd5495c",
+      "outcome": "no-change",
+      "reason": "The skill's guidance on precompiled definitions still holds: these changes run the acceptance and conformance suites with precompiled definitions, make the plugin work after Analog's Angular plugin, and add a Zero JavaScript table to the README and REFERENCE.md. No API, warning or error message the skill documents changed.",
+      "evidence": [
+        "Changed: packages/svelte/src/__snapshots__/output.html at a386e675c92965822ad8aa175445960d6bd5495c"
+      ]
+    },
+    "source:packages/svelte/vitest.config.ts": {
+      "fingerprint": "c8b88f03037af401939cbb7311cb2da19da494adbe7f0b56042ae1bffe83e96e",
+      "snapshot": {
+        "packages/svelte/vitest.config.ts": "1c108f5872e8396016857f962aa42e5b3bd06a91965b4b3ac58ebf83ddb4c3c1"
+      },
+      "head": "a386e675c92965822ad8aa175445960d6bd5495c",
+      "outcome": "no-change",
+      "reason": "The skill's guidance on precompiled definitions still holds: these changes run the acceptance and conformance suites with precompiled definitions, make the plugin work after Analog's Angular plugin, and add a Zero JavaScript table to the README and REFERENCE.md. No API, warning or error message the skill documents changed.",
+      "evidence": [
+        "Changed: packages/svelte/vitest.config.ts at a386e675c92965822ad8aa175445960d6bd5495c"
+      ]
+    },
+    "source:packages/vue/src/__snapshots__/output.css": {
+      "fingerprint": "ec59c517d2878fc4d0d60f0962f26bc416abf0baaa995cfc1a0516684eebf8ce",
+      "snapshot": {
+        "packages/vue/src/__snapshots__/output.css": "1d3a2dd0e62d374916b905ac9e5dd7cc4f6f3c35e55035e17f43aae6f61ad3c6"
+      },
+      "head": "a386e675c92965822ad8aa175445960d6bd5495c",
+      "outcome": "no-change",
+      "reason": "The skill's guidance on precompiled definitions still holds: these changes run the acceptance and conformance suites with precompiled definitions, make the plugin work after Analog's Angular plugin, and add a Zero JavaScript table to the README and REFERENCE.md. No API, warning or error message the skill documents changed.",
+      "evidence": [
+        "Changed: packages/vue/src/__snapshots__/output.css at a386e675c92965822ad8aa175445960d6bd5495c"
+      ]
+    },
+    "source:packages/vue/src/__snapshots__/output.html": {
+      "fingerprint": "536ae2ba3f2d7048504e547c5c7788b44e27c8c6debc963f5cb1e2a44363f4a2",
+      "snapshot": {
+        "packages/vue/src/__snapshots__/output.html": "6bbac6d7e02f68a5064631f7f6a7f0062fe2f01938a1546ecfd374c57362fa7a"
+      },
+      "head": "a386e675c92965822ad8aa175445960d6bd5495c",
+      "outcome": "no-change",
+      "reason": "The skill's guidance on precompiled definitions still holds: these changes run the acceptance and conformance suites with precompiled definitions, make the plugin work after Analog's Angular plugin, and add a Zero JavaScript table to the README and REFERENCE.md. No API, warning or error message the skill documents changed.",
+      "evidence": [
+        "Changed: packages/vue/src/__snapshots__/output.html at a386e675c92965822ad8aa175445960d6bd5495c"
+      ]
+    },
+    "source:packages/vue/vitest.config.ts": {
+      "fingerprint": "414b3e26fa451d1548b4986859b6cd2bf4cd5f73ab62732614faf781fe758d6b",
+      "snapshot": {
+        "packages/vue/vitest.config.ts": "e54a8f4d0861dddaf38b2ea99f1f99ec58e10d59ad14ea242a42cbc19edd1e3b"
+      },
+      "head": "a386e675c92965822ad8aa175445960d6bd5495c",
+      "outcome": "no-change",
+      "reason": "The skill's guidance on precompiled definitions still holds: these changes run the acceptance and conformance suites with precompiled definitions, make the plugin work after Analog's Angular plugin, and add a Zero JavaScript table to the README and REFERENCE.md. No API, warning or error message the skill documents changed.",
+      "evidence": [
+        "Changed: packages/vue/vitest.config.ts at a386e675c92965822ad8aa175445960d6bd5495c"
       ]
     }
   }
