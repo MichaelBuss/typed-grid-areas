@@ -252,15 +252,15 @@
       ]
     },
     "source:packages/react/vitest.config.ts": {
-      "fingerprint": "c5d8e82f9c874b48d794aa7b6c80dd244a9e58f10dbfb228d7cf268f262a2258",
+      "fingerprint": "575c5267a59b232304fc23e89235395c8c8d2020880914e00a6d03754422f4eb",
       "snapshot": {
-        "packages/react/vitest.config.ts": "55774ca9934d4719a7c88215a37faa92122e77ded5f08888c23c11ffd9b5ade0"
+        "packages/react/vitest.config.ts": "c103a1f4e42e38a3bce149fb57ed69c257551cbe26828f3e2b06057931699304"
       },
-      "head": "7a0e342dea7f77a088614be089aa02a6585c2dbe",
+      "head": "dd28d95c9134d225ba076459990545eac6a1cf08",
       "outcome": "no-change",
-      "reason": "React Compiler and Strict Mode support changes no API, markup or types; the README gains one sentence that the React adapter works under both, which the skill's guidance on writing layouts doesn't depend on.",
+      "reason": "Test-only change: the adapter conformance suite and shared test helpers. No adapter or core behaviour, API or docs changed, so the guidance still holds.",
       "evidence": [
-        "Changed: packages/react/vitest.config.ts at 7a0e342dea7f77a088614be089aa02a6585c2dbe"
+        "Changed: packages/react/vitest.config.ts at dd28d95c9134d225ba076459990545eac6a1cf08"
       ]
     },
     "source:GLOSSARY.md": {
@@ -336,15 +336,15 @@
       ]
     },
     "source:packages/preact/src/test-utils/readmeBlocks.ts": {
-      "fingerprint": "4063cc9a820c45a364405e19f529cfd101a674319824266b2e43b4898576b522",
+      "fingerprint": "2dfdf5d56eedbc213bcb0199b2acbd46ef389b3d6205b16cd494d723feeb2458",
       "snapshot": {
-        "packages/preact/src/test-utils/readmeBlocks.ts": "583f8246a664f62494529c0472f2c1e0850f919ae3e28b04e0fff71784b9c75b"
+        "packages/preact/src/test-utils/readmeBlocks.ts": "c7f91ddf46fc512de37970f66dbd057de1b6a8267f455877a5d2302d7bf58a60"
       },
-      "head": "972d48f20f46f8b763d52b8d768a1024e078af15",
+      "head": "dd28d95c9134d225ba076459990545eac6a1cf08",
       "outcome": "no-change",
-      "reason": "A test helper now reads the Preact blocks of both the README and REFERENCE.md; no API or behaviour changes.",
+      "reason": "Test-only change: the adapter conformance suite and shared test helpers. No adapter or core behaviour, API or docs changed, so the guidance still holds.",
       "evidence": [
-        "packages/preact/src/test-utils/readmeBlocks.ts"
+        "Changed: packages/preact/src/test-utils/readmeBlocks.ts at dd28d95c9134d225ba076459990545eac6a1cf08"
       ]
     },
     "source:packages/core/src/index.ts": {
@@ -705,6 +705,282 @@
       "reason": "Vite plugin (#48): SKILL.md defines precompiled definitions and asks for literal or same-file constant arguments; errors.md explains the plugin's build warning and strict mode; REFERENCE documents the plugin. Core and plugin source changes don't alter layout guidance.",
       "evidence": [
         "Changed: packages/vite/vitest.config.ts at 41fae61d7fbfb3a40d3365c9f9e9fb046634a808"
+      ]
+    },
+    "source:packages/acceptance/src/conformance/cssOnce.ts": {
+      "fingerprint": "3f551fbc9cc63fc5ab70c214015ba340b1ebf2e2130b4824386a65451b03c2cc",
+      "snapshot": {
+        "packages/acceptance/src/conformance/cssOnce.ts": "b8d25ca1b1e8f0bcaf5d46944f137ff17c9baa1b3ea39fad76afb4d88cf4316d"
+      },
+      "head": "dd28d95c9134d225ba076459990545eac6a1cf08",
+      "outcome": "no-change",
+      "reason": "Test-only change: the adapter conformance suite and shared test helpers. No adapter or core behaviour, API or docs changed, so the guidance still holds.",
+      "evidence": [
+        "Changed: packages/acceptance/src/conformance/cssOnce.ts at dd28d95c9134d225ba076459990545eac6a1cf08"
+      ]
+    },
+    "source:packages/acceptance/src/conformance/domContract.ts": {
+      "fingerprint": "ecb0de2bfbea96f42c30c145b6a66283bb76df9fcd5718823b37ccdbf8411cb3",
+      "snapshot": {
+        "packages/acceptance/src/conformance/domContract.ts": "f85f6a86297db1c438917699ad4d71e561edefdae96bcf930833e14d7860ec1c"
+      },
+      "head": "dd28d95c9134d225ba076459990545eac6a1cf08",
+      "outcome": "no-change",
+      "reason": "Test-only change: the adapter conformance suite and shared test helpers. No adapter or core behaviour, API or docs changed, so the guidance still holds.",
+      "evidence": [
+        "Changed: packages/acceptance/src/conformance/domContract.ts at dd28d95c9134d225ba076459990545eac6a1cf08"
+      ]
+    },
+    "source:packages/acceptance/src/conformance/hydration.ts": {
+      "fingerprint": "e6dae7716df27a60f0c821f630c1eef74f18b7e749efca46bdeaaab41844f871",
+      "snapshot": {
+        "packages/acceptance/src/conformance/hydration.ts": "7d7e3fb70802c0c11c64f998220f94c834d158b8ef9e35bd680c94b6d57c255c"
+      },
+      "head": "dd28d95c9134d225ba076459990545eac6a1cf08",
+      "outcome": "no-change",
+      "reason": "Test-only change: the adapter conformance suite and shared test helpers. No adapter or core behaviour, API or docs changed, so the guidance still holds.",
+      "evidence": [
+        "Changed: packages/acceptance/src/conformance/hydration.ts at dd28d95c9134d225ba076459990545eac6a1cf08"
+      ]
+    },
+    "source:packages/acceptance/src/conformance/index.ts": {
+      "fingerprint": "d6aa06299499f7b7d75aadd83a1ebff7f93f369ea6cc9c21c34366a042c5ef06",
+      "snapshot": {
+        "packages/acceptance/src/conformance/index.ts": "c9d9072ac927959dd6c88c494e6ee0242e5b7ed41f3969d12e825fdfd4d5b1b6"
+      },
+      "head": "dd28d95c9134d225ba076459990545eac6a1cf08",
+      "outcome": "no-change",
+      "reason": "Test-only change: the adapter conformance suite and shared test helpers. No adapter or core behaviour, API or docs changed, so the guidance still holds.",
+      "evidence": [
+        "Changed: packages/acceptance/src/conformance/index.ts at dd28d95c9134d225ba076459990545eac6a1cf08"
+      ]
+    },
+    "source:packages/acceptance/src/conformance/serverRendering.ts": {
+      "fingerprint": "7aef84b61f3e6e41a79e634105978e5ea2d870fb9565750cb691fcc23fa81a4e",
+      "snapshot": {
+        "packages/acceptance/src/conformance/serverRendering.ts": "0a855634d117ec1fc30a9f68cf284a184d482a370b80de19b84de5baae69147d"
+      },
+      "head": "dd28d95c9134d225ba076459990545eac6a1cf08",
+      "outcome": "no-change",
+      "reason": "Test-only change: the adapter conformance suite and shared test helpers. No adapter or core behaviour, API or docs changed, so the guidance still holds.",
+      "evidence": [
+        "Changed: packages/acceptance/src/conformance/serverRendering.ts at dd28d95c9134d225ba076459990545eac6a1cf08"
+      ]
+    },
+    "source:packages/acceptance/src/conformance/slotWarnings.ts": {
+      "fingerprint": "8cd6424d3a565c7e7fda5eb825925e61f18171ee76725294d965fbc947fc4a37",
+      "snapshot": {
+        "packages/acceptance/src/conformance/slotWarnings.ts": "854c0d63c406500641670bc5cb5f962fcc5dc01b552fc523d8eb9616e7697d89"
+      },
+      "head": "dd28d95c9134d225ba076459990545eac6a1cf08",
+      "outcome": "no-change",
+      "reason": "Test-only change: the adapter conformance suite and shared test helpers. No adapter or core behaviour, API or docs changed, so the guidance still holds.",
+      "evidence": [
+        "Changed: packages/acceptance/src/conformance/slotWarnings.ts at dd28d95c9134d225ba076459990545eac6a1cf08"
+      ]
+    },
+    "source:packages/acceptance/src/definitions.ts": {
+      "fingerprint": "357a275c373ab08d96c39dae5fc5207eba54e582b87a9ee0ad12b4d36a22dbf4",
+      "snapshot": {
+        "packages/acceptance/src/definitions.ts": "6aa10992545dfaac1254abc8b2059b8c6a9e5a4ea0fe9b35dfc0f3af13d44e88"
+      },
+      "head": "dd28d95c9134d225ba076459990545eac6a1cf08",
+      "outcome": "no-change",
+      "reason": "Test-only change: the adapter conformance suite and shared test helpers. No adapter or core behaviour, API or docs changed, so the guidance still holds.",
+      "evidence": [
+        "Changed: packages/acceptance/src/definitions.ts at dd28d95c9134d225ba076459990545eac6a1cf08"
+      ]
+    },
+    "source:packages/acceptance/src/packaging.ts": {
+      "fingerprint": "0b4c7b2387373b213ad962b2ae12e3d1d3798f2fbc98e219b61c42b907334193",
+      "snapshot": {
+        "packages/acceptance/src/packaging.ts": "93b027ae42830f94e7735c7ff5780dd7d954cea6666a752200a7b77ab7d00f89"
+      },
+      "head": "dd28d95c9134d225ba076459990545eac6a1cf08",
+      "outcome": "no-change",
+      "reason": "Test-only change: the adapter conformance suite and shared test helpers. No adapter or core behaviour, API or docs changed, so the guidance still holds.",
+      "evidence": [
+        "Changed: packages/acceptance/src/packaging.ts at dd28d95c9134d225ba076459990545eac6a1cf08"
+      ]
+    },
+    "source:packages/acceptance/src/readme.ts": {
+      "fingerprint": "53371638cc3969fd9f3a4eee8e77335c0f65844d414bf1bfaadc1458e8e039b3",
+      "snapshot": {
+        "packages/acceptance/src/readme.ts": "fb8a88821f85540b9b3a357410b6e59cdfccba3244dfa3b0134703b20e935997"
+      },
+      "head": "dd28d95c9134d225ba076459990545eac6a1cf08",
+      "outcome": "no-change",
+      "reason": "Test-only change: the adapter conformance suite and shared test helpers. No adapter or core behaviour, API or docs changed, so the guidance still holds.",
+      "evidence": [
+        "Changed: packages/acceptance/src/readme.ts at dd28d95c9134d225ba076459990545eac6a1cf08"
+      ]
+    },
+    "source:packages/angular/src/test-utils/serverApp.ts": {
+      "fingerprint": "e19661975b95f5246b4a5d3147cd0ee77a82be279a7f4d41ef0659cc8def6b77",
+      "snapshot": {
+        "packages/angular/src/test-utils/serverApp.ts": "e8bd9852eadd966525994758132074c0f010ca72d92f33790e3d48bc7226f212"
+      },
+      "head": "dd28d95c9134d225ba076459990545eac6a1cf08",
+      "outcome": "no-change",
+      "reason": "Test-only change: the adapter conformance suite and shared test helpers. No adapter or core behaviour, API or docs changed, so the guidance still holds.",
+      "evidence": [
+        "Changed: packages/angular/src/test-utils/serverApp.ts at dd28d95c9134d225ba076459990545eac6a1cf08"
+      ]
+    },
+    "source:packages/lit/src/test-utils/serverCard.ts": {
+      "fingerprint": "f10a8aa50f90ca27bee603d57e4747dcb0e64e40c5569797c3a4ffe8cc79c2f2",
+      "snapshot": {
+        "packages/lit/src/test-utils/serverCard.ts": "ec0214e7d58cb4717d0318e6e8a420a4f17cfd50aeaa23e53dc3ff722d21d63c"
+      },
+      "head": "dd28d95c9134d225ba076459990545eac6a1cf08",
+      "outcome": "no-change",
+      "reason": "Test-only change: the adapter conformance suite and shared test helpers. No adapter or core behaviour, API or docs changed, so the guidance still holds.",
+      "evidence": [
+        "Changed: packages/lit/src/test-utils/serverCard.ts at dd28d95c9134d225ba076459990545eac6a1cf08"
+      ]
+    },
+    "source:packages/octane/src/test-utils/Hydrated.tsx": {
+      "fingerprint": "0d6c7ae1661d89aa351f19d360754eb05697e247016494cc074e164bbb8cc0d9",
+      "snapshot": {
+        "packages/octane/src/test-utils/Hydrated.tsx": "1d8a781b23c8db156a577ce677fe2d7a61658ffb01fcdafb9ee5682ae27d2b8f"
+      },
+      "head": "dd28d95c9134d225ba076459990545eac6a1cf08",
+      "outcome": "no-change",
+      "reason": "Test-only change: the adapter conformance suite and shared test helpers. No adapter or core behaviour, API or docs changed, so the guidance still holds.",
+      "evidence": [
+        "Changed: packages/octane/src/test-utils/Hydrated.tsx at dd28d95c9134d225ba076459990545eac6a1cf08"
+      ]
+    },
+    "source:packages/preact/src/test-utils/cards.tsx": {
+      "fingerprint": "6dcd8bda040733708e19556f71e31105cc0f9bca24e7f76de143462458a65aff",
+      "snapshot": {
+        "packages/preact/src/test-utils/cards.tsx": "aee92359720565dba237ad2ef2e926bbcd35a0f1c3505b32d964698f733e4d05"
+      },
+      "head": "dd28d95c9134d225ba076459990545eac6a1cf08",
+      "outcome": "no-change",
+      "reason": "Test-only change: the adapter conformance suite and shared test helpers. No adapter or core behaviour, API or docs changed, so the guidance still holds.",
+      "evidence": [
+        "Changed: packages/preact/src/test-utils/cards.tsx at dd28d95c9134d225ba076459990545eac6a1cf08"
+      ]
+    },
+    "source:packages/react/src/test-utils/cards.tsx": {
+      "fingerprint": "756d915f86dc2cd657d44fa243fae5b387e857a61dc1bbe302fb986ae822f4fd",
+      "snapshot": {
+        "packages/react/src/test-utils/cards.tsx": "ce2ebf91a89017499d02763a75617c4d614d57bf990c512acf711486d05c24e5"
+      },
+      "head": "dd28d95c9134d225ba076459990545eac6a1cf08",
+      "outcome": "no-change",
+      "reason": "Test-only change: the adapter conformance suite and shared test helpers. No adapter or core behaviour, API or docs changed, so the guidance still holds.",
+      "evidence": [
+        "Changed: packages/react/src/test-utils/cards.tsx at dd28d95c9134d225ba076459990545eac6a1cf08"
+      ]
+    },
+    "source:packages/solid/src/test-utils/serverApp.tsx": {
+      "fingerprint": "00a169d54fc0c1fbfa457193dc949be047941cf954c874236d3d637616a97dad",
+      "snapshot": {
+        "packages/solid/src/test-utils/serverApp.tsx": "1552631bef55e2c086566d5d2ab9fe970bfd0c3994ea49f820a82e2f7c1fc1b9"
+      },
+      "head": "dd28d95c9134d225ba076459990545eac6a1cf08",
+      "outcome": "no-change",
+      "reason": "Test-only change: the adapter conformance suite and shared test helpers. No adapter or core behaviour, API or docs changed, so the guidance still holds.",
+      "evidence": [
+        "Changed: packages/solid/src/test-utils/serverApp.tsx at dd28d95c9134d225ba076459990545eac6a1cf08"
+      ]
+    },
+    "source:packages/svelte/src/fixtures/Cards.svelte": {
+      "fingerprint": "c7767d0f8a4e673b95012445abef57f83a6e9f95d00a9ecbe857ff3e051cc076",
+      "snapshot": {
+        "packages/svelte/src/fixtures/Cards.svelte": "051f20ae36f99f658ef98ab0c170c35d9c998659a26b24958091223eae9ef6b2"
+      },
+      "head": "dd28d95c9134d225ba076459990545eac6a1cf08",
+      "outcome": "no-change",
+      "reason": "Test-only change: the adapter conformance suite and shared test helpers. No adapter or core behaviour, API or docs changed, so the guidance still holds.",
+      "evidence": [
+        "Changed: packages/svelte/src/fixtures/Cards.svelte at dd28d95c9134d225ba076459990545eac6a1cf08"
+      ]
+    },
+    "source:packages/svelte/src/fixtures/Checked.svelte": {
+      "fingerprint": "a24d5cb3b52ff82bf0b42e27345b759b5644abe1c26c53c37e86f1012ac9589b",
+      "snapshot": {
+        "packages/svelte/src/fixtures/Checked.svelte": "acf8e56db7d32c138056b4b58f5ad1016816e720b09d60ea05c20bb0f33dce60"
+      },
+      "head": "dd28d95c9134d225ba076459990545eac6a1cf08",
+      "outcome": "no-change",
+      "reason": "Test-only change: the adapter conformance suite and shared test helpers. No adapter or core behaviour, API or docs changed, so the guidance still holds.",
+      "evidence": [
+        "Changed: packages/svelte/src/fixtures/Checked.svelte at dd28d95c9134d225ba076459990545eac6a1cf08"
+      ]
+    },
+    "source:packages/svelte/src/fixtures/Contract.svelte": {
+      "fingerprint": "67f96e90aaae63c6589b030875c05c2c202cea3296819b6043b95c5653de1d4b",
+      "snapshot": {
+        "packages/svelte/src/fixtures/Contract.svelte": "4a27102142c4905733cedc1226926ba176600aea1ec90c5aee04590b5779e8c9"
+      },
+      "head": "dd28d95c9134d225ba076459990545eac6a1cf08",
+      "outcome": "no-change",
+      "reason": "Test-only change: the adapter conformance suite and shared test helpers. No adapter or core behaviour, API or docs changed, so the guidance still holds.",
+      "evidence": [
+        "Changed: packages/svelte/src/fixtures/Contract.svelte at dd28d95c9134d225ba076459990545eac6a1cf08"
+      ]
+    },
+    "source:packages/svelte/src/fixtures/ServerCards.svelte": {
+      "fingerprint": "21090c4dc99a28be4b40979b5a15f94e78eea8b247c94a51fc01e6f19d648dfa",
+      "snapshot": {
+        "packages/svelte/src/fixtures/ServerCards.svelte": "190d6ae61908f29e363c0ce1133f881f0b722e592d9d74fe8a047bbd6d9a419a"
+      },
+      "head": "dd28d95c9134d225ba076459990545eac6a1cf08",
+      "outcome": "no-change",
+      "reason": "Test-only change: the adapter conformance suite and shared test helpers. No adapter or core behaviour, API or docs changed, so the guidance still holds.",
+      "evidence": [
+        "Changed: packages/svelte/src/fixtures/ServerCards.svelte at dd28d95c9134d225ba076459990545eac6a1cf08"
+      ]
+    },
+    "source:packages/svelte/src/fixtures/cards.ts": {
+      "fingerprint": "bcf7c6cff8bcb3b1df4c4419d81c7a88c1fa25bc16992bf4a7ceedca5004ab1a",
+      "snapshot": {
+        "packages/svelte/src/fixtures/cards.ts": "7a4ec6ac9406f88e8e81d08f96046eece64c611645903372e6ac400425b510ed"
+      },
+      "head": "dd28d95c9134d225ba076459990545eac6a1cf08",
+      "outcome": "no-change",
+      "reason": "Test-only change: the adapter conformance suite and shared test helpers. No adapter or core behaviour, API or docs changed, so the guidance still holds.",
+      "evidence": [
+        "Changed: packages/svelte/src/fixtures/cards.ts at dd28d95c9134d225ba076459990545eac6a1cf08"
+      ]
+    },
+    "source:packages/vue/src/test-utils/ServerCards.vue": {
+      "fingerprint": "b466fdb9f2638684c68fa59d5b463a65b17b11b42977665aeeef9416897f8d99",
+      "snapshot": {
+        "packages/vue/src/test-utils/ServerCards.vue": null
+      },
+      "head": "dd28d95c9134d225ba076459990545eac6a1cf08",
+      "outcome": "no-change",
+      "reason": "Test-only change: the adapter conformance suite and shared test helpers. No adapter or core behaviour, API or docs changed, so the guidance still holds.",
+      "evidence": [
+        "Changed: packages/vue/src/test-utils/ServerCards.vue at dd28d95c9134d225ba076459990545eac6a1cf08"
+      ]
+    },
+    "source:packages/vue/src/test-utils/cards.ts": {
+      "fingerprint": "3fb9ddd013affa4d74954d2e85aa09ebb62c0ccbcbfc62b2fb8dd3ef72599d8e",
+      "snapshot": {
+        "packages/vue/src/test-utils/cards.ts": "46a12c5f504bff64011f27cdc718712f7d0fe2ecf8e17e8628a72a3d7faf60c1"
+      },
+      "head": "dd28d95c9134d225ba076459990545eac6a1cf08",
+      "outcome": "no-change",
+      "reason": "Test-only change: the adapter conformance suite and shared test helpers. No adapter or core behaviour, API or docs changed, so the guidance still holds.",
+      "evidence": [
+        "Changed: packages/vue/src/test-utils/cards.ts at dd28d95c9134d225ba076459990545eac6a1cf08"
+      ]
+    },
+    "source:packages/vue/src/test-utils/serverDefinitions.ts": {
+      "fingerprint": "5f082315764bfc9b2c3f35e6705451665825cdb97258b20f95e344a36186198a",
+      "snapshot": {
+        "packages/vue/src/test-utils/serverDefinitions.ts": null
+      },
+      "head": "dd28d95c9134d225ba076459990545eac6a1cf08",
+      "outcome": "no-change",
+      "reason": "Test-only change: the adapter conformance suite and shared test helpers. No adapter or core behaviour, API or docs changed, so the guidance still holds.",
+      "evidence": [
+        "Changed: packages/vue/src/test-utils/serverDefinitions.ts at dd28d95c9134d225ba076459990545eac6a1cf08"
       ]
     }
   }
