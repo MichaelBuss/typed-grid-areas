@@ -1,10 +1,8 @@
 import { gridMarkup } from "typed-grid-areas/adapter";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { SERVER_CARDS } from "../definitions.ts";
 import { preferenceCardGrid, preferenceContentGrid } from "../designs.ts";
-
-/** How many PreferenceCards a server render of the suite renders. */
-export const SERVER_CARDS = 3;
 
 export type ServerRenders = {
   /**

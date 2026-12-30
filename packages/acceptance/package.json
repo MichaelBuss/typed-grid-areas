@@ -9,6 +9,7 @@
     ".": "./src/index.ts",
     "./designs": "./src/designs.ts",
     "./bundles": "./src/bundles.ts",
+    "./definitions": "./src/definitions.ts",
     "./conformance": "./src/conformance/index.ts",
     "./packaging": "./src/packaging.ts",
     "./readme": "./src/readme.ts"

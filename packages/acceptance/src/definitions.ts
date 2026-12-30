@@ -5,6 +5,9 @@
  */
 import { defineLayout } from "typed-grid-areas";
 
+/** How many PreferenceCards a server render of the suite renders. */
+export const SERVER_CARDS = 3;
+
 /** The slot warnings' grid. */
 export const checkedGrid = defineLayout({
   areas: ["icon?", "info"],

@@ -4,7 +4,7 @@
  */
 import { renderToStream, renderToString, renderToStringAsync } from "solid-js/web";
 import { GRID_STYLE_ATTRIBUTE } from "typed-grid-areas/adapter";
-import { App, appGridIds, Document, Miswired } from "./test-utils/serverApp.tsx";
+import { App, appGridIds, Document } from "./test-utils/serverApp.tsx";
 
 /** The grid ids of the style tags in some HTML, in order. */
 function styleTagIds(html: string): Array<string> {
@@ -49,30 +49,10 @@ describe("server rendering a full document", () => {
     expect(html).toMatch(/<main[^>]*>(<!--[^>]*-->)?<div[^>]*data-grid-id=/);
   });
 
-  it("puts each definition's style tag in every request's document, once", () => {
-    const first = renderToString(() => <Document />);
-    const second = renderToString(() => <Document />);
-
-    expect(styleTagIds(head(first)).sort()).toEqual([...appGridIds].sort());
-    expect(styleTagIds(head(second)).sort()).toEqual([...appGridIds].sort());
-  });
-
   it("renders no style tag when the app doesn't render the document's <head>", () => {
     const html = renderToString(() => <App />);
 
     expect(styleTagIds(html)).toEqual([]);
     expect(html).toMatch(/^<main/);
-  });
-
-  it("logs nothing about the slots, even in development", () => {
-    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
-    vi.stubEnv("NODE_ENV", "development");
-    try {
-      renderToString(() => <Miswired />);
-      expect(warn).not.toHaveBeenCalled();
-    } finally {
-      vi.unstubAllEnvs();
-      warn.mockRestore();
-    }
   });
 });

@@ -2,8 +2,8 @@ import { type GridConfig } from "typed-grid-areas";
 import { gridMarkup } from "typed-grid-areas/adapter";
 import { describe, expect, it, vi } from "vitest";
 
+import { SERVER_CARDS } from "../definitions.ts";
 import { preferenceCardGrid, preferenceContentGrid } from "../designs.ts";
-import { SERVER_CARDS } from "./serverRendering.ts";
 
 /** A server-rendered page, put into this document. */
 export type ServerPage = {

@@ -7,7 +7,7 @@
 export { describeCssOnce, type MountCards } from "./cssOnce.ts";
 export { describeDomContract, type MountContract } from "./domContract.ts";
 export { describeHydration, type ServerPage } from "./hydration.ts";
-export { describeServerRendering, SERVER_CARDS, type ServerRenders } from "./serverRendering.ts";
+export { describeServerRendering, type ServerRenders } from "./serverRendering.ts";
 export { describeSlotWarnings, type MountSlots, type SlotState } from "./slotWarnings.ts";
 export * from "../definitions.ts";
 export { preferenceCardGrid, preferenceContentGrid } from "../designs.ts";

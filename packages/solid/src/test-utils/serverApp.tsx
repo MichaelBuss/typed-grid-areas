@@ -1,48 +1,34 @@
 /**
- * An app rendered on the server by the server specs, and hydrated by the
- * hydration spec: several instances of three definitions, one nested into
- * another and one with breakpoints.
+ * The app the server rendering specs render and the hydration spec hydrates:
+ * the conformance suite's PreferenceCards.
  */
+import { SERVER_CARDS } from "@typed-grid-areas/acceptance/definitions";
+import { preferenceCardGrid, preferenceContentGrid } from "@typed-grid-areas/acceptance/designs";
 import { JSX } from "solid-js";
-import { defineLayout, gridId } from "typed-grid-areas";
+import { gridId } from "typed-grid-areas";
 import { createGridComponent } from "../gridComponent.tsx";
 
-const contentGrid = defineLayout({
-  areas: ["icon?", "title"],
-  layouts: [{ template: "icon title", breakpoints: { "@sm": { template: "title icon" } } }],
-});
-const cardGrid = defineLayout({
-  areas: ["input?", "content"],
-  layouts: [{ template: "input content", columns: "auto minmax(0, 1fr)" }],
-});
-const badgeGrid = defineLayout({ areas: ["label"], layouts: [{ template: "label" }] });
-
 /** The grid ids of the app's definitions. */
-export const appGridIds = [contentGrid, cardGrid, badgeGrid].map(gridId);
+export const appGridIds = [preferenceCardGrid, preferenceContentGrid].map(gridId);
 
-const Content = createGridComponent(contentGrid);
-const Card = createGridComponent(cardGrid, { nest: { content: Content } });
-const Badge = createGridComponent(badgeGrid);
+const Card = createGridComponent(preferenceCardGrid, {
+  nest: { content: createGridComponent(preferenceContentGrid) },
+});
+
+export function Cards(props: { count: number }): JSX.Element {
+  return Array.from({ length: props.count }, () => (
+    <Card>
+      <Card.content>
+        <Card.content.information>Weekly digest</Card.content.information>
+      </Card.content>
+    </Card>
+  ));
+}
 
 export function App(): JSX.Element {
   return (
     <main>
-      {["One", "Two", "Three"].map((title, index) => (
-        <Card class="card">
-          {index > 0 && (
-            <Card.input as="label" for={`toggle-${index}`}>
-              <input id={`toggle-${index}`} type="checkbox" />
-            </Card.input>
-          )}
-          <Card.content>
-            {index !== 1 && <Card.content.icon>★</Card.content.icon>}
-            <Card.content.title>{title}</Card.content.title>
-          </Card.content>
-        </Card>
-      ))}
-      <Badge>
-        <Badge.label>New</Badge.label>
-      </Badge>
+      <Cards count={SERVER_CARDS} />
     </main>
   );
 }
@@ -58,14 +44,5 @@ export function Document(): JSX.Element {
         <App />
       </body>
     </html>
-  );
-}
-
-/** An app whose grid is missing a required slot and has a stray child. */
-export function Miswired(): JSX.Element {
-  return (
-    <Card>
-      <span>stray</span>
-    </Card>
   );
 }
