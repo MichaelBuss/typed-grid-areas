@@ -1,8 +1,7 @@
 import { gridId } from "../engine/gridId.ts";
-import { generateCss } from "../generateCss.ts";
 import { containerType, sizeContainerName } from "../markup.ts";
 import { GridConfig, SlotProps } from "../types.ts";
-import { stylesheetCss } from "./precompiled.ts";
+import { runtimeCss, stylesheetCss } from "./precompiled.ts";
 
 /** The inline styles of a grid's size container, as camelCase properties. */
 export type SizeContainerStyle = {
@@ -103,7 +102,7 @@ export function gridMarkup<TAreaName extends string>(
 
   const markup: GridMarkup<string> = {
     id,
-    css: stylesheetCss(config) === undefined ? generateCss(config) : undefined,
+    css: stylesheetCss(config) === undefined ? runtimeCss(config) : undefined,
     cssKey: `typed-grid-areas-${id}`,
     elements(outerArea) {
       const area = outerArea === undefined ? {} : { "data-area": outerArea };
@@ -130,5 +129,5 @@ export function gridMarkup<TAreaName extends string>(
  * page, which skips precompiled definitions.
  */
 export function definitionCss(definition: GridConfig<string>): string {
-  return stylesheetCss(definition) ?? generateCss(definition);
+  return stylesheetCss(definition) ?? runtimeCss(definition);
 }

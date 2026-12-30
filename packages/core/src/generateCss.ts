@@ -1,3 +1,4 @@
+import { registerCssGenerator } from "./adapter/precompiled.ts";
 import { gridId } from "./engine/gridId.ts";
 import { ContainerRange, HideRule, toHideRules } from "./engine/hiding.ts";
 import { parseCell } from "./engine/cells.ts";
@@ -259,3 +260,6 @@ export function generateCss<TAreaName extends string>(config: GridConfig<TAreaNa
   ];
   return `@layer ${CASCADE_LAYER} {\n${css.join("\n")}\n}`;
 }
+
+// The adapter entry renders runtime definitions with this, without importing it.
+registerCssGenerator(generateCss);

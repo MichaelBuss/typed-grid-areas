@@ -1,0 +1,117 @@
+/**
+ * Production Vite builds of the fixture apps under `fixtures/`, with the
+ * plugin, as an app builds them. The seam is the build's output: which
+ * modules the JavaScript contains, which CSS assets it emits, and what the
+ * build warns about.
+ */
+import { resolve } from "node:path";
+import { preferenceCardGrid, preferenceContentGrid } from "@typed-grid-areas/acceptance/designs";
+import { defineLayout, generateCss } from "typed-grid-areas";
+import { build, type Rolldown } from "vite";
+import typedGridAreas, { type TypedGridAreasOptions } from "./index.ts";
+
+type Built = {
+  /** Every module in the JavaScript chunks, by path. */
+  modules: Array<string>;
+  /** The CSS assets' text, joined. */
+  css: string;
+  /** What the build warned about. */
+  warnings: Array<string>;
+};
+
+const fixture = (path: string) => resolve(import.meta.dirname, "fixtures", path);
+
+async function buildApp(entry: string, options?: TypedGridAreasOptions): Promise<Built> {
+  const warnings: Array<string> = [];
+  const result = await build({
+    configFile: false,
+    envFile: false,
+    root: import.meta.dirname,
+    mode: "production",
+    logLevel: "silent",
+    plugins: [typedGridAreas(options)],
+    build: {
+      write: false,
+      minify: true,
+      // Compared as the runtime path generates it.
+      cssMinify: false,
+      rollupOptions: {
+        input: entry,
+        preserveEntrySignatures: "exports-only",
+        external: id => /^react(-dom)?(\/|$)/.test(id),
+        onwarn: warning => {
+          warnings.push(warning.message);
+        },
+      },
+    },
+  });
+  const outputs: Array<Rolldown.RolldownOutput> = Array.isArray(result) ? result : [];
+  if (!Array.isArray(result) && "output" in result) {
+    outputs.push(result);
+  }
+  const files = outputs.flatMap(output => output.output);
+  return {
+    modules: files.flatMap(file => (file.type === "chunk" ? file.moduleIds : [])),
+    css: files
+      .flatMap(file =>
+        file.type === "asset" && file.fileName.endsWith(".css") ? [String(file.source)] : [],
+      )
+      .join("\n"),
+    warnings,
+  };
+}
+
+/** The core's modules that generate CSS: what precompiling leaves out of the bundle. */
+const CSS_GENERATION =
+  /core\/dist\/(defineLayout|generateCss|validateGridConfig|engine\/(rules|derive|hiding|placement|cells)|template\/parseTemplate)\.js$/;
+
+describe("a build whose definitions are all precompiled", () => {
+  let built: Built;
+
+  beforeAll(async () => {
+    built = await buildApp(fixture("precompiled/app.ts"));
+  });
+
+  it("leaves the CSS-generation code out of the JavaScript", () => {
+    expect(built.modules.filter(id => CSS_GENERATION.test(id))).toEqual([]);
+  });
+
+  it("emits each definition's CSS, as the runtime path generates it, in a CSS asset", () => {
+    const photoGrid = defineLayout({
+      areas: ["photo", "caption?"],
+      sizeQueries: { short: "(max-height: 20rem)" },
+      layouts: [
+        {
+          template: "photo / caption",
+          rows: "minmax(0, 1fr) auto",
+          sizeQueries: { short: { template: "photo caption", columns: "1fr 1fr" } },
+        },
+      ],
+    });
+
+    const expected = [preferenceCardGrid, preferenceContentGrid, photoGrid].map(generateCss);
+
+    expect(expected.filter(css => !built.css.includes(css))).toEqual([]);
+  });
+
+  it("warns about nothing", () => {
+    expect(built.warnings).toEqual([]);
+  });
+});
+
+describe("a definition whose areas come from another module", () => {
+  it("builds for the runtime path, with a warning naming its file and line", async () => {
+    const built = await buildApp(fixture("imported/app.ts"));
+
+    expect({
+      warnings: built.warnings.filter(warning => warning.includes("imported/app.ts:5")),
+      runtime: built.modules.some(id => id.endsWith("core/dist/generateCss.js")),
+    }).toEqual({ warnings: [expect.stringContaining("`areas`")], runtime: true });
+  });
+
+  it("fails the build with `strict: true`", async () => {
+    await expect(buildApp(fixture("imported/app.ts"), { strict: true })).rejects.toThrow(
+      "imported/app.ts:5",
+    );
+  });
+});

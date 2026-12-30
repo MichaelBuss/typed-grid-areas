@@ -1,3 +1,5 @@
+// Loads the CSS generator, which the adapter entry renders runtime definitions with.
+import "./generateCss.ts";
 import { parseTemplate, parseTracks } from "./template/parseTemplate.ts";
 import { BreakpointKeyCheck, DefinitionUnits } from "./template/breakpointTypes.ts";
 import { SizeQueriesCheck } from "./template/sizeQueryTypes.ts";

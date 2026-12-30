@@ -1,0 +1,84 @@
+/**
+ * `@typed-grid-areas/vite`: precompiles each `defineLayout` call it can
+ * evaluate at build time (ADR 0008). The call becomes a precompiled
+ * definition, its CSS a stylesheet Vite bundles, and the CSS generator stays
+ * out of the app's JavaScript.
+ */
+import { relative } from "node:path";
+import type { Plugin } from "vite";
+import { CSS_MODULE_PREFIX, type Problem, precompile } from "./precompile.ts";
+
+export type TypedGridAreasOptions = {
+  /**
+   * Fail the build when a `defineLayout` call can't be precompiled (its
+   * argument uses something other than literals and constants declared in
+   * the same file), instead of warning and leaving it to run in the browser.
+   */
+  strict?: boolean;
+};
+
+/** The module ids the CSS modules resolve to, as Vite's convention for virtual modules has them. */
+const RESOLVED_PREFIX = `\0${CSS_MODULE_PREFIX}`;
+
+/** Modules the plugin reads: JavaScript and TypeScript, outside dependencies. */
+const SOURCE = /\.[cm]?[jt]sx?$/;
+
+/**
+ * The Vite plugin. Put it in `plugins`; it precompiles every definition
+ * written with literals and constants declared in the same file.
+ *
+ * @example
+ * ```ts
+ * import typedGridAreas from "@typed-grid-areas/vite";
+ * import { defineConfig } from "vite";
+ *
+ * export default defineConfig({ plugins: [typedGridAreas()] });
+ * ```
+ */
+export default function typedGridAreas(options: TypedGridAreasOptions = {}): Plugin {
+  const stylesheets = new Map<string, string>();
+  let root = process.cwd();
+
+  return {
+    name: "typed-grid-areas",
+    // Reads the module as written, before TypeScript and JSX are compiled away.
+    enforce: "pre",
+    configResolved(config) {
+      root = config.root;
+    },
+    resolveId(source) {
+      return source.startsWith(CSS_MODULE_PREFIX) ? `\0${source}` : undefined;
+    },
+    load(id) {
+      if (!id.startsWith(RESOLVED_PREFIX)) {
+        return undefined;
+      }
+      return stylesheets.get(id.slice(RESOLVED_PREFIX.length).replace(/\.css$/, "")) ?? "";
+    },
+    transform(code, id) {
+      const [file = id] = id.split("?");
+      if (id.startsWith("\0") || file.includes("/node_modules/") || !SOURCE.test(file)) {
+        return undefined;
+      }
+      const result = precompile(code, file);
+      if (result === undefined) {
+        return undefined;
+      }
+      const where = (problem: Problem) =>
+        `typed-grid-areas: ${relative(root, file)}:${problem.line}:${problem.column + 1}: ${problem.message}`;
+      for (const fallback of result.fallbacks) {
+        if (options.strict === true) {
+          this.error(`${where(fallback)} (strict: precompile every definition)`);
+        }
+        this.warn(where(fallback));
+      }
+      for (const warning of result.warnings) {
+        this.warn(where(warning));
+      }
+      for (const [key, css] of result.stylesheets) {
+        stylesheets.set(key, css);
+      }
+      return result.transformed;
+    },
+  };
+}
