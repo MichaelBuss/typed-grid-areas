@@ -81,6 +81,10 @@ or a slot always win over the library's. The one exception is an area a
 layout leaves out: it's hidden with `display: none !important`, so a
 `display` of yours can't bring it back while that layout applies.
 
+Styles of yours that are in a layer, such as Tailwind v4 utilities, only win
+if their layer is declared after `typed-grid-areas`. See
+[With Tailwind CSS v4](/typed-grid-areas/getting-started/#with-tailwind-css-v4).
+
 ### `--tga-over`
 
 Every slot gets the custom property `--tga-over`: the name of the area it

@@ -279,6 +279,27 @@ describe("grid layout in a real browser", () => {
         consumerStyle.remove();
       }
     });
+
+    it("loses to an app's layered class once the app has declared the grid's layer first", () => {
+      // What the reference tells Tailwind v4 users to write. The app's styles
+      // come before the grid's own, as a server-rendered page can have them.
+      const appStyle = document.createElement("style");
+      appStyle.textContent =
+        "@layer typed-grid-areas; @layer utilities { .start-slot { justify-self: start; } }";
+      document.head.prepend(appStyle);
+
+      try {
+        const grid = mountGrid(alignedGrid, {
+          width: 200,
+          present: ["info", "tag"],
+          slotClassNames: { tag: "start-slot" },
+        });
+
+        expect(grid.rect("tag")).toMatchObject({ x: 100, width: 0 });
+      } finally {
+        appStyle.remove();
+      }
+    });
   });
 
   it("marks slots with data-area and keeps placement out of inline styles", () => {

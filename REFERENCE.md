@@ -242,6 +242,24 @@ one exception is hiding: it is `!important`, so a `display` class on a slot
 can't bring back an area the current layout leaves out
 ([ADR 0003](https://github.com/MichaelBuss/typed-grid-areas/blob/main/docs/adr/0003-hidden-areas-are-important.md)).
 
+### Tailwind v4 and other cascade layers
+
+Tailwind v4 utilities are **not** unlayered: they sit in `@layer utilities`.
+Declare the grid's layer first, at the top of your CSS entry:
+
+```css
+@layer typed-grid-areas;
+@import "tailwindcss";
+```
+
+Without that line a utility on a grid or slot, such as `z-20` or
+`justify-self-end`, can silently do nothing. Cascade layers rank in the order
+they are first declared, and a later one wins. If the grid's `<style>` comes
+after your stylesheet (server rendering with Solid does that), its layer is
+declared last and beats every layer of yours. With the line, your layers win
+wherever the style tag lands. The same goes for any CSS of your own in
+`@layer`.
+
 ## Breakpoints
 
 `breakpoints` give a layout different arrangements once the grid is given

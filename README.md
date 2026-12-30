@@ -99,7 +99,7 @@ handles that case. A misspelled area or a ragged row is a compile error.
   classes in step.
 - **Hard to break by accident.** Every area name is type-checked, every
   combination of slots has a layout, even the one nobody tried, and the
-  generated CSS has zero specificity, so your own classes always win.
+  generated CSS has zero specificity, so your own classes win (Tailwind v4 needs [one line](https://github.com/MichaelBuss/typed-grid-areas/blob/main/REFERENCE.md#tailwind-v4-and-other-cascade-layers)).
 - **Breakpoints follow the grid's own width**, not the viewport's, so a grid
   behaves the same wherever it's placed. [Size queries](https://github.com/MichaelBuss/typed-grid-areas/blob/main/REFERENCE.md#size-queries-height-and-aspect-ratio) add height and aspect ratio.
 - **Easy to read, for people and agents.** The template is the layout. Type
