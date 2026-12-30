@@ -636,15 +636,15 @@
       ]
     },
     "source:packages/vite/src/index.ts": {
-      "fingerprint": "700f0e5f7da573b4113f1bf69c59bdae51bf559e3a1fb7dfebec888dfb0501f7",
+      "fingerprint": "3d26ab08ee0191cd8b75f34919c9a08349de373caa5670c4b41f1b7fe808b011",
       "snapshot": {
-        "packages/vite/src/index.ts": "b9de59d60509c2cdb89024b4ee00d6724268debae69e359200da6a6c5223efa6"
+        "packages/vite/src/index.ts": "2f2ccea24c10bc63fecd7bcad3377ba69db574752403e2777a09ca343c373788"
       },
-      "head": "a386e675c92965822ad8aa175445960d6bd5495c",
+      "head": "b8207e54117ce18db20efc9e6634baf8da8076dd",
       "outcome": "no-change",
-      "reason": "The skill's guidance on precompiled definitions still holds: these changes run the acceptance and conformance suites with precompiled definitions, make the plugin work after Analog's Angular plugin, and add a Zero JavaScript table to the README and REFERENCE.md. No API, warning or error message the skill documents changed.",
+      "reason": "The plugin's second pass only forgets modules with nothing precompiled; no API, warning or message the skill documents changed.",
       "evidence": [
-        "Changed: packages/vite/src/index.ts at a386e675c92965822ad8aa175445960d6bd5495c"
+        "Changed: packages/vite/src/index.ts at b8207e54117ce18db20efc9e6634baf8da8076dd"
       ]
     },
     "source:packages/vite/src/precompile.ts": {
