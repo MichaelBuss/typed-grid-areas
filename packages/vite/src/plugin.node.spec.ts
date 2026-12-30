@@ -4,10 +4,11 @@
  * modules the JavaScript contains, which CSS assets it emits, and what the
  * build warns about.
  */
+import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { preferenceCardGrid, preferenceContentGrid } from "@typed-grid-areas/acceptance/designs";
 import { defineLayout, generateCss } from "typed-grid-areas";
-import { build, type Rolldown } from "vite";
+import { build, type Plugin, type Rolldown, transformWithOxc } from "vite";
 import typedGridAreas, { type TypedGridAreasOptions } from "./index.ts";
 
 type Built = {
@@ -21,7 +22,11 @@ type Built = {
 
 const fixture = (path: string) => resolve(import.meta.dirname, "fixtures", path);
 
-async function buildApp(entry: string, options?: TypedGridAreasOptions): Promise<Built> {
+async function buildApp(
+  entry: string,
+  options?: TypedGridAreasOptions,
+  plugins: Array<Plugin> = [],
+): Promise<Built> {
   const warnings: Array<string> = [];
   const result = await build({
     configFile: false,
@@ -29,7 +34,7 @@ async function buildApp(entry: string, options?: TypedGridAreasOptions): Promise
     root: import.meta.dirname,
     mode: "production",
     logLevel: "silent",
-    plugins: [typedGridAreas(options)],
+    plugins: [typedGridAreas(options), ...plugins],
     build: {
       write: false,
       minify: true,
@@ -90,6 +95,44 @@ describe("a build whose definitions are all precompiled", () => {
     });
 
     const expected = [preferenceCardGrid, preferenceContentGrid, photoGrid].map(generateCss);
+
+    expect(expected.filter(css => !built.css.includes(css))).toEqual([]);
+  });
+
+  it("warns about nothing", () => {
+    expect(built.warnings).toEqual([]);
+  });
+});
+
+/**
+ * A plugin that compiles each TypeScript module from the file on disk, not
+ * from the code earlier plugins hand it, as Analog's Angular plugin
+ * (`@analogjs/vite-plugin-angular`) does for every file of its program.
+ */
+const compilesFromDisk: Plugin = {
+  name: "compiles-from-disk",
+  async transform(_code, id) {
+    if (id.includes("/node_modules/") || !id.endsWith(".ts")) {
+      return undefined;
+    }
+    const { code, map } = await transformWithOxc(readFileSync(id, "utf8"), id);
+    return { code, map };
+  },
+};
+
+describe("a build where another plugin compiles each module from disk (Analog)", () => {
+  let built: Built;
+
+  beforeAll(async () => {
+    built = await buildApp(fixture("precompiled/app.ts"), {}, [compilesFromDisk]);
+  });
+
+  it("still leaves the CSS-generation code out of the JavaScript", () => {
+    expect(built.modules.filter(id => CSS_GENERATION.test(id))).toEqual([]);
+  });
+
+  it("still emits each definition's CSS in a CSS asset", () => {
+    const expected = [preferenceCardGrid, preferenceContentGrid].map(generateCss);
 
     expect(expected.filter(css => !built.css.includes(css))).toEqual([]);
   });

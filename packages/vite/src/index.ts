@@ -35,50 +35,75 @@ const SOURCE = /\.[cm]?[jt]sx?$/;
  * export default defineConfig({ plugins: [typedGridAreas()] });
  * ```
  */
-export default function typedGridAreas(options: TypedGridAreasOptions = {}): Plugin {
+export default function typedGridAreas(options: TypedGridAreasOptions = {}): Array<Plugin> {
   const stylesheets = new Map<string, string>();
+  /** The modules whose calls the first pass precompiled. */
+  const precompiledModules = new Set<string>();
   let root = process.cwd();
 
-  return {
-    name: "typed-grid-areas",
-    // Reads the module as written, before TypeScript and JSX are compiled away.
-    enforce: "pre",
-    configResolved(config) {
-      root = config.root;
-    },
-    resolveId(source) {
-      return source.startsWith(CSS_MODULE_PREFIX) ? `\0${source}` : undefined;
-    },
-    load(id) {
-      if (!id.startsWith(RESOLVED_PREFIX)) {
-        return undefined;
-      }
-      return stylesheets.get(id.slice(RESOLVED_PREFIX.length).replace(/\.css$/, "")) ?? "";
-    },
-    transform(code, id) {
-      const [file = id] = id.split("?");
-      if (id.startsWith("\0") || file.includes("/node_modules/") || !SOURCE.test(file)) {
-        return undefined;
-      }
-      const result = precompile(code, file);
-      if (result === undefined) {
-        return undefined;
-      }
-      const where = (problem: Problem) =>
-        `typed-grid-areas: ${relative(root, file)}:${problem.line}:${problem.column + 1}: ${problem.message}`;
-      for (const fallback of result.fallbacks) {
-        if (options.strict === true) {
-          this.error(`${where(fallback)} (strict: precompile every definition)`);
+  const isSource = (id: string, file: string) =>
+    !id.startsWith("\0") && !file.includes("/node_modules/") && SOURCE.test(file);
+
+  return [
+    {
+      name: "typed-grid-areas",
+      // Reads the module as written, before TypeScript and JSX are compiled away.
+      enforce: "pre",
+      configResolved(config) {
+        root = config.root;
+      },
+      resolveId(source) {
+        return source.startsWith(CSS_MODULE_PREFIX) ? `\0${source}` : undefined;
+      },
+      load(id) {
+        if (!id.startsWith(RESOLVED_PREFIX)) {
+          return undefined;
         }
-        this.warn(where(fallback));
-      }
-      for (const warning of result.warnings) {
-        this.warn(where(warning));
-      }
-      for (const [key, css] of result.stylesheets) {
-        stylesheets.set(key, css);
-      }
-      return result.transformed;
+        return stylesheets.get(id.slice(RESOLVED_PREFIX.length).replace(/\.css$/, "")) ?? "";
+      },
+      transform(code, id) {
+        const [file = id] = id.split("?");
+        if (!isSource(id, file)) {
+          return undefined;
+        }
+        const result = precompile(code, file);
+        if (result === undefined) {
+          return undefined;
+        }
+        const where = (problem: Problem) =>
+          `typed-grid-areas: ${relative(root, file)}:${problem.line}:${problem.column + 1}: ${problem.message}`;
+        for (const fallback of result.fallbacks) {
+          if (options.strict === true) {
+            this.error(`${where(fallback)} (strict: precompile every definition)`);
+          }
+          this.warn(where(fallback));
+        }
+        for (const warning of result.warnings) {
+          this.warn(where(warning));
+        }
+        for (const [key, css] of result.stylesheets) {
+          stylesheets.set(key, css);
+        }
+        if (result.transformed !== undefined) {
+          precompiledModules.add(id);
+        }
+        return result.transformed;
+      },
     },
-  };
+    {
+      // A plugin that compiles a module from its file, not from the code it is
+      // handed (Analog's Angular compiler), undoes the first pass: precompile
+      // those modules again. Elsewhere no call is left to precompile, so this
+      // changes nothing. The first pass has reported every problem already.
+      name: "typed-grid-areas:recompiled",
+      enforce: "post",
+      transform(code, id) {
+        if (!precompiledModules.has(id)) {
+          return undefined;
+        }
+        const [file = id] = id.split("?");
+        return precompile(code, file)?.transformed;
+      },
+    },
+  ];
 }
