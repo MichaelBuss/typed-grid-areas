@@ -1,5 +1,5 @@
-import { readFileSync } from "node:fs";
-import { basename, resolve } from "node:path";
+import { codeBlocks, type CodeBlock } from "@typed-grid-areas/acceptance/readme";
+import { resolve } from "node:path";
 
 const repoDir = resolve(__dirname, "..", "..", "..", "..");
 
@@ -15,13 +15,6 @@ export const referencePath = markdownPaths[1]!;
  * check, which reads every plain ` ```tsx ` block as React. Each names its
  * file (`README`, `REFERENCE`) and the line it starts on.
  */
-export function preactReadmeBlocks(): Array<{ code: string; file: string; line: number }> {
-  return markdownPaths.flatMap(path => {
-    const markdown = readFileSync(path, "utf8");
-    return Array.from(markdown.matchAll(/^```tsx preact\n([\s\S]*?)^```/gm), match => ({
-      code: match[1]!,
-      file: basename(path, ".md"),
-      line: markdown.slice(0, match.index).split("\n").length,
-    }));
-  });
+export function preactReadmeBlocks(): Array<CodeBlock> {
+  return codeBlocks(markdownPaths).filter(({ info }) => info === "tsx preact");
 }

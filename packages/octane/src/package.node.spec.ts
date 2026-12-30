@@ -7,79 +7,30 @@
  * plugin as in an app.
  */
 import { execFileSync } from "node:child_process";
-import {
-  existsSync,
-  mkdirSync,
-  mkdtempSync,
-  readFileSync,
-  realpathSync,
-  rmSync,
-  symlinkSync,
-  writeFileSync,
-} from "node:fs";
-import { tmpdir } from "node:os";
-import { dirname, join, resolve } from "node:path";
+import { readFileSync, rmSync, writeFileSync } from "node:fs";
+import { join, resolve } from "node:path";
 import { octane } from "octane/compiler/vite";
 import {
   describeDevelopmentCode,
   SLOT_CHECK_MESSAGES,
   VALIDATION_MESSAGES,
 } from "@typed-grid-areas/acceptance/bundles";
+import {
+  createConsumer,
+  type Consumer,
+  type Manifest,
+} from "@typed-grid-areas/acceptance/packaging";
 
 const packageDir = resolve(__dirname, "..");
 const coreDir = resolve(packageDir, "..", "core");
 const rootDir = resolve(packageDir, "..", "..");
 const referencePath = join(rootDir, "REFERENCE.md");
 
-type Manifest = {
-  name: string;
-  version: string;
-  exports: Record<string, unknown>;
-  octane?: { source?: boolean };
-  dependencies?: Record<string, string>;
-  peerDependencies?: Record<string, string>;
-  optionalDependencies?: Record<string, string>;
-};
-
+let project: Consumer;
 let consumer: string;
 let files: string[];
 let manifest: Manifest;
 let core: Manifest;
-
-/** Packs a package into the consumer and unpacks it into the consumer's node_modules. */
-function packAndInstall(dir: string, name: string): { files: string[]; manifest: Manifest } {
-  const [pack] = JSON.parse(
-    execFileSync("npm", ["pack", "--json", "--pack-destination", consumer], {
-      cwd: dir,
-      encoding: "utf8",
-      stdio: ["ignore", "pipe", "ignore"],
-    }),
-  ) as Array<{ filename: string; files: Array<{ path: string }> }>;
-  const installed = join(consumer, "node_modules", name);
-  mkdirSync(installed, { recursive: true });
-  execFileSync("tar", [
-    "-xzf",
-    join(consumer, pack!.filename),
-    "-C",
-    installed,
-    "--strip-components=1",
-  ]);
-  return {
-    files: pack!.files.map(file => file.path),
-    manifest: JSON.parse(readFileSync(join(installed, "package.json"), "utf8")),
-  };
-}
-
-/** Links a third-party package from this workspace's install into the consumer's node_modules. */
-function linkInstalled(name: string): void {
-  const link = join(consumer, "node_modules", name);
-  mkdirSync(dirname(link), { recursive: true });
-  const installed = [
-    join(packageDir, "node_modules", name),
-    join(rootDir, "node_modules", name),
-  ].find(dir => existsSync(join(dir, "package.json")));
-  symlinkSync(realpathSync(installed!), link, "dir");
-}
 
 /** Runs a command in the consumer, returning its output, or its stdout and stderr when it fails. */
 function run(command: string, args: string[]): { ok: boolean; output: string } {
@@ -99,12 +50,13 @@ function run(command: string, args: string[]): { ok: boolean; output: string } {
 }
 
 beforeAll(() => {
-  consumer = mkdtempSync(join(tmpdir(), "typed-grid-areas-octane-consumer-"));
-  core = packAndInstall(coreDir, "typed-grid-areas").manifest;
-  ({ files, manifest } = packAndInstall(packageDir, "@typed-grid-areas/octane"));
+  project = createConsumer(packageDir);
+  consumer = project.dir;
+  core = project.packAndInstall(coreDir, "typed-grid-areas").manifest;
+  ({ files, manifest } = project.packAndInstall(packageDir, "@typed-grid-areas/octane"));
   const linked = ["octane", "@tsrx/oxc", "@tsrx/typescript-plugin", "typescript", "vite"];
   for (const name of linked) {
-    linkInstalled(name);
+    project.linkInstalled(name);
   }
   writeFileSync(
     join(consumer, "package.json"),
@@ -145,7 +97,7 @@ beforeAll(() => {
 }, 120_000);
 
 afterAll(() => {
-  rmSync(consumer, { recursive: true, force: true });
+  project.remove();
 });
 
 describe("the packed Octane adapter", () => {
