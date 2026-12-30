@@ -3,9 +3,9 @@
   "baseline": "5c28744021dd9d569588d59c256162bbf08d0457",
   "items": {
     "skill:packages/core/skills/typed-grid-areas/SKILL.md": {
-      "fingerprint": "20c4a6f756ff3f3b6bc10cd8ace0765c6042cce06bc3e93bae4ad3bc9702d47c",
+      "fingerprint": "84f6192778cc484e2d9f9cd3d5fa155e1e9bbc2b014b287e82a377725784fd9e",
       "snapshot": {
-        "REFERENCE.md": "38b259e25c015b4b9a3f0f6f1a19260fa32b148b05bdc51e64c1c9b590ea2953",
+        "REFERENCE.md": "7e1b61c9bca022ac76686c960a336c7fe8d5034b2caf21da973473f7acd10476",
         "packages/core/skills/typed-grid-areas/SKILL.md": "49d49b6dc511fb4638c10110ea32d5e1f8b3860781310e3db608c01b2d65b16e",
         "packages/core/skills/typed-grid-areas/references/errors.md": "e442e110ef38bcbbb8844dc3100a0d659a06af0bcb33d8fefda1daafd8ed7a96",
         "packages/core/skills/typed-grid-areas/references/examples.md": "ba314316b8b9521630d7dce6e79225097eff49fdac93ea36299476e53369a733",
@@ -16,17 +16,17 @@
         "packages/core/src/sizeQueryProblem.ts": "475d640b4105b552665c8b915411451e49d954ec9940711a79e59bb98c211609",
         "packages/core/src/validateGridConfig.ts": "3416a207530a0bb6236f6af81cb1d7adc32583526bac8984a26112647cc4c018"
       },
-      "head": "c5e1659ae935338e0effd8ce86b3d8fbd1bf5f61",
-      "outcome": "updated",
-      "reason": "A size container now has a minmax(0, 1fr) row so tall content can't grow the grid past it. The SKILL.md and REFERENCE.md side-by-side examples set rows to match; the height requirement guidance still holds.",
+      "head": "49b1f7c15e1e8b91891a151bbaaec51dcf04e42d",
+      "outcome": "no-change",
+      "reason": "#66 moves the precompiled-definition check and the per-render style collector into typed-grid-areas/adapter. It is adapter-author API only; app-facing usage, defineLayout and adapter components are unchanged, so the skill's guidance still holds.",
       "evidence": [
-        "Changed: REFERENCE.md, packages/core/skills/typed-grid-areas/SKILL.md at c5e1659ae935338e0effd8ce86b3d8fbd1bf5f61"
+        "Changed: REFERENCE.md at 49b1f7c15e1e8b91891a151bbaaec51dcf04e42d"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "3bc8bd6feba25ccb466d0a00afb9048ab9ee54a5b7fad9923544c840b6e8652e",
+      "fingerprint": "bc75840fb9c5742eb0971530558a75331fbb8301c24744a1d4e305c3b6f55968",
       "snapshot": {
-        "REFERENCE.md": "38b259e25c015b4b9a3f0f6f1a19260fa32b148b05bdc51e64c1c9b590ea2953",
+        "REFERENCE.md": "7e1b61c9bca022ac76686c960a336c7fe8d5034b2caf21da973473f7acd10476",
         "_artifacts/domain_map.yaml": "b860380083d88b4e652a56702d349bc68a9f96981c35aedb99c1ed765b64e660",
         "_artifacts/skill_spec.md": "41ff0c605a25d062ccc4020db2b618227934dca83f636683690c6223c2b1647d",
         "_artifacts/skill_tree.yaml": "eb185b7d800f8b1a29e85160add34b8516b3d4ba4b258d2c879ac31cccaeefd5",
@@ -40,11 +40,11 @@
         "packages/core/src/sizeQueryProblem.ts": "475d640b4105b552665c8b915411451e49d954ec9940711a79e59bb98c211609",
         "packages/core/src/validateGridConfig.ts": "3416a207530a0bb6236f6af81cb1d7adc32583526bac8984a26112647cc4c018"
       },
-      "head": "c5e1659ae935338e0effd8ce86b3d8fbd1bf5f61",
-      "outcome": "updated",
-      "reason": "A size container now has a minmax(0, 1fr) row so tall content can't grow the grid past it. The SKILL.md and REFERENCE.md side-by-side examples set rows to match; the height requirement guidance still holds.",
+      "head": "49b1f7c15e1e8b91891a151bbaaec51dcf04e42d",
+      "outcome": "no-change",
+      "reason": "#66 moves the precompiled-definition check and the per-render style collector into typed-grid-areas/adapter. It is adapter-author API only; app-facing usage, defineLayout and adapter components are unchanged, so the skill's guidance still holds.",
       "evidence": [
-        "Changed: REFERENCE.md, packages/core/skills/typed-grid-areas/SKILL.md at c5e1659ae935338e0effd8ce86b3d8fbd1bf5f61"
+        "Changed: REFERENCE.md at 49b1f7c15e1e8b91891a151bbaaec51dcf04e42d"
       ]
     },
     "source:skills/typed-grid-areas/SKILL.md": {
@@ -144,15 +144,15 @@
       ]
     },
     "source:packages/octane/src/gridComponent.tsx": {
-      "fingerprint": "f77fd96383e3472bdd6cdde35d0b9f745f898ad58126d2195e2a4f3591b47cc2",
+      "fingerprint": "7dc770ddc5395fd8e1507e50e97f2c6bb318d2ebf9a745c2c20cb53182d45084",
       "snapshot": {
-        "packages/octane/src/gridComponent.tsx": "449c27fc49c0823e9bd459448f79425f7314847b47bb318ccd91af64e979300d"
+        "packages/octane/src/gridComponent.tsx": "5106d3a132f5d08e5aceca0431205f1852a20bec860568d0e98966156f772aa5"
       },
-      "head": "09f74620d77df855ee3a680a0ae52aee1aedde3a",
+      "head": "49b1f7c15e1e8b91891a151bbaaec51dcf04e42d",
       "outcome": "no-change",
-      "reason": "Development-only checks are now written so bundlers drop them from production builds (#46). The skill's guidance is unchanged: warnings are logged in development only, production builds log nothing, and the messages are the same; the README's adapter-authoring example changed how the slot check is gated, which the skill does not cover.",
+      "reason": "#66 moves the precompiled-definition check and the per-render style collector into typed-grid-areas/adapter. It is adapter-author API only; app-facing usage, defineLayout and adapter components are unchanged, so the skill's guidance still holds.",
       "evidence": [
-        "Changed: packages/octane/src/gridComponent.tsx at 09f74620d77df855ee3a680a0ae52aee1aedde3a"
+        "Changed: packages/octane/src/gridComponent.tsx at 49b1f7c15e1e8b91891a151bbaaec51dcf04e42d"
       ]
     },
     "source:packages/preact/src/gridComponent.tsx": {
@@ -168,39 +168,39 @@
       ]
     },
     "source:packages/preact/src/styleSheet.ts": {
-      "fingerprint": "9151061c602cd76c1434ed54e65bbe5757757111b1444483eb5d4d56f94c0528",
+      "fingerprint": "46c5e4f458adda6acafb7c352afaaaaaa184278bef24ae8d067e712d4eed678a",
       "snapshot": {
-        "packages/preact/src/styleSheet.ts": "a9a84ca370599c41c873cdf9388c18546f2a6c3022c033e5767cb78a6c82541a"
+        "packages/preact/src/styleSheet.ts": "e1935cc6cf32dec45527ab9cc356bef0c73e258777b92a350b9936887aff6fc2"
       },
-      "head": "09f74620d77df855ee3a680a0ae52aee1aedde3a",
+      "head": "49b1f7c15e1e8b91891a151bbaaec51dcf04e42d",
       "outcome": "no-change",
-      "reason": "Development-only checks are now written so bundlers drop them from production builds (#46). The skill's guidance is unchanged: warnings are logged in development only, production builds log nothing, and the messages are the same; the README's adapter-authoring example changed how the slot check is gated, which the skill does not cover.",
+      "reason": "#66 moves the precompiled-definition check and the per-render style collector into typed-grid-areas/adapter. It is adapter-author API only; app-facing usage, defineLayout and adapter components are unchanged, so the skill's guidance still holds.",
       "evidence": [
-        "Changed: packages/preact/src/styleSheet.ts at 09f74620d77df855ee3a680a0ae52aee1aedde3a"
+        "Changed: packages/preact/src/styleSheet.ts at 49b1f7c15e1e8b91891a151bbaaec51dcf04e42d"
       ]
     },
     "source:packages/react/src/gridComponent.tsx": {
-      "fingerprint": "fd7a94e50490d527d27b61ae1cb06a8f974e8c2e0484154c5e8b23f40a31604c",
+      "fingerprint": "9185cf3d239df68ee6085d6de3cd28867282cd8332f2015f8770394a0ea4ae4f",
       "snapshot": {
-        "packages/react/src/gridComponent.tsx": "e0f318681618356f0ae58adb10fe16d57804cdfadc1c09dd08595cb56ac04a8a"
+        "packages/react/src/gridComponent.tsx": "198da800f1a08e6f3c8b2d490093bf0af6beeb821e9159f2434af5b862e9edd5"
       },
-      "head": "7a0e342dea7f77a088614be089aa02a6585c2dbe",
+      "head": "49b1f7c15e1e8b91891a151bbaaec51dcf04e42d",
       "outcome": "no-change",
-      "reason": "React Compiler and Strict Mode support changes no API, markup or types; the README gains one sentence that the React adapter works under both, which the skill's guidance on writing layouts doesn't depend on.",
+      "reason": "#66 moves the precompiled-definition check and the per-render style collector into typed-grid-areas/adapter. It is adapter-author API only; app-facing usage, defineLayout and adapter components are unchanged, so the skill's guidance still holds.",
       "evidence": [
-        "Changed: packages/react/src/gridComponent.tsx at 7a0e342dea7f77a088614be089aa02a6585c2dbe"
+        "Changed: packages/react/src/gridComponent.tsx at 49b1f7c15e1e8b91891a151bbaaec51dcf04e42d"
       ]
     },
     "source:packages/solid/src/gridComponent.tsx": {
-      "fingerprint": "ee0acab616d83e2c5ee119b657f714d588538373e604b71dc1de6b307b3fc90b",
+      "fingerprint": "8625354c6dd3f65a4f798e851513f44cd67da7de1d8431752e2f647f263ad6da",
       "snapshot": {
-        "packages/solid/src/gridComponent.tsx": "ea83409338d09fb174272d57b330c69637713e7d0e107413d0400e16b845ef89"
+        "packages/solid/src/gridComponent.tsx": "e3672630a2327108fffa0567876f1246f53042604ae07853ea9467d950b71bd4"
       },
-      "head": "09f74620d77df855ee3a680a0ae52aee1aedde3a",
+      "head": "49b1f7c15e1e8b91891a151bbaaec51dcf04e42d",
       "outcome": "no-change",
-      "reason": "Development-only checks are now written so bundlers drop them from production builds (#46). The skill's guidance is unchanged: warnings are logged in development only, production builds log nothing, and the messages are the same; the README's adapter-authoring example changed how the slot check is gated, which the skill does not cover.",
+      "reason": "#66 moves the precompiled-definition check and the per-render style collector into typed-grid-areas/adapter. It is adapter-author API only; app-facing usage, defineLayout and adapter components are unchanged, so the skill's guidance still holds.",
       "evidence": [
-        "Changed: packages/solid/src/gridComponent.tsx at 09f74620d77df855ee3a680a0ae52aee1aedde3a"
+        "Changed: packages/solid/src/gridComponent.tsx at 49b1f7c15e1e8b91891a151bbaaec51dcf04e42d"
       ]
     },
     "source:packages/vue/src/gridComponent.ts": {
@@ -408,15 +408,15 @@
       ]
     },
     "source:packages/core/src/adapter/gridMarkup.ts": {
-      "fingerprint": "2b3f9273338ff0ebe1e9d142e64056ceee83798b02b63dcede825a3f572e69c9",
+      "fingerprint": "5f4d9055a5a7c32d2109be2119c216c6f767c4ab2a7f4aa817b675f5ea28cc08",
       "snapshot": {
-        "packages/core/src/adapter/gridMarkup.ts": "6fbad14428d2435c60cc2241097cbb885de2bd16adfc6f118f12a2590fd24759"
+        "packages/core/src/adapter/gridMarkup.ts": "ea91093bf9a6e2148e66caf1884a62ce65c75f10d70e560513b52c73bbb80b95"
       },
-      "head": "c5e1659ae935338e0effd8ce86b3d8fbd1bf5f61",
-      "outcome": "updated",
-      "reason": "A size container now has a minmax(0, 1fr) row so tall content can't grow the grid past it. The SKILL.md and REFERENCE.md side-by-side examples set rows to match; the height requirement guidance still holds.",
+      "head": "49b1f7c15e1e8b91891a151bbaaec51dcf04e42d",
+      "outcome": "no-change",
+      "reason": "#66 moves the precompiled-definition check and the per-render style collector into typed-grid-areas/adapter. It is adapter-author API only; app-facing usage, defineLayout and adapter components are unchanged, so the skill's guidance still holds.",
       "evidence": [
-        "Changed: packages/core/src/adapter/gridMarkup.ts at c5e1659ae935338e0effd8ce86b3d8fbd1bf5f61"
+        "Changed: packages/core/src/adapter/gridMarkup.ts at 49b1f7c15e1e8b91891a151bbaaec51dcf04e42d"
       ]
     },
     "source:packages/core/src/engine/hiding.ts": {
@@ -489,6 +489,102 @@
       "reason": "Only ignores the README, REFERENCE and LICENSE copies made at pack time. The skill and what ships are unaffected.",
       "evidence": [
         "Changed: .gitignore at 982ed161ee93b7641de448341d66b0ab09e01ffc"
+      ]
+    },
+    "source:packages/angular/src/gridStyles.ts": {
+      "fingerprint": "716afebb408585c1424e13a1a510677888b41aa756bf4d98de1b540d1c22285b",
+      "snapshot": {
+        "packages/angular/src/gridStyles.ts": "4853b549b25f94e14e1a7fa8979a42ae3e8b4527fbefe6cf82536baca2766d5d"
+      },
+      "head": "49b1f7c15e1e8b91891a151bbaaec51dcf04e42d",
+      "outcome": "no-change",
+      "reason": "#66 moves the precompiled-definition check and the per-render style collector into typed-grid-areas/adapter. It is adapter-author API only; app-facing usage, defineLayout and adapter components are unchanged, so the skill's guidance still holds.",
+      "evidence": [
+        "Changed: packages/angular/src/gridStyles.ts at 49b1f7c15e1e8b91891a151bbaaec51dcf04e42d"
+      ]
+    },
+    "source:packages/core/src/adapter/gridStyles.ts": {
+      "fingerprint": "51c457c06baa76d17590cc8f5b270a5957b8d5a331b3bedd3761f5fad9b57b66",
+      "snapshot": {
+        "packages/core/src/adapter/gridStyles.ts": "0b97390a6ff5d6938e6b4fb97d28682a5fef7a9c25a54633c6356e7989138d86"
+      },
+      "head": "49b1f7c15e1e8b91891a151bbaaec51dcf04e42d",
+      "outcome": "no-change",
+      "reason": "#66 moves the precompiled-definition check and the per-render style collector into typed-grid-areas/adapter. It is adapter-author API only; app-facing usage, defineLayout and adapter components are unchanged, so the skill's guidance still holds.",
+      "evidence": [
+        "Changed: packages/core/src/adapter/gridStyles.ts at 49b1f7c15e1e8b91891a151bbaaec51dcf04e42d"
+      ]
+    },
+    "source:packages/core/src/adapter/index.ts": {
+      "fingerprint": "5869c6a27061cb961ef6f8504de7cb74006d33d2ed6dcda0047d6d06f913e305",
+      "snapshot": {
+        "packages/core/src/adapter/index.ts": "74b3069a34d5c6f68b862648ceee4be497c52558250ba66b217526ab503f4ff9"
+      },
+      "head": "49b1f7c15e1e8b91891a151bbaaec51dcf04e42d",
+      "outcome": "no-change",
+      "reason": "#66 moves the precompiled-definition check and the per-render style collector into typed-grid-areas/adapter. It is adapter-author API only; app-facing usage, defineLayout and adapter components are unchanged, so the skill's guidance still holds.",
+      "evidence": [
+        "Changed: packages/core/src/adapter/index.ts at 49b1f7c15e1e8b91891a151bbaaec51dcf04e42d"
+      ]
+    },
+    "source:packages/core/src/adapter/precompiled.ts": {
+      "fingerprint": "818f88640b6ae6991e6dda8b5f7350395ab58769973a9f6f1291454ec15a43ea",
+      "snapshot": {
+        "packages/core/src/adapter/precompiled.ts": "28d208da4cc80418484b5909f6166841548c081dc3bcd73a318dcfed0c9cf5ef"
+      },
+      "head": "49b1f7c15e1e8b91891a151bbaaec51dcf04e42d",
+      "outcome": "no-change",
+      "reason": "#66 moves the precompiled-definition check and the per-render style collector into typed-grid-areas/adapter. It is adapter-author API only; app-facing usage, defineLayout and adapter components are unchanged, so the skill's guidance still holds.",
+      "evidence": [
+        "Changed: packages/core/src/adapter/precompiled.ts at 49b1f7c15e1e8b91891a151bbaaec51dcf04e42d"
+      ]
+    },
+    "source:packages/lit/src/styleSheets.ts": {
+      "fingerprint": "dce2374690c66884664d37f67a486bfe31fffc1f866c57ce25fdab74fefd9032",
+      "snapshot": {
+        "packages/lit/src/styleSheets.ts": "bbe03b23c766d81dd43a4882c10b19d7e0464af15c733d78588dfa4f65327844"
+      },
+      "head": "49b1f7c15e1e8b91891a151bbaaec51dcf04e42d",
+      "outcome": "no-change",
+      "reason": "#66 moves the precompiled-definition check and the per-render style collector into typed-grid-areas/adapter. It is adapter-author API only; app-facing usage, defineLayout and adapter components are unchanged, so the skill's guidance still holds.",
+      "evidence": [
+        "Changed: packages/lit/src/styleSheets.ts at 49b1f7c15e1e8b91891a151bbaaec51dcf04e42d"
+      ]
+    },
+    "source:packages/svelte/src/lib/Grid.svelte": {
+      "fingerprint": "8ba1ca0815936b5f62931fafa3a88b91196ce569d61709bdd58759a0c0490dc8",
+      "snapshot": {
+        "packages/svelte/src/lib/Grid.svelte": "87ef73ac635d9cd85b68de4309722cd1f0113a7c8247409d070079f8ee7e8407"
+      },
+      "head": "49b1f7c15e1e8b91891a151bbaaec51dcf04e42d",
+      "outcome": "no-change",
+      "reason": "#66 moves the precompiled-definition check and the per-render style collector into typed-grid-areas/adapter. It is adapter-author API only; app-facing usage, defineLayout and adapter components are unchanged, so the skill's guidance still holds.",
+      "evidence": [
+        "Changed: packages/svelte/src/lib/Grid.svelte at 49b1f7c15e1e8b91891a151bbaaec51dcf04e42d"
+      ]
+    },
+    "source:packages/svelte/src/lib/styleOwners.ts": {
+      "fingerprint": "04d4360f8303334990087312cc0ae39b35f7a1b90f7e0c08ac3882ab2c8c311b",
+      "snapshot": {
+        "packages/svelte/src/lib/styleOwners.ts": "0525a5b4bc7d866aa1c5679fa675993b49eea3e33fc10d365669d01b931bfc15"
+      },
+      "head": "49b1f7c15e1e8b91891a151bbaaec51dcf04e42d",
+      "outcome": "no-change",
+      "reason": "#66 moves the precompiled-definition check and the per-render style collector into typed-grid-areas/adapter. It is adapter-author API only; app-facing usage, defineLayout and adapter components are unchanged, so the skill's guidance still holds.",
+      "evidence": [
+        "Changed: packages/svelte/src/lib/styleOwners.ts at 49b1f7c15e1e8b91891a151bbaaec51dcf04e42d"
+      ]
+    },
+    "source:packages/vue/src/gridStyles.ts": {
+      "fingerprint": "15030599020fcf5c93644694702f85793dd90bd377ef9f70319de6e327dc6e32",
+      "snapshot": {
+        "packages/vue/src/gridStyles.ts": "7935445fd3caed91023f2913b224188013ab5a87178e5436a093bb0d32d57826"
+      },
+      "head": "49b1f7c15e1e8b91891a151bbaaec51dcf04e42d",
+      "outcome": "no-change",
+      "reason": "#66 moves the precompiled-definition check and the per-render style collector into typed-grid-areas/adapter. It is adapter-author API only; app-facing usage, defineLayout and adapter components are unchanged, so the skill's guidance still holds.",
+      "evidence": [
+        "Changed: packages/vue/src/gridStyles.ts at 49b1f7c15e1e8b91891a151bbaaec51dcf04e42d"
       ]
     }
   }
