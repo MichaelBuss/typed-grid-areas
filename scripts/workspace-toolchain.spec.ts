@@ -42,6 +42,8 @@ beforeAll(() => {
     typecheck: "tsc --noEmit",
   };
   write("packages/core/package.json", manifest("typed-grid-areas", toolchain));
+  // The adapters' Vitest configs load the Vite plugin's build.
+  write("packages/vite/package.json", manifest("@typed-grid-areas/vite", toolchain));
   // An adapter whose tooling needs TypeScript 6 pins it in its own devDependencies.
   write("packages/angular/package.json", manifest("@typed-grid-areas/angular", toolchain));
   bin("packages/angular/node_modules/.bin/tsc", "angular's own tsc");
@@ -65,18 +67,19 @@ describe("the root scripts", () => {
     expect(angular).toBeGreaterThan(core);
   });
 
-  it("type-check every workspace with its own TypeScript, after building the core", () => {
+  it("type-check every workspace with its own TypeScript, after building the core and the plugin", () => {
     const output = run("typecheck");
     expect(output).toContain("angular's own tsc: --noEmit");
-    expect(output.match(/root tsc: --noEmit/g)).toHaveLength(2); // the root's scripts, and the core
+    expect(output.match(/root tsc: -p tsconfig.build.json/g)).toHaveLength(2); // the core, and the plugin
+    expect(output.match(/root tsc: --noEmit/g)).toHaveLength(3); // the root's scripts, the core and the plugin
     expect(output.indexOf("root tsc: -p tsconfig.build.json")).toBeLessThan(
       output.indexOf("angular's own tsc: --noEmit"),
     );
   });
 
   it("run every workspace's tests, and the root's own", () => {
-    expect(run("test").match(/root vitest: run --project unit/g)).toHaveLength(2);
-    expect(run("test:browser").match(/root vitest: run --project browser/g)).toHaveLength(2);
+    expect(run("test").match(/root vitest: run --project unit/g)).toHaveLength(3);
+    expect(run("test:browser").match(/root vitest: run --project browser/g)).toHaveLength(3);
   });
 
   it("skip a workspace without the script", () => {
