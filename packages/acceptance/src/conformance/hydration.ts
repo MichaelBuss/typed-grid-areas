@@ -25,8 +25,9 @@ export function describeHydration(load: () => Promise<ServerPage>): void {
       const { root, hydrate } = await load();
       const definitions: Array<GridConfig<string>> = [preferenceCardGrid, preferenceContentGrid];
       const styleTags = (definition: GridConfig<string>) =>
-        [...new Set([...document.querySelectorAll("style"), ...root.querySelectorAll("style")])]
-          .filter(style => style.textContent?.includes(gridMarkup(definition).id));
+        [
+          ...new Set([...document.querySelectorAll("style"), ...root.querySelectorAll("style")]),
+        ].filter(style => style.textContent?.includes(gridMarkup(definition).id));
       const grids = (definition: GridConfig<string>) =>
         Object.entries(gridMarkup(definition).elements().grid.attributes).flatMap(
           ([name, value]) => [...root.querySelectorAll(`[${name}="${value}"]`)],

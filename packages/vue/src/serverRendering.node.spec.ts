@@ -1,75 +1,38 @@
 /**
- * Server rendering with Vue's own renderer, outside any DOM: the grids
- * register their definitions in the request's SSR context, and
- * `renderGridStyles` turns them into the style tags for `<head>`.
+ * `renderGridStyles` across server renders: what the shared server rendering
+ * suite (`conformance.node.spec.ts`) doesn't cover.
  */
-import { gridId } from "typed-grid-areas";
+import { preferenceCardGrid, preferenceContentGrid } from "@typed-grid-areas/acceptance/designs";
+import { defineLayout } from "typed-grid-areas";
 import { gridStyleTags } from "typed-grid-areas/adapter";
 import { createSSRApp, h } from "vue";
 import { renderToString } from "vue/server-renderer";
 import { createGridComponent, renderGridStyles } from "./index.ts";
-import ServerCards from "./test-utils/ServerCards.vue";
-import { cardGrid, contentGrid, unusedGrid } from "./test-utils/serverDefinitions.ts";
+import { Cards } from "./test-utils/cards.ts";
 
-async function renderRequest(count: number) {
+const cardStyles = gridStyleTags([preferenceCardGrid, preferenceContentGrid]);
+
+async function renderStyles() {
   const ctx = {};
-  const html = await renderToString(createSSRApp(ServerCards, { count }), ctx);
-  return { html, head: renderGridStyles(ctx) };
+  await renderToString(createSSRApp(Cards, { count: 1 }), ctx);
+  return renderGridStyles(ctx);
 }
 
 describe("server rendering", () => {
-  beforeEach(() => {
-    vi.spyOn(console, "warn");
-    vi.spyOn(console, "error");
-  });
-
-  afterEach(() => {
-    vi.restoreAllMocks();
-    vi.unstubAllEnvs();
-  });
-
-  it("renders the grids with their slots", async () => {
-    const { html } = await renderRequest(1);
-
-    expect(html).toContain(`data-grid-id="${gridId(cardGrid)}"`);
-    expect(html).toContain('data-area="content"');
-    expect(html).toContain(`data-grid-id="${gridId(contentGrid)}"`);
-    expect(html).toContain('data-area="title"');
-  });
-
-  it("collects each rendered definition's style tag once per request", async () => {
-    const { head } = await renderRequest(4);
-
-    expect(head).toBe(gridStyleTags([cardGrid, contentGrid]));
-    expect(head).not.toContain(gridId(unusedGrid));
-  });
-
   it("keeps each request's definitions to itself", async () => {
-    const Other = createGridComponent(unusedGrid);
+    const otherGrid = defineLayout({ areas: ["a", "b"], layouts: [{ template: "b a" }] });
+    const Other = createGridComponent(otherGrid);
     const ctx = {};
     await renderToString(
       createSSRApp(() => h(Other, () => [h(Other.a), h(Other.b)])),
       ctx,
     );
 
-    expect(renderGridStyles(ctx)).toBe(gridStyleTags([unusedGrid]));
-    expect((await renderRequest(1)).head).toBe(gridStyleTags([cardGrid, contentGrid]));
+    expect(renderGridStyles(ctx)).toBe(gridStyleTags([otherGrid]));
+    expect(await renderStyles()).toBe(cardStyles);
   });
 
   it("has no styles for a context nothing rendered with", () => {
     expect(renderGridStyles({})).toBe("");
-  });
-
-  it("logs nothing, even in development with slots missing", async () => {
-    vi.stubEnv("NODE_ENV", "development");
-    const Card = createGridComponent(cardGrid);
-
-    await renderToString(
-      createSSRApp(() => h(Card, () => [h("span", "stray")])),
-      {},
-    );
-
-    expect(console.warn).not.toHaveBeenCalled();
-    expect(console.error).not.toHaveBeenCalled();
   });
 });
