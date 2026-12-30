@@ -1,6 +1,6 @@
 {
   "name": "@typed-grid-areas/vite",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Vite plugin for typed-grid-areas: precompile each definition at build time, so its CSS ships as a stylesheet and the CSS generator stays out of the bundle.",
   "keywords": [
     "css-grid",
@@ -41,7 +41,7 @@
   },
   "dependencies": {
     "magic-string": "^1.4.1",
-    "typed-grid-areas": "^0.5.1"
+    "typed-grid-areas": "^0.6.0"
   },
   "devDependencies": {
     "@typed-grid-areas/acceptance": "*",

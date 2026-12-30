@@ -1,5 +1,21 @@
 # @typed-grid-areas/svelte
 
+## 0.1.6
+
+### Patch Changes
+
+- [#95](https://github.com/MichaelBuss/typed-grid-areas/pull/95) [`8f85cd0`](https://github.com/MichaelBuss/typed-grid-areas/commit/8f85cd0232b0e548a2341cab9208fed866804bc6) Thanks [@MichaelBuss](https://github.com/MichaelBuss)! - `typed-grid-areas/adapter` now decides whether a definition's CSS goes on the page. A definition marked with `precompiledDefinition(definition, css)` gets no style tag: `gridMarkup().css` is `undefined` for it, and `insertGridStyle`, `insertServerGridStyle` and `gridStyleTags` skip it. `definitionCss` gives its CSS to shadow roots. `createGridStyleCollector()` collects one server render's style tags, once per definition. Breaking for custom adapters: `gridMarkup().css` and the insert functions' results can now be `undefined`.
+
+  Adapters use the core's collector and skip precompiled definitions, ready for the Vite plugin. No change for runtime definitions.
+
+- [#97](https://github.com/MichaelBuss/typed-grid-areas/pull/97) [`84617f2`](https://github.com/MichaelBuss/typed-grid-areas/commit/84617f2183580e46277a9779f0870b8a38baea23) Thanks [@MichaelBuss](https://github.com/MichaelBuss)! - The bundled README and `REFERENCE.md` document the new Vite plugin, `@typed-grid-areas/vite`, which precompiles definitions so their CSS ships as a stylesheet.
+
+- [#99](https://github.com/MichaelBuss/typed-grid-areas/pull/99) [`8b7a610`](https://github.com/MichaelBuss/typed-grid-areas/commit/8b7a6101381ce699fe882fc0c91bf9f262075a01) Thanks [@MichaelBuss](https://github.com/MichaelBuss)! - The README, `REFERENCE.md` and the agent skill say what Tailwind v4 users (and anyone with layered CSS) need so their classes beat the grid's: `@layer typed-grid-areas;` at the top of the CSS entry, before `@import "tailwindcss"`.
+
+- [#101](https://github.com/MichaelBuss/typed-grid-areas/pull/101) [`0982dee`](https://github.com/MichaelBuss/typed-grid-areas/commit/0982dee0fac3f7b53dc686f2e3307b957c81ff27) Thanks [@MichaelBuss](https://github.com/MichaelBuss)! - The bundled README and `REFERENCE.md` have a "Zero JavaScript" section: per framework and meta-framework, which mode leaves the CSS-generation code out of your bundle, and the setup it needs.
+- Updated dependencies [[`8f85cd0`](https://github.com/MichaelBuss/typed-grid-areas/commit/8f85cd0232b0e548a2341cab9208fed866804bc6), [`8b7a610`](https://github.com/MichaelBuss/typed-grid-areas/commit/8b7a6101381ce699fe882fc0c91bf9f262075a01), [`84617f2`](https://github.com/MichaelBuss/typed-grid-areas/commit/84617f2183580e46277a9779f0870b8a38baea23), [`0982dee`](https://github.com/MichaelBuss/typed-grid-areas/commit/0982dee0fac3f7b53dc686f2e3307b957c81ff27)]:
+  - typed-grid-areas@0.6.0
+
 ## 0.1.5
 
 ### Patch Changes
