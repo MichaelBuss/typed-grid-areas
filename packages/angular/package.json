@@ -30,7 +30,7 @@
   "scripts": {
     "build": "ng-packagr -p ng-package.json -c tsconfig.build.json && node finish-dist.ts",
     "test": "vitest run --project unit --project node",
-    "test:browser": "vitest run --project browser --project browser-production",
+    "test:browser": "vitest run --project browser --project browser-production --project browser-precompiled",
     "typecheck": "ngc -p tsconfig.json --noEmit"
   },
   "peerDependencies": {
@@ -50,6 +50,7 @@
     "@angular/platform-server": "^22.2.3",
     "@angular/router": "^22.2.3",
     "@typed-grid-areas/acceptance": "*",
+    "@typed-grid-areas/vite": "*",
     "@types/node": "^22.10.5",
     "@vitest/browser-playwright": "^5.0.1",
     "happy-dom": "^20.14.6",

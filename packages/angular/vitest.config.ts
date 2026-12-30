@@ -1,4 +1,5 @@
 import angular from "@analogjs/vite-plugin-angular";
+import typedGridAreas from "@typed-grid-areas/vite";
 import { playwright } from "@vitest/browser-playwright";
 import { resolve } from "node:path";
 import { createServer } from "vite";
@@ -84,6 +85,22 @@ export default defineConfig({
           name: "browser-production",
           include: ["src/**/*.production.browser.spec.ts"],
           setupFiles: ["src/test-setup.production.ts", "src/test-setup.ts"],
+          browser: chromium(),
+        },
+      },
+      {
+        // The shared suites again with the Vite plugin: every definition precompiled (#48).
+        extends: true,
+        plugins: [typedGridAreas({ strict: true })],
+        test: {
+          name: "browser-precompiled",
+          include: [
+            "src/acceptance.browser.spec.ts",
+            "src/conformance.browser.spec.ts",
+            "src/conformance.development.browser.spec.ts",
+          ],
+          setupFiles: ["src/test-setup.ts"],
+          provide: { precompiled: true },
           browser: chromium(),
         },
       },

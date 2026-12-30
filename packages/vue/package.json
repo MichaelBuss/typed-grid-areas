@@ -34,7 +34,7 @@
     "build": "tsc -p tsconfig.build.json",
     "prepack": "npm run build && cp ../../README.md ../../REFERENCE.md ../../LICENSE .",
     "test": "vitest run --project unit --project node",
-    "test:browser": "vitest run --project browser --project browser-development",
+    "test:browser": "vitest run --project browser --project browser-development --project browser-precompiled --project browser-precompiled-development",
     "typecheck": "node scripts/vue-tsc.cjs --noEmit"
   },
   "peerDependencies": {
@@ -45,6 +45,7 @@
   },
   "devDependencies": {
     "@typed-grid-areas/acceptance": "*",
+    "@typed-grid-areas/vite": "*",
     "@types/node": "^22.10.5",
     "@vitejs/plugin-vue": "^6.0.10",
     "@vitest/browser-playwright": "^5.0.1",
