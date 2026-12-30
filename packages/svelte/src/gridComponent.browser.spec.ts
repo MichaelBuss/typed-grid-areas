@@ -22,52 +22,6 @@ function find(container: ParentNode, selector: string): HTMLElement {
 const areasOf = (element: Element) =>
   Array.from(element.children, child => child.getAttribute("data-area"));
 
-describe("the rendered DOM", () => {
-  it("is the grid, carrying its id and your attributes, with each slot a direct child", async () => {
-    const { container } = await render(Markup);
-
-    const card = find(container, "[data-testid=card]");
-    expect(card.getAttribute("data-grid-id")).toBe(gridId(cardGrid));
-    expect(card.className).toBe("card");
-    expect(card.getAttribute("aria-label")).toBe("Card");
-    expect(areasOf(card)).toEqual(["icon", "info"]);
-    expect(find(card, ":scope > [data-area=icon]").className).toBe("icon");
-    expect(find(card, ":scope > [data-area=icon]").textContent).toBe("★");
-  });
-
-  it("wraps a grid with breakpoints in its size container, with your attributes on the grid", async () => {
-    const { container } = await render(Markup);
-
-    const grid = find(container, "[data-testid=responsive]");
-    expect(grid.getAttribute("data-grid-id")).toBe(gridId(responsiveGrid));
-    expect(grid.className).toBe("responsive");
-    const sizeContainer = grid.parentElement!;
-    expect(sizeContainer.getAttribute("data-grid-id")).toBeNull();
-    expect(getComputedStyle(sizeContainer).containerType).toBe("inline-size");
-    expect(areasOf(grid)).toEqual(["icon", "info"]);
-  });
-
-  it("puts a nested grid's outer area on its outermost element", async () => {
-    const { container } = await render(Markup);
-
-    const nested = find(container, "[data-testid=nested]");
-    expect(areasOf(nested)).toEqual(["content", "aside"]);
-
-    const content = find(nested, ":scope > [data-area=content]");
-    expect(content.getAttribute("data-grid-id")).toBe(gridId(contentGrid));
-    expect(content.className).toBe("content");
-    expect(areasOf(content)).toEqual(["title"]);
-
-    // With breakpoints: the outer area on the size container, the grid inside it.
-    const aside = find(nested, ":scope > [data-area=aside]");
-    expect(aside.getAttribute("data-grid-id")).toBeNull();
-    const asideGrid = find(aside, ":scope > [data-grid-id]");
-    expect(asideGrid.getAttribute("data-grid-id")).toBe(gridId(responsiveGrid));
-    expect(asideGrid.className).toBe("aside");
-    expect(areasOf(asideGrid)).toEqual(["icon", "info"]);
-  });
-});
-
 describe("a child snippet", () => {
   it("renders your own element as a slot, with the slot's attributes", async () => {
     const { container } = await render(OwnElements);
@@ -106,15 +60,6 @@ describe("the definition's CSS", () => {
     Array.from(document.head.querySelectorAll("style")).filter(style =>
       style.textContent?.includes(id),
     );
-
-  it("is in <head> once, however many instances render", async () => {
-    await render(Instances, { keys: [1, 2, 3, 4, 5] });
-
-    expect(styleTags(gridId(cardGrid))).toHaveLength(1);
-    expect(styleTags(gridId(cardGrid))[0]!.getAttribute("data-typed-grid-areas")).toBe(
-      gridId(cardGrid),
-    );
-  });
 
   it("stays in <head> once while any instance remains, and goes with the last", async () => {
     const { rerender, unmount } = await render(Instances, { keys: [1, 2, 3] });

@@ -3,11 +3,30 @@
  * where Svelte reports hydration mismatches.
  */
 import { flushSync, hydrate, unmount } from "svelte";
+import { describeHydration } from "@typed-grid-areas/acceptance/conformance";
 import { gridId } from "typed-grid-areas";
 import { commands } from "vitest/browser";
 import Hydrated from "./fixtures/Hydrated.svelte";
+import ServerCards from "./fixtures/ServerCards.svelte";
 import { cardGrid } from "./fixtures/grids.ts";
 import "./test-utils/commands.ts";
+
+describeHydration(async () => {
+  const { head, body } = await commands.renderOnServer("src/fixtures/ServerCards.svelte");
+  document.head.insertAdjacentHTML("beforeend", head);
+  const container = document.createElement("div");
+  container.innerHTML = body;
+  document.body.append(container);
+
+  return {
+    root: container,
+    hydrate: async () => {
+      const app = hydrate(ServerCards, { target: container });
+      flushSync();
+      return () => unmount(app);
+    },
+  };
+});
 
 /** The `<head>` style tags carrying the card's CSS. */
 const cardStyles = () =>
@@ -35,20 +54,6 @@ describe("hydrating server-rendered grids", () => {
     vi.restoreAllMocks();
     target.remove();
     headNodes.forEach(node => node.remove());
-  });
-
-  it("reuses the server's style tag, with no hydration warning", async () => {
-    const serverStyle = cardStyles()[0];
-    expect(cardStyles()).toHaveLength(1);
-
-    const app = hydrate(Hydrated, { target });
-    flushSync();
-
-    expect(cardStyles()).toEqual([serverStyle]);
-    expect(console.warn).not.toHaveBeenCalled();
-    expect(console.error).not.toHaveBeenCalled();
-    expect(target.querySelectorAll(`[data-grid-id="${gridId(cardGrid)}"]`)).toHaveLength(3);
-    unmount(app);
   });
 
   it("keeps the CSS in <head> once after the owning instance unmounts", async () => {

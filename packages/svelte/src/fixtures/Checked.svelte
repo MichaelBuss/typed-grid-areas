@@ -1,11 +1,17 @@
 <script lang="ts">
-  import { Card } from "./grids.ts";
+  import { checkedGrid } from "@typed-grid-areas/acceptance/definitions";
+  import { createGridComponent } from "../lib/index.ts";
+
+  const Card = createGridComponent(checkedGrid);
 
   let {
+    icon = true,
     info = true,
     stray = false,
     ownGrid = false,
   }: {
+    /** Renders the optional `icon` slot. */
+    icon?: boolean;
     /** Renders the required `info` slot. */
     info?: boolean;
     /** Renders a `<span>` as a direct child of the grid. */
@@ -16,7 +22,9 @@
 </script>
 
 {#snippet slots()}
-  <Card.icon />
+  {#if icon}
+    <Card.icon />
+  {/if}
   {#if info}
     <Card.info />
   {/if}
