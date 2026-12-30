@@ -3,10 +3,10 @@
   "baseline": "5c28744021dd9d569588d59c256162bbf08d0457",
   "items": {
     "skill:packages/core/skills/typed-grid-areas/SKILL.md": {
-      "fingerprint": "b67d5ea826d8c0ab7bc4e8c25e92611049b5cae5ad53562635b56719b3d4cb64",
+      "fingerprint": "5869607c5f4e887cac549c7571e1b8adb9fc8e10e887fddf4e4af20b5bd2cee6",
       "snapshot": {
-        "REFERENCE.md": "8983003aeacec5a2676130264b3ceb13112057891a9bfc89b8ddd01ca36f3509",
-        "packages/core/skills/typed-grid-areas/SKILL.md": "eea5bd9547b80de297352723d8c5d7421ece390a1a56de3037a8606d0d9637c5",
+        "REFERENCE.md": "53b6e9db1766102890444834c698cb5fce41c0479bec0b8c763ab634ac7811d7",
+        "packages/core/skills/typed-grid-areas/SKILL.md": "dfe89669d35d9ad4601ad34f0db5fd6375c38e78d0a84ddd789263bd1b6eda8f",
         "packages/core/skills/typed-grid-areas/references/errors.md": "83a0d2d1179a3e7bd9467864e8c2473a56af28725c1a67ef3d59cf6c09e5718b",
         "packages/core/skills/typed-grid-areas/references/examples.md": "ba314316b8b9521630d7dce6e79225097eff49fdac93ea36299476e53369a733",
         "packages/core/src/adapter/slotCheck.ts": "51ed3cabde447005fb02cc130ce805de9bf9aa10462c7b322abbeb59a9a94106",
@@ -16,21 +16,21 @@
         "packages/core/src/sizeQueryProblem.ts": "475d640b4105b552665c8b915411451e49d954ec9940711a79e59bb98c211609",
         "packages/core/src/validateGridConfig.ts": "3416a207530a0bb6236f6af81cb1d7adc32583526bac8984a26112647cc4c018"
       },
-      "head": "41fae61d7fbfb3a40d3365c9f9e9fb046634a808",
+      "head": "7b55eccb90cc79a3d21d2a4630b6a047cad12f14",
       "outcome": "updated",
-      "reason": "Vite plugin (#48): SKILL.md defines precompiled definitions and asks for literal or same-file constant arguments; errors.md explains the plugin's build warning and strict mode; REFERENCE documents the plugin. Core and plugin source changes don't alter layout guidance.",
+      "reason": "Debug step for a class on a slot that does nothing: declare the typed-grid-areas layer first (Tailwind v4, #98).",
       "evidence": [
-        "Changed: REFERENCE.md, packages/core/skills/typed-grid-areas/SKILL.md, packages/core/skills/typed-grid-areas/references/errors.md at 41fae61d7fbfb3a40d3365c9f9e9fb046634a808"
+        "Changed: REFERENCE.md, packages/core/skills/typed-grid-areas/SKILL.md at 7b55eccb90cc79a3d21d2a4630b6a047cad12f14"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "51e1000dda70f02408b6ad48ebc5f9d35ea08b7185ae840c778a9e1ffef9459d",
+      "fingerprint": "0f2d608cf8239947595d186440d7dfff4f17995072bb72cd85a5da01dc90855f",
       "snapshot": {
-        "REFERENCE.md": "8983003aeacec5a2676130264b3ceb13112057891a9bfc89b8ddd01ca36f3509",
+        "REFERENCE.md": "53b6e9db1766102890444834c698cb5fce41c0479bec0b8c763ab634ac7811d7",
         "_artifacts/domain_map.yaml": "b860380083d88b4e652a56702d349bc68a9f96981c35aedb99c1ed765b64e660",
         "_artifacts/skill_spec.md": "41ff0c605a25d062ccc4020db2b618227934dca83f636683690c6223c2b1647d",
         "_artifacts/skill_tree.yaml": "eb185b7d800f8b1a29e85160add34b8516b3d4ba4b258d2c879ac31cccaeefd5",
-        "packages/core/skills/typed-grid-areas/SKILL.md": "eea5bd9547b80de297352723d8c5d7421ece390a1a56de3037a8606d0d9637c5",
+        "packages/core/skills/typed-grid-areas/SKILL.md": "dfe89669d35d9ad4601ad34f0db5fd6375c38e78d0a84ddd789263bd1b6eda8f",
         "packages/core/skills/typed-grid-areas/references/errors.md": "83a0d2d1179a3e7bd9467864e8c2473a56af28725c1a67ef3d59cf6c09e5718b",
         "packages/core/skills/typed-grid-areas/references/examples.md": "ba314316b8b9521630d7dce6e79225097eff49fdac93ea36299476e53369a733",
         "packages/core/src/adapter/slotCheck.ts": "51ed3cabde447005fb02cc130ce805de9bf9aa10462c7b322abbeb59a9a94106",
@@ -40,11 +40,11 @@
         "packages/core/src/sizeQueryProblem.ts": "475d640b4105b552665c8b915411451e49d954ec9940711a79e59bb98c211609",
         "packages/core/src/validateGridConfig.ts": "3416a207530a0bb6236f6af81cb1d7adc32583526bac8984a26112647cc4c018"
       },
-      "head": "41fae61d7fbfb3a40d3365c9f9e9fb046634a808",
+      "head": "7b55eccb90cc79a3d21d2a4630b6a047cad12f14",
       "outcome": "updated",
-      "reason": "Vite plugin (#48): SKILL.md defines precompiled definitions and asks for literal or same-file constant arguments; errors.md explains the plugin's build warning and strict mode; REFERENCE documents the plugin. Core and plugin source changes don't alter layout guidance.",
+      "reason": "Debug step for a class on a slot that does nothing: declare the typed-grid-areas layer first (Tailwind v4, #98).",
       "evidence": [
-        "Changed: REFERENCE.md, packages/core/skills/typed-grid-areas/SKILL.md, packages/core/skills/typed-grid-areas/references/errors.md at 41fae61d7fbfb3a40d3365c9f9e9fb046634a808"
+        "Changed: REFERENCE.md, packages/core/skills/typed-grid-areas/SKILL.md at 7b55eccb90cc79a3d21d2a4630b6a047cad12f14"
       ]
     },
     "source:skills/typed-grid-areas/SKILL.md": {
@@ -312,15 +312,15 @@
       ]
     },
     "source:README.md": {
-      "fingerprint": "6a067a4ecf91344afabdd693e76e11cc3b2f14593990e08cc9bb5285c22b1ace",
+      "fingerprint": "5eb4e985777f0ecf29e73bbd3013e155993393f60d908491d5b2b3c56b205233",
       "snapshot": {
-        "README.md": "8300b5182a9a5b07eee6318202b365c66fc43c5c1111c8ff9c54a57686db524e"
+        "README.md": "8f7f62e2b8456b377fbd71ff91af4d41327d82d5d4ee2bd771c695cf09b9d32b"
       },
-      "head": "41fae61d7fbfb3a40d3365c9f9e9fb046634a808",
+      "head": "7b55eccb90cc79a3d21d2a4630b6a047cad12f14",
       "outcome": "updated",
-      "reason": "Vite plugin (#48): SKILL.md defines precompiled definitions and asks for literal or same-file constant arguments; errors.md explains the plugin's build warning and strict mode; REFERENCE documents the plugin. Core and plugin source changes don't alter layout guidance.",
+      "reason": "Debug step for a class on a slot that does nothing: declare the typed-grid-areas layer first (Tailwind v4, #98).",
       "evidence": [
-        "Changed: README.md at 41fae61d7fbfb3a40d3365c9f9e9fb046634a808"
+        "Changed: README.md at 7b55eccb90cc79a3d21d2a4630b6a047cad12f14"
       ]
     },
     "source:packages/angular/finish-dist.ts": {
