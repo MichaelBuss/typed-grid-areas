@@ -5,13 +5,14 @@
  * `createGridStyleSheet()` the app renders inside.
  */
 import { createContext, h, type VNode } from "preact";
-import { gridStyleTags, insertGridStyle } from "typed-grid-areas/adapter";
+import {
+  createGridStyleCollector,
+  type GridStyleCollector,
+  insertGridStyle,
+} from "typed-grid-areas/adapter";
 import type { GridConfig } from "typed-grid-areas";
 
-/** The definitions rendered inside one sheet's `collect`. */
-type Collected = Set<GridConfig<string>>;
-
-const SheetContext = createContext<Collected | undefined>(undefined);
+const SheetContext = createContext<GridStyleCollector | undefined>(undefined);
 
 /** A server render's grid CSS: what `createGridStyleSheet()` returns. */
 export type GridStyleSheet = {
@@ -36,10 +37,10 @@ export type GridStyleSheet = {
  * needed there.
  */
 export function createGridStyleSheet(): GridStyleSheet {
-  const collected: Collected = new Set();
+  const collector = createGridStyleCollector();
   return {
-    collect: vnode => h(SheetContext.Provider, { value: collected }, vnode),
-    toString: () => gridStyleTags(collected),
+    collect: vnode => h(SheetContext.Provider, { value: collector }, vnode),
+    toString: () => collector.toString(),
   };
 }
 
@@ -54,7 +55,10 @@ const warnedWithoutSheet = new WeakSet<GridConfig<string>>();
  * one, otherwise into the document's `<head>`. With neither, it's a server
  * render without a sheet, which warns in development.
  */
-export function putGridStyle(sheet: Collected | undefined, definition: GridConfig<string>): void {
+export function putGridStyle(
+  sheet: GridStyleCollector | undefined,
+  definition: GridConfig<string>,
+): void {
   if (sheet !== undefined) {
     sheet.add(definition);
   } else if (typeof document !== "undefined") {

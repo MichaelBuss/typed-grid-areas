@@ -1495,7 +1495,13 @@ try {
 id>">` in `<head>` (ahead of the page's other styles, reusing a tag the
   server rendered), and `gridStyleTags` renders those tags as an HTML string.
   A framework with its own way to emit a style once can key it by
-  `markup.cssKey` instead.
+  `markup.cssKey` instead. For a server render without a head API,
+  `createGridStyleCollector()` collects one render's definitions: `add`
+  returns `true` when a definition's tag is new to the render, and
+  `toString()` renders the tags. `markup.css` is `undefined` for a
+  precompiled definition, whose CSS is already a stylesheet: render nothing
+  for it (the insertion, tag rendering and collector skip it already). A
+  shadow root, which a stylesheet can't reach, takes `definitionCss(definition)`.
 - **Slot check.** One check per grid instance; it reports a set of slot
   problems once, and a size container with no height once. `strayChildRemedy` says how your framework makes an element a slot.
   Gate it on your framework's development flag, or read

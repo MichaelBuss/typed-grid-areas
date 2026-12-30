@@ -135,7 +135,10 @@ function createRoot(definition: GridConfig<string>) {
 
   return function Root({ render, ref, "data-area": area, ...props }: RootProps): OctaneNode {
     // One tag per definition in <head>; on the server, collected into the render's `css`.
-    injectStyle(markup.cssKey, markup.css);
+    // A precompiled definition has none: its CSS is already a stylesheet.
+    if (markup.css !== undefined) {
+      injectStyle(markup.cssKey, markup.css);
+    }
 
     const grid = useRef<HTMLElement | null>(null);
 

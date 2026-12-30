@@ -10,8 +10,10 @@ import {
 } from "solid-js";
 import { Dynamic, isServer, ssr, useAssets } from "solid-js/web";
 import {
+  createGridStyleCollector,
   createSlotCheck,
   gridMarkup,
+  type GridStyleCollector,
   gridStyleTags,
   insertGridStyle,
 } from "typed-grid-areas/adapter";
@@ -93,7 +95,7 @@ type ElementProps = {
  * render's list of assets is internal to Solid; it's only used here as a
  * key that's new for each render.
  */
-const registeredStyles = new WeakMap<object, Set<string>>();
+const collectors = new WeakMap<object, GridStyleCollector>();
 
 /**
  * Puts a definition's CSS on the page: on the server, its style tag among
@@ -110,13 +112,11 @@ function emitCss(definition: GridConfig<string>): void {
   if (assets === undefined) {
     return;
   }
-  const registered = registeredStyles.get(assets) ?? new Set<string>();
-  registeredStyles.set(assets, registered);
-  const { id } = gridMarkup(definition);
-  if (registered.has(id)) {
+  const collector = collectors.get(assets) ?? createGridStyleCollector();
+  collectors.set(assets, collector);
+  if (!collector.add(definition)) {
     return;
   }
-  registered.add(id);
   // `ssr` marks the tag's HTML as already rendered, so it isn't escaped.
   useAssets(() => ssr(gridStyleTags([definition])) as unknown as JSX.Element);
 }

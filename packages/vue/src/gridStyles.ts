@@ -5,17 +5,21 @@
  * context, for the app's server entry to render with `renderGridStyles`.
  */
 import { inject, ssrContextKey } from "vue";
-import { gridStyleTags, insertGridStyle } from "typed-grid-areas/adapter";
+import {
+  createGridStyleCollector,
+  type GridStyleCollector,
+  insertGridStyle,
+} from "typed-grid-areas/adapter";
 import type { GridConfig } from "typed-grid-areas";
 
 /**
- * Where a request's definitions are kept on its SSR context. `Symbol.for`, so
+ * Where a request's style collector is kept on its SSR context. `Symbol.for`, so
  * a second copy of this package (one bundled into the app, one external)
  * still finds them.
  */
-const DEFINITIONS = Symbol.for("typed-grid-areas/vue definitions");
+const COLLECTOR = Symbol.for("typed-grid-areas/vue style collector");
 
-type WithDefinitions = { [DEFINITIONS]?: Set<GridConfig<string>> };
+type WithCollector = { [COLLECTOR]?: GridStyleCollector };
 
 /**
  * Puts a definition's CSS on the page, from a component's `setup`: into the
@@ -24,9 +28,9 @@ type WithDefinitions = { [DEFINITIONS]?: Set<GridConfig<string>> };
  */
 export function useGridStyle(definition: GridConfig<string>): void {
   // `inject` with a default, since the context is only provided on the server.
-  const ssrContext = inject<WithDefinitions | null>(ssrContextKey, null);
+  const ssrContext = inject<WithCollector | null>(ssrContextKey, null);
   if (ssrContext !== null) {
-    (ssrContext[DEFINITIONS] ??= new Set()).add(definition);
+    (ssrContext[COLLECTOR] ??= createGridStyleCollector()).add(definition);
   } else if (typeof document !== "undefined") {
     insertGridStyle(document, definition);
   }
@@ -45,5 +49,5 @@ export function useGridStyle(definition: GridConfig<string>): void {
  * ```
  */
 export function renderGridStyles(ssrContext: object): string {
-  return gridStyleTags((ssrContext as WithDefinitions)[DEFINITIONS] ?? []);
+  return ((ssrContext as WithCollector)[COLLECTOR] ?? createGridStyleCollector()).toString();
 }
