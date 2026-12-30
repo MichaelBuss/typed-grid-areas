@@ -27,7 +27,7 @@ npm only lets you configure trusted publishing on a package that already exists,
 - **Placeholder**: publish a placeholder of the package once from your own machine and account (`npm publish --access public` from a folder holding only a `package.json` with its name and version `0.0.0`; the failure prints the commands).
 - **Trusted Publishing**: in the package's settings on npmjs.com, configure GitHub Actions, repository `MichaelBuss/typed-grid-areas`, workflow `.github/workflows/publish.yml`, with publishing allowed (not stage-only, which would need a human 2FA approval on every release). Then re-run the release workflow.
 
-This blocks releasing that package, not building or merging it. Packages still waiting: `@typed-grid-areas/react`, and each adapter as it lands (`vue`, `svelte`, `solid`, `preact`, `angular`, `lit`, `octane`), and the Vite plugin (`vite`).
+This blocks releasing that package, not building or merging it. Packages still waiting: none. The core and every adapter are on npm, and `@typed-grid-areas/vite` has its placeholder and Trusted Publishing (2026-12-30). A new workspace needs these steps before its first release.
 
 One-time GitHub setup: repo Settings → Actions → General → "Allow GitHub Actions to create and approve pull requests" must be on, or the changesets action can't open the Version Packages PR.
 
