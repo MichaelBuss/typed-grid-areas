@@ -104,14 +104,14 @@ describe("a definition whose areas come from another module", () => {
     const built = await buildApp(fixture("imported/app.ts"));
 
     expect({
-      warnings: built.warnings.filter(warning => warning.includes("imported/app.ts:5")),
+      warnings: built.warnings.filter(warning => warning.includes("imported/app.ts:6")),
       runtime: built.modules.some(id => id.endsWith("core/dist/generateCss.js")),
     }).toEqual({ warnings: [expect.stringContaining("`areas`")], runtime: true });
   });
 
   it("fails the build with `strict: true`", async () => {
     await expect(buildApp(fixture("imported/app.ts"), { strict: true })).rejects.toThrow(
-      "imported/app.ts:5",
+      "imported/app.ts:6",
     );
   });
 });

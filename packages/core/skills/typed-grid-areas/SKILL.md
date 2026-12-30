@@ -29,6 +29,7 @@ Use these terms, in code comments and in what you tell the user:
 - **Size query**: a named rule on the grid's height or aspect ratio at which a layout switches arrangement.
 - **Layer**: an area drawn over cells another area owns, written `base+layer` in a cell.
 - **Nested grid**: a grid that is the slot of an area in another grid.
+- **Precompiled definition**: a definition the Vite plugin (`@typed-grid-areas/vite`) turned into CSS at build time. Keep `defineLayout`'s argument to literals and top-level constants of the same file so it precompiles; a build warning names any that can't.
 - **Adapter**: the package that renders grids in one UI framework (`@typed-grid-areas/react`, `/vue`, `/svelte`, `/solid`, `/preact`, `/angular`, `/lit`, `/octane`).
 
 ## Pick the branch
@@ -216,7 +217,7 @@ defineLayout({
 ## Debug
 
 1. **Type errors.** Fix errors in `when`, `unless` and `align` first: while those fail, the definition's template errors may not be reported at all. Fix one, re-run, and repeat until the definition is clean. Look up each error in [references/errors.md](references/errors.md), which also shows how to read the message.
-2. **Development warnings.** Look up each `defineLayout:` or `typed-grid-areas:` warning in [references/errors.md](references/errors.md).
+2. **Development and build warnings.** Look up each `defineLayout:` or `typed-grid-areas:` warning, in the console or the Vite build, in [references/errors.md](references/errors.md).
 3. **A layout lands wrong with no error.** Find which layout applies ([Conditions and precedence](#conditions-and-precedence)). Walk its derived layout with the [derivation rules](#derivation-rules) for the slots actually rendered. Then check, in this order: slots that aren't direct children of the grid, a nested grid with breakpoints in an `auto` or `min-content` track, a layer stretching its host's tracks, and a breakpoint measuring a smaller area than you assumed.
 
 _Done when_ the type-checker is clean, the console shows no warning from the library, and the case that landed wrong renders as designed.

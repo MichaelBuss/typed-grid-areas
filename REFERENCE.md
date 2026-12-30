@@ -1431,6 +1431,42 @@ const { html, css } = renderToString(App);
 const page = `<!doctype html><html><head>${css}</head><body><div id="root">${html}</div></body></html>`;
 ```
 
+## Precompiling with Vite: `@typed-grid-areas/vite`
+
+```sh
+npm i -D @typed-grid-areas/vite
+```
+
+A Vite plugin that runs `defineLayout` when the app is built, instead of in
+the browser. Each definition it can evaluate becomes a **precompiled
+definition**: its CSS ships as a stylesheet that Vite bundles, and the code
+that generates CSS (template parsing, derived layouts, `generateCss`) stays
+out of the app's JavaScript. The grid's markup and CSS are the same as
+without the plugin. Add it to `vite.config`:
+
+```js
+import typedGridAreas from "@typed-grid-areas/vite";
+import { defineConfig } from "vite";
+
+export default defineConfig({ plugins: [typedGridAreas()] });
+```
+
+Write `defineLayout({ ... })` where you write it today. The plugin
+precompiles a call whose argument is made of literals and of constants
+declared at the top of the same file. Anything else, such as areas imported
+from another module or a template built in code, runs in the browser as
+before, and the build warns with the file and line. `typedGridAreas({ strict:
+true })` makes that warning a build error.
+
+Adapters render no `<style>` tag for a precompiled definition, since its
+stylesheet is already on the page. Lit still adopts the CSS into each shadow
+root, which a stylesheet can't reach.
+
+What the plugin doesn't do yet: precompile calls inside `.vue` and
+`.svelte` files (they run in the browser), keep the CSS text out of the
+JavaScript (Lit needs it), or link the stylesheet in server-rendered HTML
+(that is up to the framework's Vite integration).
+
 ## Without React: `typed-grid-areas/adapter`
 
 The core has no React dependency. To render grids in another framework, build
@@ -1502,6 +1538,9 @@ id>">` in `<head>` (ahead of the page's other styles, reusing a tag the
   precompiled definition, whose CSS is already a stylesheet: render nothing
   for it (the insertion, tag rendering and collector skip it already). A
   shadow root, which a stylesheet can't reach, takes `definitionCss(definition)`.
+  The adapter entry generates a runtime definition's CSS only once the main
+  entry (`defineLayout`) has loaded; it throws for a definition that is
+  neither from `defineLayout` nor precompiled.
 - **Slot check.** One check per grid instance; it reports a set of slot
   problems once, and a size container with no height once. `strayChildRemedy` says how your framework makes an element a slot.
   Gate it on your framework's development flag, or read
