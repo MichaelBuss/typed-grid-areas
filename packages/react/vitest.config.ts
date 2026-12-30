@@ -1,4 +1,5 @@
 import { resolve } from "node:path";
+import typedGridAreas from "@typed-grid-areas/vite";
 import { playwright } from "@vitest/browser-playwright";
 import { defineConfig } from "vitest/config";
 import { reactCompiler } from "./src/test-utils/reactCompiler.ts";
@@ -26,6 +27,8 @@ const underReactCompiler = {
 };
 
 const browserSpecs = "src/**/*.browser.spec.{ts,tsx}";
+/** The shared acceptance and conformance suites, which also run with every definition precompiled. */
+const sharedSpecs = ["src/acceptance.browser.spec.tsx", "src/conformance.browser.spec.tsx"];
 const developmentSpecs = "src/**/*.development.browser.spec.{ts,tsx}";
 /** `process.env.NODE_ENV` as a dev server sets it, for development-only behaviour (warnings). */
 const developmentDefine = { "process.env.NODE_ENV": JSON.stringify("development") };
@@ -72,6 +75,30 @@ export default defineConfig({
           name: "browser-development",
           include: [developmentSpecs],
           setupFiles: browserSetupFiles,
+          browser: chromium(),
+        },
+      },
+      {
+        // The shared suites again with the Vite plugin: every definition precompiled (#48).
+        extends: true,
+        plugins: [typedGridAreas({ strict: true })],
+        test: {
+          name: "browser-precompiled",
+          include: sharedSpecs,
+          setupFiles: browserSetupFiles,
+          provide: { precompiled: true },
+          browser: chromium(),
+        },
+      },
+      {
+        extends: true,
+        plugins: [typedGridAreas({ strict: true })],
+        define: developmentDefine,
+        test: {
+          name: "browser-precompiled-development",
+          include: ["src/conformance.development.browser.spec.tsx"],
+          setupFiles: browserSetupFiles,
+          provide: { precompiled: true },
           browser: chromium(),
         },
       },

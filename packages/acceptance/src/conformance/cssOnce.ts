@@ -1,8 +1,9 @@
 import { type GridConfig } from "typed-grid-areas";
-import { gridMarkup } from "typed-grid-areas/adapter";
+import { GRID_STYLE_ATTRIBUTE, gridMarkup } from "typed-grid-areas/adapter";
 import { describe, expect, it } from "vitest";
 
 import { preferenceCardGrid, preferenceContentGrid } from "../designs.ts";
+import { precompiled } from "./output.ts";
 
 /**
  * Renders `count` PreferenceCards (`preferenceCardGrid` with
@@ -18,8 +19,13 @@ const styleTags = (definition: GridConfig<string>) =>
 
 const definitions: Array<GridConfig<string>> = [preferenceCardGrid, preferenceContentGrid];
 
+/** The core's style tags for `definition`, which most adapters insert (React uses its own). */
+const adapterTags = (definition: GridConfig<string>) =>
+  document.querySelectorAll(`style[${GRID_STYLE_ATTRIBUTE}="${gridMarkup(definition).id}"]`);
+
 /**
- * A definition's CSS in the browser (ADR 0005). `keptAfterUnmount: false`
+ * A definition's CSS in the browser (ADR 0005); for a precompiled
+ * definition, the build's stylesheet instead of the adapter's tag (ADR 0008). `keptAfterUnmount: false`
  * skips that case for an adapter that removes a definition's CSS with its
  * last instance; say why in the spec.
  */
@@ -38,6 +44,21 @@ export function describeCssOnce(
         expect(tags[0]!.parentElement).toBe(document.head);
       }
     });
+
+    it.runIf(precompiled())(
+      "is the build's stylesheet when precompiled: the adapter adds no style tag",
+      async () => {
+        await mount(1);
+
+        for (const definition of definitions) {
+          expect(adapterTags(definition)).toHaveLength(0);
+          // Vite's development server puts each imported stylesheet in a tag of its own.
+          expect(styleTags(definition).map(tag => tag.hasAttribute("data-vite-dev-id"))).toEqual([
+            true,
+          ]);
+        }
+      },
+    );
 
     it.skipIf(!keptAfterUnmount)("stays after every instance unmounts", async () => {
       const unmount = await mount(2);
