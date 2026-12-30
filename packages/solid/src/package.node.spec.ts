@@ -6,17 +6,8 @@
  * rendered on the server.
  */
 import { execFileSync } from "node:child_process";
-import {
-  existsSync,
-  mkdirSync,
-  mkdtempSync,
-  readFileSync,
-  rmSync,
-  symlinkSync,
-  writeFileSync,
-} from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
-import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import solid from "vite-plugin-solid";
 import {
@@ -24,6 +15,11 @@ import {
   SLOT_CHECK_MESSAGES,
   VALIDATION_MESSAGES,
 } from "@typed-grid-areas/acceptance/bundles";
+import {
+  createConsumer,
+  type Consumer,
+  type Manifest,
+} from "@typed-grid-areas/acceptance/packaging";
 
 const packageDir = resolve(__dirname, "..");
 const coreDir = resolve(packageDir, "..", "core");
@@ -31,54 +27,11 @@ const referencePath = resolve(packageDir, "..", "..", "REFERENCE.md");
 const require = createRequire(import.meta.url);
 const tsc = join(dirname(require.resolve("typescript/package.json")), "bin", "tsc");
 
-type Manifest = {
-  name: string;
-  version: string;
-  exports: Record<string, Record<string, string>>;
-  dependencies?: Record<string, string>;
-  peerDependencies?: Record<string, string>;
-  optionalDependencies?: Record<string, string>;
-};
-
+let project: Consumer;
 let consumer: string;
 let files: string[];
 let manifest: Manifest;
 let core: Manifest;
-
-/** Packs a package into the consumer and unpacks it into the consumer's node_modules. */
-function packAndInstall(dir: string, name: string): { files: string[]; manifest: Manifest } {
-  const [pack] = JSON.parse(
-    execFileSync("npm", ["pack", "--json", "--pack-destination", consumer], {
-      cwd: dir,
-      encoding: "utf8",
-      stdio: ["ignore", "pipe", "ignore"],
-    }),
-  ) as Array<{ filename: string; files: Array<{ path: string }> }>;
-  const installed = join(consumer, "node_modules", name);
-  mkdirSync(installed, { recursive: true });
-  execFileSync("tar", [
-    "-xzf",
-    join(consumer, pack!.filename),
-    "-C",
-    installed,
-    "--strip-components=1",
-  ]);
-  return {
-    files: pack!.files.map(file => file.path),
-    manifest: JSON.parse(readFileSync(join(installed, "package.json"), "utf8")),
-  };
-}
-
-/** Links a third-party package from the repo's install into the consumer's node_modules. */
-function linkInstalled(name: string): void {
-  const link = join(consumer, "node_modules", name);
-  mkdirSync(dirname(link), { recursive: true });
-  const installed = require.resolve
-    .paths(name)!
-    .map(nodeModules => join(nodeModules, name))
-    .find(dir => existsSync(join(dir, "package.json")));
-  symlinkSync(installed!, link, "dir");
-}
 
 /** Runs an ES module script in the consumer, on stock Node. */
 function runInConsumer(script: string): string {
@@ -90,11 +43,12 @@ function runInConsumer(script: string): string {
 }
 
 beforeAll(() => {
-  consumer = mkdtempSync(join(tmpdir(), "typed-grid-areas-solid-consumer-"));
-  core = packAndInstall(coreDir, "typed-grid-areas").manifest;
-  ({ files, manifest } = packAndInstall(packageDir, "@typed-grid-areas/solid"));
+  project = createConsumer(packageDir);
+  consumer = project.dir;
+  core = project.packAndInstall(coreDir, "typed-grid-areas").manifest;
+  ({ files, manifest } = project.packAndInstall(packageDir, "@typed-grid-areas/solid"));
   for (const name of ["solid-js", "vite", "vite-plugin-solid"]) {
-    linkInstalled(name);
+    project.linkInstalled(name);
   }
   writeFileSync(
     join(consumer, "package.json"),
@@ -110,7 +64,7 @@ beforeAll(() => {
 }, 120_000);
 
 afterAll(() => {
-  rmSync(consumer, { recursive: true, force: true });
+  project.remove();
 });
 
 describe("the packed Solid adapter", () => {

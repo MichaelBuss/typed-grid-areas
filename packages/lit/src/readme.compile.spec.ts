@@ -4,75 +4,36 @@
  * `@typed-grid-areas/lit` resolving to this package's `src/` and
  * `typed-grid-areas` to the built core, as a consumer gets them.
  */
-import { execFileSync } from "node:child_process";
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { createRequire } from "node:module";
-import { basename, dirname, join, resolve } from "node:path";
+import { join, resolve } from "node:path";
+import { codeBlocks, typeCheck } from "@typed-grid-areas/acceptance/readme";
 
 const packageDir = resolve(__dirname, "..");
 const markdownPaths = ["README.md", "REFERENCE.md"].map(file =>
   resolve(packageDir, "..", "..", file),
 );
-const workDir = join(packageDir, "node_modules", ".cache", "typed-grid-areas-lit-readme");
-const tsc = join(
-  dirname(createRequire(import.meta.url).resolve("typescript/package.json")),
-  "bin",
-  "tsc",
-);
 
-function litBlocks(): Array<{ code: string; file: string; line: number }> {
-  return markdownPaths.flatMap(path => {
-    const markdown = readFileSync(path, "utf8");
-    return Array.from(markdown.matchAll(/^```ts lit\n([\s\S]*?)^```/gm), match => ({
-      code: match[1]!,
-      file: basename(path, ".md"),
-      line: markdown.slice(0, match.index).split("\n").length,
-    }));
-  });
-}
+/** Short snippets leave out the import of `defineLayout`. */
+const prelude = (code: string) =>
+  code.includes('from "typed-grid-areas"')
+    ? ""
+    : 'import { defineLayout } from "typed-grid-areas";\n';
 
 describe("the README and REFERENCE.md", () => {
   it("have Lit examples whose code type-checks", () => {
-    const blocks = litBlocks();
+    const blocks = codeBlocks(markdownPaths).filter(({ info }) => info === "ts lit");
     expect(blocks.length).toBeGreaterThan(0);
 
-    rmSync(workDir, { recursive: true, force: true });
-    mkdirSync(workDir, { recursive: true });
-    const files = blocks.map(({ code, file: markdown, line }) => {
-      const file = `${markdown}-line-${line}.ts`;
-      // Short snippets leave out the import of `defineLayout`.
-      const prelude = code.includes('from "typed-grid-areas"')
-        ? ""
-        : 'import { defineLayout } from "typed-grid-areas";\n';
+    const output = typeCheck({
+      packageDir,
+      name: "lit-readme",
       // `export {}` keeps each block its own module, even without imports.
-      writeFileSync(join(workDir, file), `${prelude}${code}\nexport {};\n`);
-      return file;
+      files: blocks.map(({ code, file, line }) => [
+        `${file}-line-${line}.ts`,
+        `${prelude(code)}${code}\nexport {};\n`,
+      ]),
+      paths: { "@typed-grid-areas/lit": join(packageDir, "src", "index.ts") },
     });
-    writeFileSync(
-      join(workDir, "tsconfig.json"),
-      JSON.stringify({
-        extends: join(packageDir, "tsconfig.json"),
-        include: [],
-        files,
-        compilerOptions: {
-          types: ["node"],
-          paths: {
-            "@typed-grid-areas/lit": [join(packageDir, "src", "index.ts")],
-          },
-        },
-      }),
-    );
 
-    let output = "";
-    try {
-      execFileSync(
-        process.execPath,
-        [tsc, "-p", join(workDir, "tsconfig.json"), "--pretty", "false"],
-        { encoding: "utf8" },
-      );
-    } catch (error) {
-      output = String((error as { stdout?: string }).stdout);
-    }
     expect(output).toBe("");
-  });
+  }, 60_000);
 });

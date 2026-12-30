@@ -13,31 +13,8 @@ import {
 } from "./test-utils/mount.ts";
 
 describe("createGrid", () => {
-  describe("renders the same DOM as the React adapter", () => {
-    it("puts the grid id on the grid and each slot directly inside it", () => {
-      const Card = createGrid(
-        defineLayout({ areas: ["input", "content"], layouts: [{ template: "input content" }] }),
-      );
-
-      const container = mount(
-        Card(html`
-          <label data-area=${Card.input}><input type="checkbox" /></label>
-          <div data-area=${Card.content}>Content</div>
-        `),
-      );
-
-      const grid = container.firstElementChild!;
-      expect(grid.tagName).toBe("DIV");
-      expect(grid.getAttribute("data-grid-id")).toMatch(/.+/);
-      expect(
-        Array.from(grid.children, child => [child.tagName, child.getAttribute("data-area")]),
-      ).toEqual([
-        ["LABEL", "input"],
-        ["DIV", "content"],
-      ]);
-    });
-
-    it("wraps a grid with breakpoints in its size container, with the options on the grid", () => {
+  describe("the grid's options", () => {
+    it("puts the options on the grid, not on its size container", () => {
       const Card = createGrid(
         defineLayout({
           areas: ["icon", "info"],
@@ -62,7 +39,6 @@ describe("createGrid", () => {
       expect(sizeContainer.children).toHaveLength(1);
 
       const grid = sizeContainer.firstElementChild as HTMLElement;
-      expect(grid.getAttribute("data-grid-id")).toMatch(/.+/);
       expect(grid.className).toBe("card");
       expect(grid.style.color).toBe("red");
       expect(gridRef.value).toBe(grid);
@@ -80,72 +56,6 @@ describe("createGrid", () => {
       );
 
       expect((container.firstElementChild as HTMLElement).style.paddingTop).toBe("3px");
-    });
-
-    it("renders a nested grid as the outer area's slot, reaching its areas through it", () => {
-      const Content = createGrid(
-        defineLayout({ areas: ["icon?", "title"], layouts: [{ template: "icon title" }] }),
-      );
-      const Card = createGrid(
-        defineLayout({ areas: ["input?", "content"], layouts: [{ template: "input content" }] }),
-        { nest: { content: Content } },
-      );
-
-      const container = mount(
-        Card(html`
-          ${Card.content(
-            html`
-              <span data-area=${Card.content.icon}>★</span>
-              <div data-area=${Card.content.title}>Title</div>
-            `,
-            { class: "p-4" },
-          )}
-        `),
-      );
-
-      const card = container.firstElementChild!;
-      const content = card.firstElementChild!;
-      expect(card.children).toHaveLength(1);
-      expect(content.getAttribute("data-area")).toBe("content");
-      expect(content.getAttribute("data-grid-id")).toMatch(/.+/);
-      expect(content.getAttribute("data-grid-id")).not.toBe(card.getAttribute("data-grid-id"));
-      expect(content.className).toBe("p-4");
-      expect(Array.from(content.children, child => child.getAttribute("data-area"))).toEqual([
-        "icon",
-        "title",
-      ]);
-    });
-
-    it("puts the outer area on a nested grid's size container when it has one", () => {
-      const Content = createGrid(
-        defineLayout({
-          areas: ["icon", "title"],
-          layouts: [{ template: "icon title", breakpoints: { "@sm": { template: "title icon" } } }],
-        }),
-      );
-      const Card = createGrid(
-        defineLayout({ areas: ["content"], layouts: [{ template: "content" }] }),
-        { nest: { content: Content } },
-      );
-
-      const container = mount(
-        Card(
-          Card.content(
-            html`<div data-area=${Card.content.icon}></div>
-              <div data-area=${Card.content.title}></div>`,
-            { class: "p-4" },
-          ),
-        ),
-      );
-
-      const sizeContainer = container.firstElementChild!.firstElementChild as HTMLElement;
-      expect(sizeContainer.getAttribute("data-area")).toBe("content");
-      expect(sizeContainer.style.containerType).toBe("inline-size");
-      expect(sizeContainer.hasAttribute("class")).toBe(false);
-      const grid = sizeContainer.firstElementChild!;
-      expect(grid.hasAttribute("data-area")).toBe(false);
-      expect(grid.getAttribute("data-grid-id")).toMatch(/.+/);
-      expect(grid.className).toBe("p-4");
     });
 
     it("leaves out the class and style attributes the options don't set", () => {
@@ -205,28 +115,6 @@ describe("createGrid", () => {
 
     expect(warn).not.toHaveBeenCalled();
     warn.mockRestore();
-  });
-
-  describe("rendered in the document", () => {
-    it("puts each definition's CSS in <head> once, however many instances render", async () => {
-      const Card = createGrid(
-        defineLayout({ areas: ["icon", "info"], layouts: [{ template: "icon info" }] }),
-      );
-      const card = () =>
-        Card(
-          html`<div data-area=${Card.icon}></div>
-            <div data-area=${Card.info}></div>`,
-        );
-
-      const first = mount(html`${card()}${card()}`);
-      mount(card());
-      await settle();
-
-      const id = first.firstElementChild!.getAttribute("data-grid-id");
-      const tags = document.head.querySelectorAll(`style[${GRID_STYLE_ATTRIBUTE}="${id}"]`);
-      expect(tags).toHaveLength(1);
-      expect(getComputedStyle(first.firstElementChild!).display).toBe("grid");
-    });
   });
 
   describe("rendered in a LitElement's shadow root", () => {

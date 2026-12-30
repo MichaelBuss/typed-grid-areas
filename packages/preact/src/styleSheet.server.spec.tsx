@@ -81,15 +81,6 @@ describe("server rendering with a grid style sheet", () => {
     expect(styleTags(first.toString())).toHaveLength(2);
   });
 
-  it("logs nothing, even in development with a slot missing", () => {
-    vi.stubEnv("NODE_ENV", "development");
-    const sheet = createGridStyleSheet();
-    renderToString(sheet.collect(<Card />));
-
-    expect(console.warn).not.toHaveBeenCalled();
-    expect(console.error).not.toHaveBeenCalled();
-  });
-
   it("warns in development when a grid renders without a sheet", () => {
     vi.stubEnv("NODE_ENV", "development");
     const Lonely = createGridComponent(

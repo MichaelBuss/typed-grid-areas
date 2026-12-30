@@ -1,27 +1,31 @@
 /** @jsxImportSource octane */
 /**
- * A page of grids for the hydration spec, rendered on the server (via the
- * `renderOnServer` browser command) and hydrated in the browser.
+ * The conformance suite's PreferenceCards, rendered in the browser, on the
+ * server, and for the hydration spec by both (via the `renderOnServer`
+ * browser command).
  */
-import { defineLayout } from "typed-grid-areas";
+import { SERVER_CARDS } from "@typed-grid-areas/acceptance/definitions";
+import { preferenceCardGrid, preferenceContentGrid } from "@typed-grid-areas/acceptance/designs";
 import { createGridComponent } from "../gridComponent";
 
-export const hydratedGrid = defineLayout({
-  areas: ["icon?", "title"],
-  layouts: [{ template: "icon title", columns: "21px 1fr" }],
+const Card = createGridComponent(preferenceCardGrid, {
+  nest: { content: createGridComponent(preferenceContentGrid) },
 });
 
-const Card = createGridComponent(hydratedGrid);
-
-export function Hydrated() {
+export function Cards({ count }: { count: number }) {
   return (
     <main>
-      {[1, 2].map(index => (
-        <Card key={index} data-testid={`card-${index}`}>
-          <Card.icon>★</Card.icon>
-          <Card.title>Title</Card.title>
+      {Array.from({ length: count }, (_, index) => (
+        <Card key={index}>
+          <Card.content>
+            <Card.content.information>Weekly digest</Card.content.information>
+          </Card.content>
         </Card>
       ))}
     </main>
   );
+}
+
+export function Hydrated() {
+  return <Cards count={SERVER_CARDS} />;
 }

@@ -1,5 +1,5 @@
 import { render } from "vitest-browser-react";
-import { defineLayout, gridId } from "typed-grid-areas";
+import { defineLayout } from "typed-grid-areas";
 import { createGridComponent } from "./gridComponent.tsx";
 
 /** An element's bounding rect, relative to another element's top-left corner. */
@@ -179,29 +179,5 @@ describe("grid components in a real browser", () => {
       const card = container.querySelector<HTMLElement>("[data-testid=card]")!;
       expect(getComputedStyle(card).display).toBe("grid");
     });
-  });
-
-  it("emits a definition's CSS once, however many instances render", async () => {
-    const definition = defineLayout({
-      areas: ["icon", "info"],
-      layouts: [{ template: "info icon", columns: "1fr 13px" }],
-    });
-    const Card = createGridComponent(definition);
-
-    await render(
-      <>
-        {Array.from({ length: 10 }, (_, index) => (
-          <Card key={index}>
-            <Card.icon />
-            <Card.info />
-          </Card>
-        ))}
-      </>,
-    );
-
-    const styles = Array.from(document.querySelectorAll("style")).filter(style =>
-      style.textContent?.includes(gridId(definition)),
-    );
-    expect(styles).toHaveLength(1);
   });
 });

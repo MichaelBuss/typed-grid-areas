@@ -67,96 +67,11 @@ describe("grid components in a real browser", () => {
       expect(card.querySelector("[data-area=input]")).toBeNull();
       expect(rectWithin(slotElement("content"), card)).toMatchObject({ x: 0, width: 300 });
     });
-
-    it("renders the DOM contract: user attributes on the grid, slots as its direct children", async () => {
-      const { container } = await render(PreferenceCard, { props: { input: true } });
-
-      const card = container.querySelector<HTMLElement>("[data-testid=card]")!;
-      expect(card.className).toBe("card");
-      expect(card.getAttribute("data-grid-id")).toBeTruthy();
-      expect(Array.from(card.children, child => child.getAttribute("data-area"))).toEqual([
-        "input",
-        "content",
-      ]);
-      // The nested grid is the content slot itself.
-      const content = slotElement("content", card);
-      expect(content.getAttribute("data-grid-id")).toBeTruthy();
-      expect(content.getAttribute("data-grid-id")).not.toBe(card.getAttribute("data-grid-id"));
-      expect(Array.from(content.children, child => child.getAttribute("data-area"))).toEqual([
-        "icon",
-        "cardTag",
-        "information",
-        "children",
-      ]);
-    });
-  });
-
-  describe("a definition with breakpoints", () => {
-    const Content = createGridComponent(
-      defineLayout({
-        areas: ["icon", "title"],
-        layouts: [{ template: "icon / title", breakpoints: { "@sm": { template: "icon title" } } }],
-      }),
-    );
-    const Card = createGridComponent(
-      defineLayout({
-        areas: ["input", "content"],
-        layouts: [
-          { template: "input content", breakpoints: { "@md": { template: "content input" } } },
-        ],
-      }),
-      { nest: { content: Content } },
-    );
-
-    it("renders the size container around the grid, with your attributes on the grid", async () => {
-      const { container } = await render(() =>
-        h(Card, { class: "card", "data-testid": "card" }, () => [
-          h(Card.input),
-          h(Card.content, () => [h(Card.content.icon), h(Card.content.title)]),
-        ]),
-      );
-
-      const sizeContainer = container.firstElementChild as HTMLElement;
-      const card = container.querySelector<HTMLElement>("[data-testid=card]")!;
-      expect(card.parentElement).toBe(sizeContainer);
-      expect(sizeContainer.children).toHaveLength(1);
-      expect(getComputedStyle(sizeContainer).containerType).toBe("inline-size");
-      expect(sizeContainer.hasAttribute("data-grid-id")).toBe(false);
-      expect(card.className).toBe("card");
-      expect(card.getAttribute("data-grid-id")).toBeTruthy();
-
-      // The nested grid's size container fills the outer area.
-      const content = card.querySelector<HTMLElement>(":scope > [data-area=content]")!;
-      expect(content.hasAttribute("data-grid-id")).toBe(false);
-      const contentGrid = content.firstElementChild!;
-      expect(contentGrid.getAttribute("data-grid-id")).toBeTruthy();
-      expect(contentGrid.hasAttribute("data-area")).toBe(false);
-      expect(Array.from(contentGrid.children, child => child.getAttribute("data-area"))).toEqual([
-        "icon",
-        "title",
-      ]);
-    });
   });
 
   describe("the definition's CSS", () => {
     const styleTags = (definition: GridConfig<string>) =>
       document.head.querySelectorAll(`style[data-typed-grid-areas="${gridId(definition)}"]`);
-
-    it("is in <head> once, however many instances render, and stays after they unmount", async () => {
-      const definition = defineLayout({
-        areas: ["icon", "info"],
-        layouts: [{ template: "info icon", columns: "1fr 11px" }],
-      });
-      const Card = createGridComponent(definition);
-
-      const { unmount } = await render(() =>
-        Array.from({ length: 10 }, () => h(Card, () => [h(Card.icon), h(Card.info)])),
-      );
-      expect(styleTags(definition)).toHaveLength(1);
-
-      await unmount();
-      expect(styleTags(definition)).toHaveLength(1);
-    });
 
     it("reuses a tag the server rendered", async () => {
       const definition = defineLayout({
