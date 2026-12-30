@@ -2,6 +2,7 @@ import {
   asideGrid,
   describeCssOnce,
   describeDomContract,
+  describeOutput,
   outerGrid,
   panelGrid,
 } from "@typed-grid-areas/acceptance/conformance";
@@ -14,7 +15,7 @@ const Outer = createGridComponent(outerGrid, {
   nest: { content: createGridComponent(panelGrid), aside: createGridComponent(asideGrid) },
 });
 
-describeDomContract(async () => {
+async function mountContract() {
   const { container } = await render(() =>
     h(Outer, { class: "outer" }, () => [
       h(Outer.input, { class: "input" }),
@@ -26,7 +27,10 @@ describeDomContract(async () => {
     ]),
   );
   return container.firstElementChild!;
-});
+}
+
+describeDomContract(mountContract);
+describeOutput(mountContract);
 
 describeCssOnce(async count => {
   const { unmount } = await render(Cards, { props: { count } });

@@ -1,3 +1,4 @@
+import typedGridAreas from "@typed-grid-areas/vite";
 import { playwright } from "@vitest/browser-playwright";
 import { defineConfig } from "vitest/config";
 
@@ -63,6 +64,28 @@ export default defineConfig({
         test: {
           name: "browser-development",
           include: ["src/**/*.development.browser.spec.{ts,tsx}"],
+          browser: chromium(),
+        },
+      },
+      {
+        // The shared suites again with the Vite plugin: every definition precompiled (#48).
+        extends: true,
+        plugins: [typedGridAreas({ strict: true })],
+        test: {
+          name: "browser-precompiled",
+          include: ["src/acceptance.browser.spec.tsx", "src/conformance.browser.spec.tsx"],
+          provide: { precompiled: true },
+          browser: chromium(),
+        },
+      },
+      {
+        extends: true,
+        plugins: [typedGridAreas({ strict: true })],
+        define: { "process.env.NODE_ENV": JSON.stringify("development") },
+        test: {
+          name: "browser-precompiled-development",
+          include: ["src/conformance.development.browser.spec.tsx"],
+          provide: { precompiled: true },
           browser: chromium(),
         },
       },

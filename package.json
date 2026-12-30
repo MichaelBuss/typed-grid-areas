@@ -14,9 +14,10 @@
   "scripts": {
     "build": "npm run build --workspaces --if-present",
     "build:core": "npm run build -w typed-grid-areas",
-    "test": "npm run build:core && vitest run && npm run test --workspaces --if-present",
-    "test:browser": "npm run build:core && npm run test:browser --workspaces --if-present",
-    "typecheck": "npm run build:core && tsc --noEmit && npm run typecheck --workspaces --if-present",
+    "build:plugin": "npm run build -w @typed-grid-areas/vite",
+    "test": "npm run build:core && npm run build:plugin && vitest run && npm run test --workspaces --if-present",
+    "test:browser": "npm run build:core && npm run build:plugin && npm run test:browser --workspaces --if-present",
+    "typecheck": "npm run build:core && npm run build:plugin && tsc --noEmit && npm run typecheck --workspaces --if-present",
     "changeset": "changeset",
     "version": "changeset version && node scripts/sync-version.ts",
     "release": "node scripts/release.ts"

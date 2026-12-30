@@ -124,13 +124,13 @@ handles that case. A misspelled area or a ragged row is a compile error.
 | Vite build plugin     | `npm i typed-grid-areas @typed-grid-areas/vite`    | [Precompiling with Vite](https://github.com/MichaelBuss/typed-grid-areas/blob/main/REFERENCE.md#precompiling-with-vite-typed-grid-areasvite)              |
 | No framework          | `npm i typed-grid-areas`                           | [Without React](https://github.com/MichaelBuss/typed-grid-areas/blob/main/REFERENCE.md#without-react-typed-grid-areasadapter)                             |
 
-## Install
+## Zero JavaScript
 
-```sh
-npm i typed-grid-areas @typed-grid-areas/react
-```
-
-Swap `react` for your framework's package from the table above.
+The layout is CSS: no script places anything. Add the
+[Vite plugin](https://github.com/MichaelBuss/typed-grid-areas/blob/main/REFERENCE.md#precompiling-with-vite-typed-grid-areasvite)
+and each definition is precompiled when you build: its CSS ships as a
+stylesheet, and the code that writes CSS leaves your bundle.
+[What each framework ships](https://github.com/MichaelBuss/typed-grid-areas/blob/main/REFERENCE.md#zero-javascript).
 
 ## Agent skill
 

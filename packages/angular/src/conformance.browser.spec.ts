@@ -4,6 +4,7 @@ import {
   asideGrid,
   describeCssOnce,
   describeDomContract,
+  describeOutput,
   outerGrid,
   panelGrid,
   preferenceCardGrid,
@@ -37,10 +38,13 @@ class Contract {
   protected readonly Outer = Outer;
 }
 
-describeDomContract(async () => {
+async function mountContract() {
   const { container } = await render(Contract);
   return container.querySelector(".outer")!;
-});
+}
+
+describeDomContract(mountContract);
+describeOutput(mountContract);
 
 const Card = createGrid(preferenceCardGrid, {
   nest: { content: createGrid(preferenceContentGrid) },

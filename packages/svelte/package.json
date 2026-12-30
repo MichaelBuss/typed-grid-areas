@@ -39,7 +39,7 @@
     "build": "svelte-package -i src/lib -o dist",
     "prepack": "npm run build 1>&2 && cp ../../README.md ../../REFERENCE.md ../../LICENSE .",
     "test": "vitest run --project unit --project node",
-    "test:browser": "vitest run --project browser --project browser-development",
+    "test:browser": "vitest run --project browser --project browser-development --project browser-precompiled --project browser-precompiled-development",
     "typecheck": "svelte-check --tsconfig ./tsconfig.json --fail-on-warnings"
   },
   "peerDependencies": {
@@ -53,6 +53,7 @@
     "@sveltejs/package": "^3.0.1",
     "@sveltejs/vite-plugin-svelte": "^7.3.1",
     "@typed-grid-areas/acceptance": "*",
+    "@typed-grid-areas/vite": "*",
     "@types/node": "^22.10.5",
     "@vitest/browser-playwright": "^5.0.1",
     "playwright": "^1.64.1",
