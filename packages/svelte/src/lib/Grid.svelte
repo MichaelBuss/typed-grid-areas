@@ -34,7 +34,7 @@
     ownsStyle = membership.owns;
     onDestroy(membership.leave);
   } else {
-    ownsStyle = claimServerStyle(markup.id);
+    ownsStyle = claimServerStyle(config);
   }
 
   // In development, the grid element (yours too, through `child`) checks its slots.

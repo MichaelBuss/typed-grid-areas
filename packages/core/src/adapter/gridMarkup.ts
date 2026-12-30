@@ -2,6 +2,7 @@ import { gridId } from "../engine/gridId.ts";
 import { generateCss } from "../generateCss.ts";
 import { containerType, sizeContainerName } from "../markup.ts";
 import { GridConfig, SlotProps } from "../types.ts";
+import { stylesheetCss } from "./precompiled.ts";
 
 /** The inline styles of a grid's size container, as camelCase properties. */
 export type SizeContainerStyle = {
@@ -38,8 +39,12 @@ export type GridMarkup<TAreaName extends string = string> = {
   /**
    * The definition's CSS (`generateCss`). It belongs on the page once,
    * however many instances render, before its grids lay out.
+   *
+   * `undefined` for a precompiled definition: its CSS is already on the page
+   * as a stylesheet (ADR 0008), so the adapter puts nothing there. A shadow
+   * root, which that stylesheet can't reach, takes `definitionCss` instead.
    */
-  css: string;
+  css: string | undefined;
   /**
    * A key to emit the CSS once by, unique on the page: the same for every
    * instance of the definition (and for an identical definition, whose CSS
@@ -98,7 +103,7 @@ export function gridMarkup<TAreaName extends string>(
 
   const markup: GridMarkup<string> = {
     id,
-    css: generateCss(config),
+    css: stylesheetCss(config) === undefined ? generateCss(config) : undefined,
     cssKey: `typed-grid-areas-${id}`,
     elements(outerArea) {
       const area = outerArea === undefined ? {} : { "data-area": outerArea };
@@ -117,4 +122,13 @@ export function gridMarkup<TAreaName extends string>(
   };
   cache.set(config, markup);
   return markup;
+}
+
+/**
+ * A definition's CSS, precompiled or not, for a root the page's stylesheets
+ * can't reach (a shadow root). Anywhere else, put `gridMarkup().css` on the
+ * page, which skips precompiled definitions.
+ */
+export function definitionCss(definition: GridConfig<string>): string {
+  return stylesheetCss(definition) ?? generateCss(definition);
 }

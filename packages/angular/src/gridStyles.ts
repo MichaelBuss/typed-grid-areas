@@ -20,7 +20,8 @@ export class GridStyles {
     const style = this.server
       ? insertServerGridStyle(this.document, definition)
       : insertGridStyle(this.document, definition);
-    if (this.nonce !== null && style.getAttribute("nonce") === null) {
+    // `undefined` for a precompiled definition, whose CSS is already a stylesheet.
+    if (style !== undefined && this.nonce !== null && style.getAttribute("nonce") === null) {
       style.setAttribute("nonce", this.nonce);
     }
   }

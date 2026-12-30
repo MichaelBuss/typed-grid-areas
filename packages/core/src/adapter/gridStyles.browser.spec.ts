@@ -40,7 +40,7 @@ describe("insertGridStyle", () => {
 
     expect(second).toBe(first);
     expect(headOf(target)).toEqual([`grid ${gridId(card)}`]);
-    expect(first.textContent).toBe(generateCss(card));
+    expect(first?.textContent).toBe(generateCss(card));
   });
 
   it("reuses a tag the server already rendered", () => {

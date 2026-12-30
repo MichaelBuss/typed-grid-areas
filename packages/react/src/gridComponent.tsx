@@ -104,10 +104,12 @@ function createRoot(definition: GridConfig<string>) {
 
     return (
       <>
-        {/* React 19 hoists this into <head> and emits each href once. */}
-        <style href={markup.cssKey} precedence="typed-grid-areas">
-          {markup.css}
-        </style>
+        {/* React 19 hoists this into <head> and emits each href once. A precompiled definition has none. */}
+        {markup.css === undefined ? null : (
+          <style href={markup.cssKey} precedence="typed-grid-areas">
+            {markup.css}
+          </style>
+        )}
         {sizeContainer === undefined ? (
           grid
         ) : (

@@ -4,7 +4,7 @@
  * shared sheet per definition is adopted once per root.
  */
 import { type CSSResult, unsafeCSS } from "lit";
-import { gridMarkup, insertGridStyle } from "typed-grid-areas/adapter";
+import { definitionCss, gridMarkup, insertGridStyle } from "typed-grid-areas/adapter";
 import type { GridConfig } from "typed-grid-areas";
 
 /** Each style sheet's CSS result, with the ids of the definitions whose CSS it holds. */
@@ -15,7 +15,7 @@ const definitionStyles = new Map<string, CSSResult>();
 
 /** A CSS result holding the CSS of `definitions`, known to cover them. */
 export function stylesFor(definitions: ReadonlyArray<GridConfig<string>>): CSSResult {
-  const result = unsafeCSS(definitions.map(definition => gridMarkup(definition).css).join("\n"));
+  const result = unsafeCSS(definitions.map(definition => definitionCss(definition)).join("\n"));
   covering.set(result, new Set(definitions.map(definition => gridMarkup(definition).id)));
   return result;
 }

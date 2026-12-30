@@ -13,13 +13,18 @@ export const GRID_STYLE_ATTRIBUTE = "data-typed-grid-areas";
 /**
  * Puts a definition's CSS on a page, in the browser: its style tag in
  * `<head>`, unless the page already has one (inserted earlier, or rendered by
- * the server), which is returned instead. Never removes a tag.
+ * the server), which is returned instead. Never removes a tag. A precompiled
+ * definition gets none, and `undefined` is returned.
  *
  * A new tag goes after earlier grids' tags and ahead of the page's other
  * styles, so the `typed-grid-areas` cascade layer is declared first.
  */
-export function insertGridStyle(page: Document, definition: GridConfig<string>): HTMLStyleElement {
-  return insert(page, definition, gridMarkup(definition).css);
+export function insertGridStyle(
+  page: Document,
+  definition: GridConfig<string>,
+): HTMLStyleElement | undefined {
+  const { id, css } = gridMarkup(definition);
+  return css === undefined ? undefined : insert(page, id, css);
 }
 
 /**
@@ -30,12 +35,12 @@ export function insertGridStyle(page: Document, definition: GridConfig<string>):
 export function insertServerGridStyle(
   page: Document,
   definition: GridConfig<string>,
-): HTMLStyleElement {
-  return insert(page, definition, escapeCss(gridMarkup(definition).css));
+): HTMLStyleElement | undefined {
+  const { id, css } = gridMarkup(definition);
+  return css === undefined ? undefined : insert(page, id, escapeCss(css));
 }
 
-function insert(page: Document, definition: GridConfig<string>, text: string): HTMLStyleElement {
-  const { id } = gridMarkup(definition);
+function insert(page: Document, id: string, text: string): HTMLStyleElement {
   // `?? null`: Domino's querySelector returns undefined when nothing matches.
   const existing =
     page.querySelector<HTMLStyleElement>(`style[${GRID_STYLE_ATTRIBUTE}="${id}"]`) ?? null;
@@ -65,16 +70,50 @@ function escapeCss(css: string): string {
 
 /**
  * The style tags for a set of definitions, as an HTML string to put in the
- * server-rendered `<head>`: one per distinct definition, in the order given.
- * CSS can't close its tag early: `</style` in it is escaped.
+ * server-rendered `<head>`: one per distinct definition, in the order given,
+ * none for a precompiled one. CSS can't close its tag early: `</style` in it
+ * is escaped.
  */
 export function gridStyleTags(definitions: Iterable<GridConfig<string>>): string {
-  const tags = new Map<string, string>();
+  const collector = createGridStyleCollector();
   for (const definition of definitions) {
-    const { id, css } = gridMarkup(definition);
-    if (!tags.has(id)) {
-      tags.set(id, `<style ${GRID_STYLE_ATTRIBUTE}="${id}">${escapeCss(css)}</style>`);
-    }
+    collector.add(definition);
   }
-  return Array.from(tags.values()).join("");
+  return collector.toString();
+}
+
+/** The definitions rendered in one server render: what `createGridStyleCollector()` returns. */
+export type GridStyleCollector = {
+  /**
+   * Records a definition rendered in this server render. `true` when its
+   * style tag is new to the render, so it goes on the page now; `false` for
+   * a definition already added (or an identical one), and for a precompiled
+   * one, whose CSS is already a stylesheet.
+   */
+  add(definition: GridConfig<string>): boolean;
+  /** The style tags of every definition added, in order, as HTML for `<head>`. */
+  toString(): string;
+};
+
+/**
+ * Collects the definitions of one server render, for adapters whose framework
+ * has no head API of its own. The framework decides where the tags go (ADR
+ * 0005); the collector decides whether a definition needs one. Use a new
+ * collector per render.
+ */
+export function createGridStyleCollector(): GridStyleCollector {
+  const tags = new Map<string, string>();
+  return {
+    add(definition) {
+      const { id, css } = gridMarkup(definition);
+      if (css === undefined || tags.has(id)) {
+        return false;
+      }
+      tags.set(id, `<style ${GRID_STYLE_ATTRIBUTE}="${id}">${escapeCss(css)}</style>`);
+      return true;
+    },
+    toString() {
+      return Array.from(tags.values()).join("");
+    },
+  };
 }

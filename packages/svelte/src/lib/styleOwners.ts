@@ -4,26 +4,22 @@
  * definition renders the style tag there: the first to render.
  */
 import { getAbortSignal } from "svelte";
+import type { GridConfig } from "typed-grid-areas";
+import { createGridStyleCollector, type GridStyleCollector } from "typed-grid-areas/adapter";
 
-/** Per server render (one abort signal each), the grid ids whose CSS is already rendered. */
-const rendered = new WeakMap<AbortSignal, Set<string>>();
+/** Per server render (one abort signal each), the definitions whose CSS is already rendered. */
+const collectors = new WeakMap<AbortSignal, GridStyleCollector>();
 
 /**
  * On the server, during a component's render: whether this instance is the
  * first of its definition in the current `render()`, and so renders its CSS.
+ * Never for a precompiled definition, whose CSS is already a stylesheet.
  */
-export function claimServerStyle(id: string): boolean {
+export function claimServerStyle(definition: GridConfig<string>): boolean {
   const signal = getAbortSignal();
-  let ids = rendered.get(signal);
-  if (ids === undefined) {
-    ids = new Set();
-    rendered.set(signal, ids);
-  }
-  if (ids.has(id)) {
-    return false;
-  }
-  ids.add(id);
-  return true;
+  const collector = collectors.get(signal) ?? createGridStyleCollector();
+  collectors.set(signal, collector);
+  return collector.add(definition);
 }
 
 type Owner = { takeOver: () => void };

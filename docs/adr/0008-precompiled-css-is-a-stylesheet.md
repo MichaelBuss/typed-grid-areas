@@ -12,6 +12,6 @@ When the build plugin (`@typed-grid-areas/vite`) precompiles a definition (#10),
 
 ## Consequences
 
-- Each adapter has to tell a precompiled definition from a runtime one, and skip its style tag for the former.
-- Lit is the exception: its CSS lives in each component's shadow root, which a document stylesheet can't reach, so Lit keeps inserting the precompiled CSS string into the shadow roots itself.
+- The core's `typed-grid-areas/adapter` entry tells a precompiled definition from a runtime one, not each adapter (#66). The build marks a definition with `precompiledDefinition(definition, css)`. Then `gridMarkup().css` is `undefined` (so React and Octane, which read it directly, have to handle the case), and `insertGridStyle`, `insertServerGridStyle`, `gridStyleTags` and `createGridStyleCollector` put no tag on the page for it.
+- Lit is the exception: its CSS lives in each component's shadow root, which a document stylesheet can't reach, so Lit keeps inserting the precompiled CSS string into the shadow roots itself, read through the core's `definitionCss`.
 - A definition the plugin can't evaluate at build time falls back to runtime CSS through the adapter, with a build warning (an error with the plugin's `strict` option).
