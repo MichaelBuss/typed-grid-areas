@@ -46,12 +46,16 @@
   "devDependencies": {
     "@typed-grid-areas/acceptance": "*",
     "@typed-grid-areas/react": "*",
+    "@sveltejs/vite-plugin-svelte": "^7.3.1",
     "@types/node": "^22.10.5",
     "@types/react": "^19.3.0",
+    "@vitejs/plugin-vue": "^6.0.10",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
+    "svelte": "^5.57.3",
     "typescript": "^7.0.2",
     "vite": "^8.3.5",
-    "vitest": "^5.0.1"
+    "vitest": "^5.0.1",
+    "vue": "^3.5.44"
   }
 }

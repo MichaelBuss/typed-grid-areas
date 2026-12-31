@@ -7,6 +7,7 @@
 import { relative } from "node:path";
 import type { Plugin } from "vite";
 import { CSS_MODULE_PREFIX, type Problem, precompile } from "./precompile.ts";
+import { precompileSfc, SFC } from "./sfc.ts";
 
 export type TypedGridAreasOptions = {
   /**
@@ -20,7 +21,7 @@ export type TypedGridAreasOptions = {
 /** The module ids the CSS modules resolve to, as Vite's convention for virtual modules has them. */
 const RESOLVED_PREFIX = `\0${CSS_MODULE_PREFIX}`;
 
-/** Modules the plugin reads: JavaScript and TypeScript, outside dependencies. */
+/** Modules the plugin reads: JavaScript, TypeScript and Vue and Svelte components, outside dependencies. */
 const SOURCE = /\.[cm]?[jt]sx?$/;
 
 /**
@@ -42,7 +43,9 @@ export default function typedGridAreas(options: TypedGridAreasOptions = {}): Arr
   let root = process.cwd();
 
   const isSource = (id: string, file: string) =>
-    !id.startsWith("\0") && !file.includes("/node_modules/") && SOURCE.test(file);
+    !id.startsWith("\0") &&
+    !file.includes("/node_modules/") &&
+    (SOURCE.test(file) || SFC.test(file));
 
   return [
     {
@@ -66,7 +69,7 @@ export default function typedGridAreas(options: TypedGridAreasOptions = {}): Arr
         if (!isSource(id, file)) {
           return undefined;
         }
-        const result = precompile(code, file);
+        const result = SFC.test(file) ? precompileSfc(code, file) : precompile(code, file);
         if (result === undefined) {
           precompiledModules.delete(id);
           return undefined;
@@ -105,7 +108,7 @@ export default function typedGridAreas(options: TypedGridAreasOptions = {}): Arr
           return undefined;
         }
         const [file = id] = id.split("?");
-        return precompile(code, file)?.transformed;
+        return (SFC.test(file) ? precompileSfc(code, file) : precompile(code, file))?.transformed;
       },
     },
   ];

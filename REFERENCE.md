@@ -1484,10 +1484,14 @@ Every adapter renders a precompiled definition exactly as a runtime one:
 the same HTML, the same CSS, in the same cascade layer. It works with
 Analog's Angular plugin, which compiles each file from disk, too.
 
-What the plugin doesn't do yet: precompile calls inside `.vue` and
-`.svelte` files (they run in the browser), keep the CSS text out of the
-JavaScript (Lit needs it), or link the stylesheet in server-rendered HTML
-(that is up to the framework's Vite integration).
+It also precompiles calls inside the `<script>` blocks of `.vue` and
+`.svelte` files (`<script setup>`, `<script module>` and `lang="ts"`
+included). List `typedGridAreas()` before `vue()` or `svelte()` in `plugins`,
+so it reads the component before their compilers do.
+
+What the plugin doesn't do yet: keep the CSS text out of the JavaScript (Lit
+needs it), or link the stylesheet in server-rendered HTML (that is up to the
+framework's Vite integration).
 
 ## Zero JavaScript
 
@@ -1501,20 +1505,18 @@ What JavaScript the grid still costs depends on how the app is built:
   The CSS ships as a stylesheet, and the code that generates CSS leaves the
   bundle.
 
-| Framework or app                                                  | Mode with no CSS code in the bundle | Setup                                            |
-| ----------------------------------------------------------------- | ----------------------------------- | ------------------------------------------------ |
-| React, Preact, Solid or Octane on Vite                            | Precompiled                         | `typedGridAreas()` in `vite.config`              |
-| Vue or Svelte on Vite                                             | Precompiled                         | `typedGridAreas()`, definitions in `.ts` files ¹ |
-| Lit on Vite                                                       | Precompiled, CSS text kept ²        | `typedGridAreas()` in `vite.config`              |
-| Angular on Vite (Analog)                                          | Precompiled                         | `typedGridAreas()` beside Analog's plugin        |
-| TanStack Start, React Router, SvelteKit, Nuxt, SolidStart, Analog | Precompiled ³                       | `typedGridAreas()` in the app's Vite config      |
-| Next.js, the Angular CLI, other bundlers                          | None yet: runtime only              | No plugin yet                                    |
+| Framework or app                                                  | Mode with no CSS code in the bundle | Setup                                           |
+| ----------------------------------------------------------------- | ----------------------------------- | ----------------------------------------------- |
+| React, Preact, Solid or Octane on Vite                            | Precompiled                         | `typedGridAreas()` in `vite.config`             |
+| Vue or Svelte on Vite                                             | Precompiled                         | `typedGridAreas()` before `vue()` or `svelte()` |
+| Lit on Vite                                                       | Precompiled, CSS text kept ¹        | `typedGridAreas()` in `vite.config`             |
+| Angular on Vite (Analog)                                          | Precompiled                         | `typedGridAreas()` beside Analog's plugin       |
+| TanStack Start, React Router, SvelteKit, Nuxt, SolidStart, Analog | Precompiled ²                       | `typedGridAreas()` in the app's Vite config     |
+| Next.js, the Angular CLI, other bundlers                          | None yet: runtime only              | No plugin yet                                   |
 
-1. A `defineLayout` call inside a `.vue` or `.svelte` file runs in the
-   browser.
-2. Lit adopts each definition's CSS into its shadow roots, which a
+1. Lit adopts each definition's CSS into its shadow roots, which a
    stylesheet can't reach, so the CSS text stays in the JavaScript.
-3. Not yet checked in each framework: server-rendered HTML must link the
+2. Not yet checked in each framework: server-rendered HTML must link the
    stylesheet, or a page with JavaScript off has no grid CSS. Adapters put
    no style tag on the page for a precompiled definition.
 
