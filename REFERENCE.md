@@ -1571,8 +1571,10 @@ throws a clear error for a definition built without the text.
 The plugin doesn't link the stylesheet itself: the framework's Vite
 integration does, as it does for any CSS import. The built page links it in
 SvelteKit, React Router, Nuxt, TanStack Start and SolidStart (the apps in
-`examples/` check that after each build); Analog's server render isn't
-checked yet.
+`examples/` check that after each build). Analog's page doesn't yet: it
+loads each page as a lazy chunk, so the stylesheet loads from JavaScript
+(#112). Hot reload works: editing a definition updates the grid in the
+browser without a page reload.
 
 ## Zero JavaScript
 
@@ -1586,21 +1588,23 @@ What JavaScript the grid still costs depends on how the app is built:
   The CSS ships as a stylesheet, and the code that generates CSS leaves the
   bundle.
 
-| Framework or app                                          | Mode with no CSS code in the bundle  | Setup                                           |
-| --------------------------------------------------------- | ------------------------------------ | ----------------------------------------------- |
-| React, Preact, Solid or Octane on Vite                    | Precompiled                          | `typedGridAreas()` in `vite.config`             |
-| Vue or Svelte on Vite                                     | Precompiled                          | `typedGridAreas()` before `vue()` or `svelte()` |
-| Lit on Vite                                               | Precompiled, CSS text kept ¹         | `typedGridAreas()` in `vite.config`             |
-| Angular on Vite (Analog)                                  | Precompiled                          | `typedGridAreas()` beside Analog's plugin       |
-| TanStack Start, React Router, SvelteKit, Nuxt, SolidStart | Precompiled ²                        | `typedGridAreas()` in the app's Vite config     |
-| Analog                                                    | Precompiled, server render unchecked | `typedGridAreas()` beside Analog's plugin       |
-| Next.js, the Angular CLI, other bundlers                  | None yet: runtime only               | No plugin yet                                   |
+| Framework or app                                          | Mode with no CSS code in the bundle   | Setup                                           |
+| --------------------------------------------------------- | ------------------------------------- | ----------------------------------------------- |
+| React, Preact, Solid or Octane on Vite                    | Precompiled                           | `typedGridAreas()` in `vite.config`             |
+| Vue or Svelte on Vite                                     | Precompiled                           | `typedGridAreas()` before `vue()` or `svelte()` |
+| Lit on Vite                                               | Precompiled, CSS text kept ¹          | `typedGridAreas()` in `vite.config`             |
+| Angular on Vite (Analog)                                  | Precompiled                           | `typedGridAreas()` beside Analog's plugin       |
+| TanStack Start, React Router, SvelteKit, Nuxt, SolidStart | Precompiled ²                         | `typedGridAreas()` in the app's Vite config     |
+| Analog                                                    | Precompiled, no stylesheet link yet ³ | `typedGridAreas()` beside Analog's plugin       |
+| Next.js, the Angular CLI, other bundlers                  | None yet: runtime only                | No plugin yet                                   |
 
 1. Lit adopts each definition's CSS into its shadow roots, which a
    stylesheet can't reach, so the CSS text stays in the JavaScript.
 2. Server-rendered HTML links the stylesheet, so a page with JavaScript off
    still has the grid CSS. Adapters put no style tag on the page for a
    precompiled definition.
+3. Analog's server-rendered page has the grid markup, but its stylesheet
+   loads from JavaScript (#112).
 
 ## Without React: `typed-grid-areas/adapter`
 

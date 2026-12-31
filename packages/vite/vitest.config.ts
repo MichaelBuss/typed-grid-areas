@@ -14,6 +14,16 @@ export default defineConfig({
           testTimeout: 60_000,
         },
       },
+      {
+        // Vite's dev server and headless Chromium: hot reload.
+        extends: true,
+        test: {
+          name: "browser",
+          environment: "node",
+          include: ["src/**/*.browser.spec.ts"],
+          testTimeout: 60_000,
+        },
+      },
     ],
   },
 });
