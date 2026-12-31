@@ -100,7 +100,8 @@ describe("the packed Svelte adapter", () => {
       "esm-env",
       "typed-grid-areas",
     ]);
-    expect(manifest.dependencies!["typed-grid-areas"]).toBe(`^${core.version}`);
+    // The range accepts the core version in the repo (and so the one released alongside).
+    expect(satisfiesCaret(core.version, manifest.dependencies!["typed-grid-areas"]!)).toBe(true);
     expect(manifest.peerDependencies).toEqual({ svelte: "^5.57.0" });
     expect(manifest.optionalDependencies).toBeUndefined();
   });
@@ -207,3 +208,20 @@ globalThis.Card = createGridComponent(
     { bundlers: ["vite"], external: ["svelte"], vitePlugins: [svelte()] },
   );
 });
+
+/** Whether `version` satisfies a caret range `^x.y.z`, as npm reads it for 0.x versions. */
+function satisfiesCaret(version: string, range: string): boolean {
+  const match = /^\^(\d+)\.(\d+)\.(\d+)$/.exec(range);
+  if (match === null) {
+    return false;
+  }
+  const [wMajor = 0, wMinor = 0, wPatch = 0] = match.slice(1).map(Number);
+  const [hMajor = 0, hMinor = 0, hPatch = 0] = version.split(".").map(Number);
+  if (wMajor !== hMajor) {
+    return false;
+  }
+  if (wMajor === 0 && wMinor !== hMinor) {
+    return false;
+  }
+  return hMinor > wMinor || (hMinor === wMinor && hPatch >= wPatch);
+}

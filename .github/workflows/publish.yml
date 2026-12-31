@@ -50,9 +50,27 @@ jobs:
       id-token: write
     uses: ./.github/workflows/pages.yml
 
+  # npm can take minutes to show a new version, and the examples install
+  # from npm: wait until it shows everything this release published.
+  npm-live:
+    needs: release
+    if: needs.release.outputs.released == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: git fetch --tags --force
+      - run: node scripts/wait-for-npm.ts
+
   # Every example app, installed from what this release just published.
   examples:
-    needs: release
+    needs: [release, npm-live]
     if: needs.release.outputs.released == 'true'
     permissions:
       contents: read
