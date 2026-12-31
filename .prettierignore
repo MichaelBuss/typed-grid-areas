@@ -1,0 +1,5 @@
+# Generated: snapshots and tool state
+**/__snapshots__/
+.intent/review-state.json
+# Docs pages hold hand-tuned MDX that Prettier would change
+packages/site/src/content/docs/**/*.mdx
