@@ -3,48 +3,50 @@
   "baseline": "5c28744021dd9d569588d59c256162bbf08d0457",
   "items": {
     "skill:packages/core/skills/typed-grid-areas/SKILL.md": {
-      "fingerprint": "94c24d30b223f2a6059c9f30eef942306e9745f9eab8a3d425b2b1edb9d03812",
+      "fingerprint": "885235a18d93fc12ab3c4a26339fd0369f545af8740f37c73e545f2b9083d01c",
       "snapshot": {
-        "REFERENCE.md": "c190aacd879857f1f9b6b03d5e13c9a7af0202cff286d61acf383200fca4c73d",
-        "packages/core/skills/typed-grid-areas/SKILL.md": "d68261a57ff982b76bd28d10d3c972536410327fdd62b1b045d04b948256ddd8",
-        "packages/core/skills/typed-grid-areas/references/errors.md": "83a0d2d1179a3e7bd9467864e8c2473a56af28725c1a67ef3d59cf6c09e5718b",
+        "REFERENCE.md": "65dbf8619b064fe93f514aa69c89e3d6e4222a3b3859fc01f7d3914d6b6cc3e5",
+        "packages/core/skills/typed-grid-areas/SKILL.md": "7590002393a2a13bfcb0c88344e71fec89e2b7215f97496aa5de807821f1c193",
+        "packages/core/skills/typed-grid-areas/references/errors.md": "375b6415d3865343e0b4044856a73d9e8c77eeafd674ac5566c956ee4cbcf091",
         "packages/core/skills/typed-grid-areas/references/examples.md": "ba314316b8b9521630d7dce6e79225097eff49fdac93ea36299476e53369a733",
         "packages/core/src/adapter/slotCheck.ts": "51ed3cabde447005fb02cc130ce805de9bf9aa10462c7b322abbeb59a9a94106",
         "packages/core/src/engine/cells.ts": "585a1174441065edf99620cc7498ef86cbc2adb632e83c5bae04de0dd7ba50a7",
         "packages/core/src/engine/derive.ts": "8748c3e7b3b05084e71e0e856b575519c84b3a9237cab715b9464b2c06fd33e7",
-        "packages/core/src/engine/rules.ts": "9d738a976f897e12eb036642c22c2809f8e3ca14d429e83f43d79de26982d09e",
+        "packages/core/src/engine/mirror.ts": "bf933c47b531707885a6bc65b4615e916c4dd36825712fea96670dd865267b2a",
+        "packages/core/src/engine/rules.ts": "8a8d1a28e249aee016d99b0da28fd706578264f9c439cf5b040e8835b8bc80d3",
         "packages/core/src/sizeQueryProblem.ts": "475d640b4105b552665c8b915411451e49d954ec9940711a79e59bb98c211609",
-        "packages/core/src/validateGridConfig.ts": "3416a207530a0bb6236f6af81cb1d7adc32583526bac8984a26112647cc4c018"
+        "packages/core/src/validateGridConfig.ts": "106d5c27bf9a9b49a1424907d517cbcec3ee9d1417fafdcd2179af3bfdab5404"
       },
-      "head": "6e407eb3f79b74fcfb2c505e6972034b9af87499",
+      "head": "84b6ffe0b1f1e4b8a3c10cf126b0640199a8cd3c",
       "outcome": "updated",
-      "reason": "Skill now says the Vite plugin precompiles .vue/.svelte script blocks and must be listed before vue()/svelte(); vite internals and fixtures don't change other guidance",
+      "reason": "Added a Mirroring section (the mirror option: & is the grid, what flips, no mirror for RTL), the mirror type error and dev warning in errors.md, and engine/mirror.ts as a source. Other changes (Vite input, acceptance checks, README line, glossary) need no further skill guidance.",
       "evidence": [
-        "Changed: REFERENCE.md, packages/core/skills/typed-grid-areas/SKILL.md at 6e407eb3f79b74fcfb2c505e6972034b9af87499"
+        "Changed: REFERENCE.md, packages/core/skills/typed-grid-areas/SKILL.md, packages/core/skills/typed-grid-areas/references/errors.md, packages/core/src/engine/mirror.ts, packages/core/src/engine/rules.ts, packages/core/src/validateGridConfig.ts at 84b6ffe0b1f1e4b8a3c10cf126b0640199a8cd3c"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "43a0f931fa6581c0e766c1bf96bf2f5737e886139353947771d8cf627a6150dc",
+      "fingerprint": "00efecffb253743d7af79d05e2fc8b2b5815a5ce540e5975fa096e8bf0545acb",
       "snapshot": {
-        "REFERENCE.md": "c190aacd879857f1f9b6b03d5e13c9a7af0202cff286d61acf383200fca4c73d",
+        "REFERENCE.md": "65dbf8619b064fe93f514aa69c89e3d6e4222a3b3859fc01f7d3914d6b6cc3e5",
         "_artifacts/domain_map.yaml": "b860380083d88b4e652a56702d349bc68a9f96981c35aedb99c1ed765b64e660",
         "_artifacts/skill_spec.md": "41ff0c605a25d062ccc4020db2b618227934dca83f636683690c6223c2b1647d",
-        "_artifacts/skill_tree.yaml": "eb185b7d800f8b1a29e85160add34b8516b3d4ba4b258d2c879ac31cccaeefd5",
-        "packages/core/skills/typed-grid-areas/SKILL.md": "d68261a57ff982b76bd28d10d3c972536410327fdd62b1b045d04b948256ddd8",
-        "packages/core/skills/typed-grid-areas/references/errors.md": "83a0d2d1179a3e7bd9467864e8c2473a56af28725c1a67ef3d59cf6c09e5718b",
+        "_artifacts/skill_tree.yaml": "89481ff89d779d732839e94451980d187fc23a75bb388c065faaf213df514acc",
+        "packages/core/skills/typed-grid-areas/SKILL.md": "7590002393a2a13bfcb0c88344e71fec89e2b7215f97496aa5de807821f1c193",
+        "packages/core/skills/typed-grid-areas/references/errors.md": "375b6415d3865343e0b4044856a73d9e8c77eeafd674ac5566c956ee4cbcf091",
         "packages/core/skills/typed-grid-areas/references/examples.md": "ba314316b8b9521630d7dce6e79225097eff49fdac93ea36299476e53369a733",
         "packages/core/src/adapter/slotCheck.ts": "51ed3cabde447005fb02cc130ce805de9bf9aa10462c7b322abbeb59a9a94106",
         "packages/core/src/engine/cells.ts": "585a1174441065edf99620cc7498ef86cbc2adb632e83c5bae04de0dd7ba50a7",
         "packages/core/src/engine/derive.ts": "8748c3e7b3b05084e71e0e856b575519c84b3a9237cab715b9464b2c06fd33e7",
-        "packages/core/src/engine/rules.ts": "9d738a976f897e12eb036642c22c2809f8e3ca14d429e83f43d79de26982d09e",
+        "packages/core/src/engine/mirror.ts": "bf933c47b531707885a6bc65b4615e916c4dd36825712fea96670dd865267b2a",
+        "packages/core/src/engine/rules.ts": "8a8d1a28e249aee016d99b0da28fd706578264f9c439cf5b040e8835b8bc80d3",
         "packages/core/src/sizeQueryProblem.ts": "475d640b4105b552665c8b915411451e49d954ec9940711a79e59bb98c211609",
-        "packages/core/src/validateGridConfig.ts": "3416a207530a0bb6236f6af81cb1d7adc32583526bac8984a26112647cc4c018"
+        "packages/core/src/validateGridConfig.ts": "106d5c27bf9a9b49a1424907d517cbcec3ee9d1417fafdcd2179af3bfdab5404"
       },
-      "head": "6e407eb3f79b74fcfb2c505e6972034b9af87499",
+      "head": "84b6ffe0b1f1e4b8a3c10cf126b0640199a8cd3c",
       "outcome": "updated",
-      "reason": "Skill now says the Vite plugin precompiles .vue/.svelte script blocks and must be listed before vue()/svelte(); vite internals and fixtures don't change other guidance",
+      "reason": "Added a Mirroring section (the mirror option: & is the grid, what flips, no mirror for RTL), the mirror type error and dev warning in errors.md, and engine/mirror.ts as a source. Other changes (Vite input, acceptance checks, README line, glossary) need no further skill guidance.",
       "evidence": [
-        "Changed: REFERENCE.md, packages/core/skills/typed-grid-areas/SKILL.md at 6e407eb3f79b74fcfb2c505e6972034b9af87499"
+        "Changed: REFERENCE.md, _artifacts/skill_tree.yaml, packages/core/skills/typed-grid-areas/SKILL.md, packages/core/skills/typed-grid-areas/references/errors.md, packages/core/src/engine/mirror.ts, packages/core/src/engine/rules.ts, packages/core/src/validateGridConfig.ts at 84b6ffe0b1f1e4b8a3c10cf126b0640199a8cd3c"
       ]
     },
     "source:skills/typed-grid-areas/SKILL.md": {
@@ -108,15 +110,15 @@
       ]
     },
     "source:packages/core/src/defineLayout.ts": {
-      "fingerprint": "c289f203706a8043444617309c1a1df0fb28d413abd6c7f8c26edfb6725054bf",
+      "fingerprint": "b08f0477b0110fe2df57caa7e38e22af0301dbd6391cfc8bc4945a1602e3d3e5",
       "snapshot": {
-        "packages/core/src/defineLayout.ts": "34fbaa298a8428c86cc19de1fde5261dc87248d36b228064138110d1c1376925"
+        "packages/core/src/defineLayout.ts": "7f1012385f09470aa3b451b8b7577893ebf19493c4a7fe8386f00df0b6493af7"
       },
-      "head": "41fae61d7fbfb3a40d3365c9f9e9fb046634a808",
+      "head": "84b6ffe0b1f1e4b8a3c10cf126b0640199a8cd3c",
       "outcome": "updated",
-      "reason": "Vite plugin (#48): SKILL.md defines precompiled definitions and asks for literal or same-file constant arguments; errors.md explains the plugin's build warning and strict mode; REFERENCE documents the plugin. Core and plugin source changes don't alter layout guidance.",
+      "reason": "Added a Mirroring section (the mirror option: & is the grid, what flips, no mirror for RTL), the mirror type error and dev warning in errors.md, and engine/mirror.ts as a source. Other changes (Vite input, acceptance checks, README line, glossary) need no further skill guidance.",
       "evidence": [
-        "Changed: packages/core/src/defineLayout.ts at 41fae61d7fbfb3a40d3365c9f9e9fb046634a808"
+        "Changed: packages/core/src/defineLayout.ts at 84b6ffe0b1f1e4b8a3c10cf126b0640199a8cd3c"
       ]
     },
     "source:packages/core/src/isDevelopment.ts": {
@@ -264,39 +266,39 @@
       ]
     },
     "source:GLOSSARY.md": {
-      "fingerprint": "2c3766390e02e00351d96866ef263fd0f43e5488333b4d328dde2987edbf88b4",
+      "fingerprint": "b254b5cb11da8021d7c19e7cde0912c080431fc41c0a31608324da2bded93b95",
       "snapshot": {
-        "GLOSSARY.md": "d4f25c4982b40dd2a5f3a4d4e7e9c7ff06ce05daf9dc78e1893f395a90266773"
+        "GLOSSARY.md": "bdb638cca9c522b7030d5a517ed1f0f6195c484d33acff5a75f319cddd41ae1c"
       },
-      "head": "29fa464e7731a4939e753846d04732abdb8add2e",
+      "head": "84b6ffe0b1f1e4b8a3c10cf126b0640199a8cd3c",
       "outcome": "updated",
-      "reason": "Added size queries: SKILL.md gained a Size queries section, vocabulary and precedence; errors.md gained the new type errors and warnings; sizeQueryProblem.ts is a new source. Other changes add no guidance beyond that and REFERENCE.md.",
+      "reason": "Added a Mirroring section (the mirror option: & is the grid, what flips, no mirror for RTL), the mirror type error and dev warning in errors.md, and engine/mirror.ts as a source. Other changes (Vite input, acceptance checks, README line, glossary) need no further skill guidance.",
       "evidence": [
-        "Changed: GLOSSARY.md at 29fa464e7731a4939e753846d04732abdb8add2e"
+        "Changed: GLOSSARY.md at 84b6ffe0b1f1e4b8a3c10cf126b0640199a8cd3c"
       ]
     },
     "source:packages/acceptance/src/designs.ts": {
-      "fingerprint": "a6cb5262b640683b7692476ff7911cbfb98176a045dea3db102273bef1f38b1d",
+      "fingerprint": "f57b1e35df25d4898863a19159b8d67cdb2dd901c656925f0923f6c581b903c3",
       "snapshot": {
-        "packages/acceptance/src/designs.ts": "cd2a59109ae7768ad79359e1dbada9f8a5e7a060dd3248ba4d9c0b4f7c472a46"
+        "packages/acceptance/src/designs.ts": "7f4c919a3a403c21fab0ab49d74dfe3629a4eea7d8ed2880d90999a87505f9cd"
       },
-      "head": "c36270e6b4ec4ad31adb0e5cdc3c35a179c7d9b7",
+      "head": "84b6ffe0b1f1e4b8a3c10cf126b0640199a8cd3c",
       "outcome": "updated",
-      "reason": "Added a trap to SKILL.md step 7 and a note in examples.md: an override inherits no tracks, so without columns it emits grid-template-columns: none and auto tracks stretch. The PreferenceCard example's tagless override now sets its columns; REFERENCE.md and acceptance designs.ts carry the same fix.",
+      "reason": "Added a Mirroring section (the mirror option: & is the grid, what flips, no mirror for RTL), the mirror type error and dev warning in errors.md, and engine/mirror.ts as a source. Other changes (Vite input, acceptance checks, README line, glossary) need no further skill guidance.",
       "evidence": [
-        "Changed: packages/acceptance/src/designs.ts at c36270e6b4ec4ad31adb0e5cdc3c35a179c7d9b7"
+        "Changed: packages/acceptance/src/designs.ts at 84b6ffe0b1f1e4b8a3c10cf126b0640199a8cd3c"
       ]
     },
     "source:packages/acceptance/src/index.ts": {
-      "fingerprint": "c23a2a4d86883eaf0e5e8f5f0c9b0dc231292b37606aa2fb945a4bdf713017d2",
+      "fingerprint": "c1f8a41362f0603e1045afa2fc4ce12020fba3d2f3036bc5b90422df1e04bcca",
       "snapshot": {
-        "packages/acceptance/src/index.ts": "0a00cc00ff12b6733494caeb9cce094602cbfb1d46fb9c06a2b70d7ea0174783"
+        "packages/acceptance/src/index.ts": "d1a682e24c709c12636c8ad657f5d5aa604cc8c5385d1b4446b10a2e8cc12a9b"
       },
-      "head": "72aa63c2b00b70383207618b8019e5c640953329",
-      "outcome": "no-change",
-      "reason": "The skill relies on the README, not the docs site (ADR 0007), so packages/site and examples are on the review ignore list; the acceptance package only gained a ./designs entry and moved NARROW/WIDE into designs.ts, which changes no guidance.",
+      "head": "84b6ffe0b1f1e4b8a3c10cf126b0640199a8cd3c",
+      "outcome": "updated",
+      "reason": "Added a Mirroring section (the mirror option: & is the grid, what flips, no mirror for RTL), the mirror type error and dev warning in errors.md, and engine/mirror.ts as a source. Other changes (Vite input, acceptance checks, README line, glossary) need no further skill guidance.",
       "evidence": [
-        "Changed: packages/acceptance/src/index.ts at 72aa63c2b00b70383207618b8019e5c640953329"
+        "Changed: packages/acceptance/src/index.ts at 84b6ffe0b1f1e4b8a3c10cf126b0640199a8cd3c"
       ]
     },
     "source:.out-of-scope/qwik-adapter.md": {
@@ -312,15 +314,15 @@
       ]
     },
     "source:README.md": {
-      "fingerprint": "4387d644831e23d214f13d93e7b6b4873e89acfade7c0195cc792f6c20f6cf37",
+      "fingerprint": "7e44fea452a74b650d9da3a54f6e1458b52104979474a52e53e46695160ea6ff",
       "snapshot": {
-        "README.md": "a5f54a0c36c5b456e60b536003933237befa83b8a45114d26d9a386972605831"
+        "README.md": "6760d050cbbdceef07f45a39e835c170fabff9991ef4c7455fd015bae77c328b"
       },
-      "head": "a386e675c92965822ad8aa175445960d6bd5495c",
-      "outcome": "no-change",
-      "reason": "The skill's guidance on precompiled definitions still holds: these changes run the acceptance and conformance suites with precompiled definitions, make the plugin work after Analog's Angular plugin, and add a Zero JavaScript table to the README and REFERENCE.md. No API, warning or error message the skill documents changed.",
+      "head": "84b6ffe0b1f1e4b8a3c10cf126b0640199a8cd3c",
+      "outcome": "updated",
+      "reason": "Added a Mirroring section (the mirror option: & is the grid, what flips, no mirror for RTL), the mirror type error and dev warning in errors.md, and engine/mirror.ts as a source. Other changes (Vite input, acceptance checks, README line, glossary) need no further skill guidance.",
       "evidence": [
-        "Changed: README.md at a386e675c92965822ad8aa175445960d6bd5495c"
+        "Changed: README.md at 84b6ffe0b1f1e4b8a3c10cf126b0640199a8cd3c"
       ]
     },
     "source:packages/angular/finish-dist.ts": {
@@ -348,15 +350,15 @@
       ]
     },
     "source:packages/core/src/index.ts": {
-      "fingerprint": "e60bb6a44af068be43ecc8fc9c4aa200a21985dececef0fe9f376b6c6c9b0b3f",
+      "fingerprint": "b1472ca133f2aa7467b001006e51437014b93455488ee090985f04eff7c7ecd0",
       "snapshot": {
-        "packages/core/src/index.ts": "5a189a38099d10cd45fc908f1be5b3fa6127809ed93ee2dca0b2b2645887dff1"
+        "packages/core/src/index.ts": "ce69db2973855b8d280bbca25ffe3c25b37f6ed9e6b27a5fd9e362bd501084c6"
       },
-      "head": "29fa464e7731a4939e753846d04732abdb8add2e",
+      "head": "84b6ffe0b1f1e4b8a3c10cf126b0640199a8cd3c",
       "outcome": "updated",
-      "reason": "Added size queries: SKILL.md gained a Size queries section, vocabulary and precedence; errors.md gained the new type errors and warnings; sizeQueryProblem.ts is a new source. Other changes add no guidance beyond that and REFERENCE.md.",
+      "reason": "Added a Mirroring section (the mirror option: & is the grid, what flips, no mirror for RTL), the mirror type error and dev warning in errors.md, and engine/mirror.ts as a source. Other changes (Vite input, acceptance checks, README line, glossary) need no further skill guidance.",
       "evidence": [
-        "Changed: packages/core/src/index.ts at 29fa464e7731a4939e753846d04732abdb8add2e"
+        "Changed: packages/core/src/index.ts at 84b6ffe0b1f1e4b8a3c10cf126b0640199a8cd3c"
       ]
     },
     "source:packages/core/src/template/breakpointTypes.ts": {
@@ -372,15 +374,15 @@
       ]
     },
     "source:packages/core/src/types.ts": {
-      "fingerprint": "03398a0e29f229ffd2d8880e32073b4de349714e9dd576888a5af39bb44afd1f",
+      "fingerprint": "d5602e9c3c1f15c7c6b3388888506dbbd42db89c8bdbcc2e80089172979aee68",
       "snapshot": {
-        "packages/core/src/types.ts": "8a6bbc6655527d93e17f274e810775c925933e0538539569f602097b5dcfe4a2"
+        "packages/core/src/types.ts": "8e661ce9a706606c02371d5f7b2d0e30503a5e4f1200bb246a76b31878978532"
       },
-      "head": "29fa464e7731a4939e753846d04732abdb8add2e",
+      "head": "84b6ffe0b1f1e4b8a3c10cf126b0640199a8cd3c",
       "outcome": "updated",
-      "reason": "Added size queries: SKILL.md gained a Size queries section, vocabulary and precedence; errors.md gained the new type errors and warnings; sizeQueryProblem.ts is a new source. Other changes add no guidance beyond that and REFERENCE.md.",
+      "reason": "Added a Mirroring section (the mirror option: & is the grid, what flips, no mirror for RTL), the mirror type error and dev warning in errors.md, and engine/mirror.ts as a source. Other changes (Vite input, acceptance checks, README line, glossary) need no further skill guidance.",
       "evidence": [
-        "Changed: packages/core/src/types.ts at 29fa464e7731a4939e753846d04732abdb8add2e"
+        "Changed: packages/core/src/types.ts at 84b6ffe0b1f1e4b8a3c10cf126b0640199a8cd3c"
       ]
     },
     "source:packages/core/src/test-utils/mountGrid.ts": {
@@ -432,15 +434,15 @@
       ]
     },
     "source:packages/core/src/generateCss.ts": {
-      "fingerprint": "c1587732eeb21c4d26fbeff9c7681943f15fdeb9d698f40da84e3ac603b3d2d8",
+      "fingerprint": "ddcd65469b6ac5f280d0d0f0ab7bbbeb563ae7aa97b4275c65c1c0a350cd6964",
       "snapshot": {
-        "packages/core/src/generateCss.ts": "6bf8206048897922fdcce9080328b5674f7d78d4697ea90503dd3e0c994c9b5a"
+        "packages/core/src/generateCss.ts": "a8ed20ac319becec3ace5779d8d6b6e5c4d16b83f92547468fdece2970fc3084"
       },
-      "head": "41fae61d7fbfb3a40d3365c9f9e9fb046634a808",
+      "head": "84b6ffe0b1f1e4b8a3c10cf126b0640199a8cd3c",
       "outcome": "updated",
-      "reason": "Vite plugin (#48): SKILL.md defines precompiled definitions and asks for literal or same-file constant arguments; errors.md explains the plugin's build warning and strict mode; REFERENCE documents the plugin. Core and plugin source changes don't alter layout guidance.",
+      "reason": "Added a Mirroring section (the mirror option: & is the grid, what flips, no mirror for RTL), the mirror type error and dev warning in errors.md, and engine/mirror.ts as a source. Other changes (Vite input, acceptance checks, README line, glossary) need no further skill guidance.",
       "evidence": [
-        "Changed: packages/core/src/generateCss.ts at 41fae61d7fbfb3a40d3365c9f9e9fb046634a808"
+        "Changed: packages/core/src/generateCss.ts at 84b6ffe0b1f1e4b8a3c10cf126b0640199a8cd3c"
       ]
     },
     "source:packages/core/src/markup.ts": {
@@ -588,15 +590,15 @@
       ]
     },
     "source:packages/vite/src/definitionInput.ts": {
-      "fingerprint": "b0de90be087f23c8391e61a92f81e77277689d634e5ac2a703ca9ef5493ab6be",
+      "fingerprint": "bc957943c5f52959117e94c493e8e1bb1eb6df8e6ee575f531bf516abba990d1",
       "snapshot": {
-        "packages/vite/src/definitionInput.ts": "06cca24abc5cdcfc8670c64e07bee9b1d8279ad992405d5b491353ab6e28fa30"
+        "packages/vite/src/definitionInput.ts": "4b473af0a027cf225352f910a74fc96181965c84379e4b51f651bc93dec82764"
       },
-      "head": "41fae61d7fbfb3a40d3365c9f9e9fb046634a808",
+      "head": "84b6ffe0b1f1e4b8a3c10cf126b0640199a8cd3c",
       "outcome": "updated",
-      "reason": "Vite plugin (#48): SKILL.md defines precompiled definitions and asks for literal or same-file constant arguments; errors.md explains the plugin's build warning and strict mode; REFERENCE documents the plugin. Core and plugin source changes don't alter layout guidance.",
+      "reason": "Added a Mirroring section (the mirror option: & is the grid, what flips, no mirror for RTL), the mirror type error and dev warning in errors.md, and engine/mirror.ts as a source. Other changes (Vite input, acceptance checks, README line, glossary) need no further skill guidance.",
       "evidence": [
-        "Changed: packages/vite/src/definitionInput.ts at 41fae61d7fbfb3a40d3365c9f9e9fb046634a808"
+        "Changed: packages/vite/src/definitionInput.ts at 84b6ffe0b1f1e4b8a3c10cf126b0640199a8cd3c"
       ]
     },
     "source:packages/vite/src/fixtures/imported/app.ts": {
@@ -624,15 +626,15 @@
       ]
     },
     "source:packages/vite/src/fixtures/precompiled/app.ts": {
-      "fingerprint": "61298083a894552fb65d4d2443872717f0c6e1632490fbee18155a818d5a2178",
+      "fingerprint": "1d599207f68b35a7e0eea9edaf9c2221dd9942418b21801b8abf4d952ffeff79",
       "snapshot": {
-        "packages/vite/src/fixtures/precompiled/app.ts": "02105726cd3026feea9c63faaf4d9c77364e0e115defe0cd90342af3e09c3ae7"
+        "packages/vite/src/fixtures/precompiled/app.ts": "dff8150f66d53f902e3e5f583df6f8d132b673c387befbf55d2a064e2c9e5185"
       },
-      "head": "41fae61d7fbfb3a40d3365c9f9e9fb046634a808",
+      "head": "84b6ffe0b1f1e4b8a3c10cf126b0640199a8cd3c",
       "outcome": "updated",
-      "reason": "Vite plugin (#48): SKILL.md defines precompiled definitions and asks for literal or same-file constant arguments; errors.md explains the plugin's build warning and strict mode; REFERENCE documents the plugin. Core and plugin source changes don't alter layout guidance.",
+      "reason": "Added a Mirroring section (the mirror option: & is the grid, what flips, no mirror for RTL), the mirror type error and dev warning in errors.md, and engine/mirror.ts as a source. Other changes (Vite input, acceptance checks, README line, glossary) need no further skill guidance.",
       "evidence": [
-        "Changed: packages/vite/src/fixtures/precompiled/app.ts at 41fae61d7fbfb3a40d3365c9f9e9fb046634a808"
+        "Changed: packages/vite/src/fixtures/precompiled/app.ts at 84b6ffe0b1f1e4b8a3c10cf126b0640199a8cd3c"
       ]
     },
     "source:packages/vite/src/index.ts": {
@@ -1365,6 +1367,18 @@
       "reason": "Skill now says the Vite plugin precompiles .vue/.svelte script blocks and must be listed before vue()/svelte(); vite internals and fixtures don't change other guidance",
       "evidence": [
         "Changed: packages/vite/src/sfc.ts at 6e407eb3f79b74fcfb2c505e6972034b9af87499"
+      ]
+    },
+    "source:packages/core/src/template/parseTemplate.ts": {
+      "fingerprint": "b36c0282ea9c0649863acdd03074c717beea808570b7f90f93f2050916df01cf",
+      "snapshot": {
+        "packages/core/src/template/parseTemplate.ts": "eeba29b8a5886a8895f0594de71348baa548b11d2fd39c8b5f5a0c8688b9a144"
+      },
+      "head": "84b6ffe0b1f1e4b8a3c10cf126b0640199a8cd3c",
+      "outcome": "updated",
+      "reason": "Added a Mirroring section (the mirror option: & is the grid, what flips, no mirror for RTL), the mirror type error and dev warning in errors.md, and engine/mirror.ts as a source. Other changes (Vite input, acceptance checks, README line, glossary) need no further skill guidance.",
+      "evidence": [
+        "Changed: packages/core/src/template/parseTemplate.ts at 84b6ffe0b1f1e4b8a3c10cf126b0640199a8cd3c"
       ]
     }
   }
