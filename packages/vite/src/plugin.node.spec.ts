@@ -6,9 +6,11 @@
  */
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { svelte } from "@sveltejs/vite-plugin-svelte";
+import vue from "@vitejs/plugin-vue";
 import { preferenceCardGrid, preferenceContentGrid } from "@typed-grid-areas/acceptance/designs";
 import { defineLayout, generateCss } from "typed-grid-areas";
-import { build, type Plugin, type Rolldown, transformWithOxc } from "vite";
+import { build, type Plugin, type PluginOption, type Rolldown, transformWithOxc } from "vite";
 import typedGridAreas, { type TypedGridAreasOptions } from "./index.ts";
 
 type Built = {
@@ -25,7 +27,7 @@ const fixture = (path: string) => resolve(import.meta.dirname, "fixtures", path)
 async function buildApp(
   entry: string,
   options?: TypedGridAreasOptions,
-  plugins: Array<Plugin> = [],
+  plugins: Array<PluginOption> = [],
 ): Promise<Built> {
   const warnings: Array<string> = [];
   const result = await build({
@@ -43,7 +45,7 @@ async function buildApp(
       rollupOptions: {
         input: entry,
         preserveEntrySignatures: "exports-only",
-        external: id => /^react(-dom)?(\/|$)/.test(id),
+        external: id => /^(react|react-dom|vue|svelte)(\/|$)/.test(id),
         onwarn: warning => {
           warnings.push(warning.message);
         },
@@ -156,5 +158,43 @@ describe("a definition whose areas come from another module", () => {
     await expect(buildApp(fixture("imported/app.ts"), { strict: true })).rejects.toThrow(
       "imported/app.ts:6",
     );
+  });
+});
+
+describe("a Vue single-file component", () => {
+  const expected = generateCss(
+    defineLayout({ areas: ["title", "body?"], layouts: [{ template: "title / body" }] }),
+  );
+
+  it("is precompiled: its CSS is in a CSS asset and the CSS generator stays out", async () => {
+    const built = await buildApp(fixture("vue/app.ts"), { strict: true }, [vue()]);
+
+    expect({
+      css: built.css.includes(expected),
+      generator: built.modules.filter(id => CSS_GENERATION.test(id)),
+    }).toEqual({ css: true, generator: [] });
+  });
+
+  it("warns, naming the .vue file and line, when areas come from another module", async () => {
+    const built = await buildApp(fixture("vue/imported.ts"), {}, [vue()]);
+
+    expect(built.warnings.filter(warning => warning.includes("vue/Imported.vue:5"))).toEqual([
+      expect.stringContaining("`areas`"),
+    ]);
+  });
+});
+
+describe("a Svelte component", () => {
+  it("is precompiled in its module and instance scripts", async () => {
+    const built = await buildApp(fixture("svelte/app.ts"), { strict: true }, [svelte()]);
+    const expected = [
+      defineLayout({ areas: ["photo", "caption?"], layouts: [{ template: "photo / caption" }] }),
+      defineLayout({ areas: ["a", "b?"], layouts: [{ template: "a / b" }] }),
+    ].map(generateCss);
+
+    expect({
+      css: expected.filter(css => !built.css.includes(css)),
+      generator: built.modules.filter(id => CSS_GENERATION.test(id)),
+    }).toEqual({ css: [], generator: [] });
   });
 });

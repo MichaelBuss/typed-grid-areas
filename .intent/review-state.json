@@ -3,10 +3,10 @@
   "baseline": "5c28744021dd9d569588d59c256162bbf08d0457",
   "items": {
     "skill:packages/core/skills/typed-grid-areas/SKILL.md": {
-      "fingerprint": "777c74803a2f489c2d39c5e11e8e4bfd1fc259a918bb795b981a05f4286c133f",
+      "fingerprint": "94c24d30b223f2a6059c9f30eef942306e9745f9eab8a3d425b2b1edb9d03812",
       "snapshot": {
-        "REFERENCE.md": "c83793fe5602ef8ff03debf3790bec3b3a419690d360253b423c741dc455d181",
-        "packages/core/skills/typed-grid-areas/SKILL.md": "dfe89669d35d9ad4601ad34f0db5fd6375c38e78d0a84ddd789263bd1b6eda8f",
+        "REFERENCE.md": "c190aacd879857f1f9b6b03d5e13c9a7af0202cff286d61acf383200fca4c73d",
+        "packages/core/skills/typed-grid-areas/SKILL.md": "d68261a57ff982b76bd28d10d3c972536410327fdd62b1b045d04b948256ddd8",
         "packages/core/skills/typed-grid-areas/references/errors.md": "83a0d2d1179a3e7bd9467864e8c2473a56af28725c1a67ef3d59cf6c09e5718b",
         "packages/core/skills/typed-grid-areas/references/examples.md": "ba314316b8b9521630d7dce6e79225097eff49fdac93ea36299476e53369a733",
         "packages/core/src/adapter/slotCheck.ts": "51ed3cabde447005fb02cc130ce805de9bf9aa10462c7b322abbeb59a9a94106",
@@ -16,21 +16,21 @@
         "packages/core/src/sizeQueryProblem.ts": "475d640b4105b552665c8b915411451e49d954ec9940711a79e59bb98c211609",
         "packages/core/src/validateGridConfig.ts": "3416a207530a0bb6236f6af81cb1d7adc32583526bac8984a26112647cc4c018"
       },
-      "head": "a386e675c92965822ad8aa175445960d6bd5495c",
-      "outcome": "no-change",
-      "reason": "The skill's guidance on precompiled definitions still holds: these changes run the acceptance and conformance suites with precompiled definitions, make the plugin work after Analog's Angular plugin, and add a Zero JavaScript table to the README and REFERENCE.md. No API, warning or error message the skill documents changed.",
+      "head": "6e407eb3f79b74fcfb2c505e6972034b9af87499",
+      "outcome": "updated",
+      "reason": "Skill now says the Vite plugin precompiles .vue/.svelte script blocks and must be listed before vue()/svelte(); vite internals and fixtures don't change other guidance",
       "evidence": [
-        "Changed: REFERENCE.md at a386e675c92965822ad8aa175445960d6bd5495c"
+        "Changed: REFERENCE.md, packages/core/skills/typed-grid-areas/SKILL.md at 6e407eb3f79b74fcfb2c505e6972034b9af87499"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "8fd25c0a77e190d885f504e5b7294fe9e0c823eddc90fda9923c48888b816ff1",
+      "fingerprint": "43a0f931fa6581c0e766c1bf96bf2f5737e886139353947771d8cf627a6150dc",
       "snapshot": {
-        "REFERENCE.md": "c83793fe5602ef8ff03debf3790bec3b3a419690d360253b423c741dc455d181",
+        "REFERENCE.md": "c190aacd879857f1f9b6b03d5e13c9a7af0202cff286d61acf383200fca4c73d",
         "_artifacts/domain_map.yaml": "b860380083d88b4e652a56702d349bc68a9f96981c35aedb99c1ed765b64e660",
         "_artifacts/skill_spec.md": "41ff0c605a25d062ccc4020db2b618227934dca83f636683690c6223c2b1647d",
         "_artifacts/skill_tree.yaml": "eb185b7d800f8b1a29e85160add34b8516b3d4ba4b258d2c879ac31cccaeefd5",
-        "packages/core/skills/typed-grid-areas/SKILL.md": "dfe89669d35d9ad4601ad34f0db5fd6375c38e78d0a84ddd789263bd1b6eda8f",
+        "packages/core/skills/typed-grid-areas/SKILL.md": "d68261a57ff982b76bd28d10d3c972536410327fdd62b1b045d04b948256ddd8",
         "packages/core/skills/typed-grid-areas/references/errors.md": "83a0d2d1179a3e7bd9467864e8c2473a56af28725c1a67ef3d59cf6c09e5718b",
         "packages/core/skills/typed-grid-areas/references/examples.md": "ba314316b8b9521630d7dce6e79225097eff49fdac93ea36299476e53369a733",
         "packages/core/src/adapter/slotCheck.ts": "51ed3cabde447005fb02cc130ce805de9bf9aa10462c7b322abbeb59a9a94106",
@@ -40,11 +40,11 @@
         "packages/core/src/sizeQueryProblem.ts": "475d640b4105b552665c8b915411451e49d954ec9940711a79e59bb98c211609",
         "packages/core/src/validateGridConfig.ts": "3416a207530a0bb6236f6af81cb1d7adc32583526bac8984a26112647cc4c018"
       },
-      "head": "a386e675c92965822ad8aa175445960d6bd5495c",
-      "outcome": "no-change",
-      "reason": "The skill's guidance on precompiled definitions still holds: these changes run the acceptance and conformance suites with precompiled definitions, make the plugin work after Analog's Angular plugin, and add a Zero JavaScript table to the README and REFERENCE.md. No API, warning or error message the skill documents changed.",
+      "head": "6e407eb3f79b74fcfb2c505e6972034b9af87499",
+      "outcome": "updated",
+      "reason": "Skill now says the Vite plugin precompiles .vue/.svelte script blocks and must be listed before vue()/svelte(); vite internals and fixtures don't change other guidance",
       "evidence": [
-        "Changed: REFERENCE.md at a386e675c92965822ad8aa175445960d6bd5495c"
+        "Changed: REFERENCE.md, packages/core/skills/typed-grid-areas/SKILL.md at 6e407eb3f79b74fcfb2c505e6972034b9af87499"
       ]
     },
     "source:skills/typed-grid-areas/SKILL.md": {
@@ -636,27 +636,27 @@
       ]
     },
     "source:packages/vite/src/index.ts": {
-      "fingerprint": "3d26ab08ee0191cd8b75f34919c9a08349de373caa5670c4b41f1b7fe808b011",
+      "fingerprint": "eb870b13f3b75785c2567cff524601dd7b158ac24f05467d60aae436f3eb0ca2",
       "snapshot": {
-        "packages/vite/src/index.ts": "2f2ccea24c10bc63fecd7bcad3377ba69db574752403e2777a09ca343c373788"
+        "packages/vite/src/index.ts": "e851202b491ab0943cd040a6038edfb186623f2884470e9683024b3b3250cb4e"
       },
-      "head": "b8207e54117ce18db20efc9e6634baf8da8076dd",
-      "outcome": "no-change",
-      "reason": "The plugin's second pass only forgets modules with nothing precompiled; no API, warning or message the skill documents changed.",
+      "head": "6e407eb3f79b74fcfb2c505e6972034b9af87499",
+      "outcome": "updated",
+      "reason": "Skill now says the Vite plugin precompiles .vue/.svelte script blocks and must be listed before vue()/svelte(); vite internals and fixtures don't change other guidance",
       "evidence": [
-        "Changed: packages/vite/src/index.ts at b8207e54117ce18db20efc9e6634baf8da8076dd"
+        "Changed: packages/vite/src/index.ts at 6e407eb3f79b74fcfb2c505e6972034b9af87499"
       ]
     },
     "source:packages/vite/src/precompile.ts": {
-      "fingerprint": "316ffd28852ecffa21f40ff34679912ed5cf60db20a0d6b7c6a2fca0cc430820",
+      "fingerprint": "5e88e22fc8205dee1f573e760d0fc34df4f17a27a5bcf36d6f093df8577e3fbc",
       "snapshot": {
-        "packages/vite/src/precompile.ts": "f3e46e813bd1fa077a170d77fd85ca8ee3951594b8dd1b133d4c4ccd62927e7b"
+        "packages/vite/src/precompile.ts": "61edc6fbab78ab52dbd30be434faadce7de077dacced375c9c1e3e32892da26c"
       },
-      "head": "41fae61d7fbfb3a40d3365c9f9e9fb046634a808",
+      "head": "6e407eb3f79b74fcfb2c505e6972034b9af87499",
       "outcome": "updated",
-      "reason": "Vite plugin (#48): SKILL.md defines precompiled definitions and asks for literal or same-file constant arguments; errors.md explains the plugin's build warning and strict mode; REFERENCE documents the plugin. Core and plugin source changes don't alter layout guidance.",
+      "reason": "Skill now says the Vite plugin precompiles .vue/.svelte script blocks and must be listed before vue()/svelte(); vite internals and fixtures don't change other guidance",
       "evidence": [
-        "Changed: packages/vite/src/precompile.ts at 41fae61d7fbfb3a40d3365c9f9e9fb046634a808"
+        "Changed: packages/vite/src/precompile.ts at 6e407eb3f79b74fcfb2c505e6972034b9af87499"
       ]
     },
     "source:packages/vite/src/staticValue.ts": {
@@ -1269,6 +1269,102 @@
       "reason": "The skill's guidance on precompiled definitions still holds: these changes run the acceptance and conformance suites with precompiled definitions, make the plugin work after Analog's Angular plugin, and add a Zero JavaScript table to the README and REFERENCE.md. No API, warning or error message the skill documents changed.",
       "evidence": [
         "Changed: packages/vue/vitest.config.ts at a386e675c92965822ad8aa175445960d6bd5495c"
+      ]
+    },
+    "source:packages/vite/src/fixtures/shims.d.ts": {
+      "fingerprint": "ec44cc78e698b12e2172a87c7fd786f132ddb9cda120eeac1fb1d38a1a34c722",
+      "snapshot": {
+        "packages/vite/src/fixtures/shims.d.ts": "8a44f7f3fa1ef91a7d4226ff16fa8586ca342fbb59a43814d2f53da308a83a87"
+      },
+      "head": "6e407eb3f79b74fcfb2c505e6972034b9af87499",
+      "outcome": "updated",
+      "reason": "Skill now says the Vite plugin precompiles .vue/.svelte script blocks and must be listed before vue()/svelte(); vite internals and fixtures don't change other guidance",
+      "evidence": [
+        "Changed: packages/vite/src/fixtures/shims.d.ts at 6e407eb3f79b74fcfb2c505e6972034b9af87499"
+      ]
+    },
+    "source:packages/vite/src/fixtures/svelte/Card.svelte": {
+      "fingerprint": "c5569d5b1531e236e7e9bf3d970ee0d9ad6459bb104a94a949e610e54a841611",
+      "snapshot": {
+        "packages/vite/src/fixtures/svelte/Card.svelte": "797053d5a8f82e2ecc50dc606a53d2241a5e3c37f87d1595848c75933c4a5bd2"
+      },
+      "head": "6e407eb3f79b74fcfb2c505e6972034b9af87499",
+      "outcome": "updated",
+      "reason": "Skill now says the Vite plugin precompiles .vue/.svelte script blocks and must be listed before vue()/svelte(); vite internals and fixtures don't change other guidance",
+      "evidence": [
+        "Changed: packages/vite/src/fixtures/svelte/Card.svelte at 6e407eb3f79b74fcfb2c505e6972034b9af87499"
+      ]
+    },
+    "source:packages/vite/src/fixtures/svelte/app.ts": {
+      "fingerprint": "8cab5520bcd2d32b50a9a321f7952f3cf6de86b2f36ad0d997e2024ebdf66566",
+      "snapshot": {
+        "packages/vite/src/fixtures/svelte/app.ts": "2ea9fddcfaeef5be529c73cc199f7a2c61c4e0e1dd3b1c7035b5212d1ddcdc63"
+      },
+      "head": "6e407eb3f79b74fcfb2c505e6972034b9af87499",
+      "outcome": "updated",
+      "reason": "Skill now says the Vite plugin precompiles .vue/.svelte script blocks and must be listed before vue()/svelte(); vite internals and fixtures don't change other guidance",
+      "evidence": [
+        "Changed: packages/vite/src/fixtures/svelte/app.ts at 6e407eb3f79b74fcfb2c505e6972034b9af87499"
+      ]
+    },
+    "source:packages/vite/src/fixtures/vue/Card.vue": {
+      "fingerprint": "f670464a9d42b2e1c88a261fedd50e4f79244f272aafdbee0328faae1f16fb68",
+      "snapshot": {
+        "packages/vite/src/fixtures/vue/Card.vue": "25ab615b13d2d28923ae3656ce2ad8e0650fccafcf8eb570f927c2b10b4df984"
+      },
+      "head": "6e407eb3f79b74fcfb2c505e6972034b9af87499",
+      "outcome": "updated",
+      "reason": "Skill now says the Vite plugin precompiles .vue/.svelte script blocks and must be listed before vue()/svelte(); vite internals and fixtures don't change other guidance",
+      "evidence": [
+        "Changed: packages/vite/src/fixtures/vue/Card.vue at 6e407eb3f79b74fcfb2c505e6972034b9af87499"
+      ]
+    },
+    "source:packages/vite/src/fixtures/vue/Imported.vue": {
+      "fingerprint": "719ab795cbe0eb827376c9ab5a5403acfa74b878979906787c92352218b1849d",
+      "snapshot": {
+        "packages/vite/src/fixtures/vue/Imported.vue": "bf4fce0bbf832a5855e524c446e2961a1b559a1efd141ef69fe6c48f869a2349"
+      },
+      "head": "6e407eb3f79b74fcfb2c505e6972034b9af87499",
+      "outcome": "updated",
+      "reason": "Skill now says the Vite plugin precompiles .vue/.svelte script blocks and must be listed before vue()/svelte(); vite internals and fixtures don't change other guidance",
+      "evidence": [
+        "Changed: packages/vite/src/fixtures/vue/Imported.vue at 6e407eb3f79b74fcfb2c505e6972034b9af87499"
+      ]
+    },
+    "source:packages/vite/src/fixtures/vue/app.ts": {
+      "fingerprint": "ca98d9ade20aebb6fb13250e98a6682e6e1ee08a0b31e0fd18ea8b37ecf994a8",
+      "snapshot": {
+        "packages/vite/src/fixtures/vue/app.ts": "455e938fb777bfa2c26a20e22297f4d3b04a5a1163e92f241d982cc013d7cb9a"
+      },
+      "head": "6e407eb3f79b74fcfb2c505e6972034b9af87499",
+      "outcome": "updated",
+      "reason": "Skill now says the Vite plugin precompiles .vue/.svelte script blocks and must be listed before vue()/svelte(); vite internals and fixtures don't change other guidance",
+      "evidence": [
+        "Changed: packages/vite/src/fixtures/vue/app.ts at 6e407eb3f79b74fcfb2c505e6972034b9af87499"
+      ]
+    },
+    "source:packages/vite/src/fixtures/vue/imported.ts": {
+      "fingerprint": "0ce0a29fc08aaa5efda256796a3fad3a48fcfcc9c8ba52c9cd0d1c6bfab8a4c3",
+      "snapshot": {
+        "packages/vite/src/fixtures/vue/imported.ts": "147b420e16e02d4746ba781bdce068e42b85b4526984b0db5466b283c915cc4e"
+      },
+      "head": "6e407eb3f79b74fcfb2c505e6972034b9af87499",
+      "outcome": "updated",
+      "reason": "Skill now says the Vite plugin precompiles .vue/.svelte script blocks and must be listed before vue()/svelte(); vite internals and fixtures don't change other guidance",
+      "evidence": [
+        "Changed: packages/vite/src/fixtures/vue/imported.ts at 6e407eb3f79b74fcfb2c505e6972034b9af87499"
+      ]
+    },
+    "source:packages/vite/src/sfc.ts": {
+      "fingerprint": "2b27da3255171b0b5470fe1f26fd55117bb0aa632347646c5e4820a2ca02dcd3",
+      "snapshot": {
+        "packages/vite/src/sfc.ts": "3b76d982c384d37a594ecc9d75a084fc1045fd2ea439b289135ca415ec8118be"
+      },
+      "head": "6e407eb3f79b74fcfb2c505e6972034b9af87499",
+      "outcome": "updated",
+      "reason": "Skill now says the Vite plugin precompiles .vue/.svelte script blocks and must be listed before vue()/svelte(); vite internals and fixtures don't change other guidance",
+      "evidence": [
+        "Changed: packages/vite/src/sfc.ts at 6e407eb3f79b74fcfb2c505e6972034b9af87499"
       ]
     }
   }

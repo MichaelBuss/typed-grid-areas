@@ -16,6 +16,13 @@ export const CSS_MODULE_PREFIX = "virtual:typed-grid-areas/";
 const CORE = "typed-grid-areas";
 const HELPER = "__typedGridAreasPrecompiled";
 
+export type PrecompileOptions = {
+  /** The script's language, when `id` doesn't say (a block of a single-file component). */
+  lang?: "js" | "jsx" | "ts" | "tsx";
+  /** Distinguishes the helper import where one file has several scripts. */
+  helper?: string;
+};
+
 export type Problem = {
   /** 1-based. */
   line: number;
@@ -140,11 +147,16 @@ function importWithout(code: string, declaration: AstNode, removed: ReadonlySet<
  * Precompiles `code`, the module `id`. Returns `undefined` when the module
  * calls no `defineLayout` from the core.
  */
-export function precompile(code: string, id: string): Precompiled | undefined {
+export function precompile(
+  code: string,
+  id: string,
+  options: PrecompileOptions = {},
+): Precompiled | undefined {
+  const helper = `${HELPER}${options.helper ?? ""}`;
   if (!code.includes("defineLayout")) {
     return undefined;
   }
-  const program: unknown = parseAst(code, { lang: lang(id) }, id);
+  const program: unknown = parseAst(code, { lang: options.lang ?? lang(id) }, id);
   if (!isNode(program)) {
     return undefined;
   }
@@ -194,7 +206,7 @@ export function precompile(code: string, id: string): Precompiled | undefined {
     output.overwrite(
       node.start,
       node.end,
-      `${HELPER}(${JSON.stringify(definition)}, ${JSON.stringify(css)})`,
+      `${helper}(${JSON.stringify(definition)}, ${JSON.stringify(css)})`,
     );
     replaced++;
   }
@@ -216,7 +228,7 @@ export function precompile(code: string, id: string): Precompiled | undefined {
     }
   }
   output.prepend(
-    `import { precompiledDefinition as ${HELPER} } from "typed-grid-areas/adapter";\n` +
+    `import { precompiledDefinition as ${helper} } from "typed-grid-areas/adapter";\n` +
       [...stylesheets.keys()].map(key => `import "${CSS_MODULE_PREFIX}${key}.css";\n`).join(""),
   );
 
