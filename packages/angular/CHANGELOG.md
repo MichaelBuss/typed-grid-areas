@@ -1,5 +1,13 @@
 # @typed-grid-areas/angular
 
+## 0.1.6
+
+### Patch Changes
+
+- [#106](https://github.com/MichaelBuss/typed-grid-areas/pull/106) [`e560939`](https://github.com/MichaelBuss/typed-grid-areas/commit/e560939ccfbe45f2e72236307f78bf5b7f1aa0c0) Thanks [@MichaelBuss](https://github.com/MichaelBuss)! - The bundled README and `REFERENCE.md` document `mirror`, which swaps a layout's left and right under a selector you choose.
+- Updated dependencies [[`e560939`](https://github.com/MichaelBuss/typed-grid-areas/commit/e560939ccfbe45f2e72236307f78bf5b7f1aa0c0)]:
+  - typed-grid-areas@0.7.0
+
 ## 0.1.5
 
 ### Patch Changes

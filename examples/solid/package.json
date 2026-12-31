@@ -9,9 +9,9 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@typed-grid-areas/solid": "^0.1.6",
+    "@typed-grid-areas/solid": "^0.1.7",
     "solid-js": "^1.9.17",
-    "typed-grid-areas": "^0.6.1"
+    "typed-grid-areas": "^0.7.0"
   },
   "devDependencies": {
     "typescript": "~6.0.3",
