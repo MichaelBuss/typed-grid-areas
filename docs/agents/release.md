@@ -15,7 +15,8 @@ Releases run through [Changesets](https://github.com/changesets/changesets). The
 1. PRs land on `main`, each carrying zero or more `.changeset/*.md` files.
 2. On any push to `main` with pending changesets, `.github/workflows/publish.yml` (via `changesets/action`) opens or updates the Version Packages PR: bump kinds summed per package, every `package.json`, `package-lock.json` and each package's `CHANGELOG.md` written.
 3. Merging that PR is the release: the workflow runs `scripts/release.ts`, which builds every workspace and publishes each public one whose version npm doesn't have yet, core first, with trusted publishing (OIDC, `--provenance`), then tags it and creates its GitHub Release. A version npm already has is skipped, and tags and releases are only created when missing, so re-runs and other merges to `main` stay green. A workspace that declares `publishConfig.directory` is published from that build folder.
-4. If npm publishing isn't set up yet for a package, the publish fails **instructively**: exact setup steps, naming each package that needs them, appear in the workflow summary and as a comment on the merged PR. Do them and re-run the workflow.
+4. After a release, the `npm-live` job waits (up to about 6 minutes) until npm shows each released version (`scripts/wait-for-npm.ts`), then the example apps install from npm. Without it, a fresh version npm has not shown yet fails them.
+5. If npm publishing isn't set up yet for a package, the publish fails **instructively**: exact setup steps, naming each package that needs them, appear in the workflow summary and as a comment on the merged PR. Do them and re-run the workflow.
 
 `node scripts/release.ts --dry-run` prints what would be published, from which folder and with which tag, and fails the same way for packages that need setup; it only reads from npm.
 
