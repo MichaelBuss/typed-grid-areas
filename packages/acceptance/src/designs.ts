@@ -62,10 +62,11 @@ export const preferenceContentGrid = defineLayout({
 /**
  * ID card: on narrow cards the logo, badge and identity sit in the photo's
  * corners; from `@md` (448px) the photo is a column of its own and only the
- * badge stays on it.
+ * badge stays on it. Inside `[data-photo="end"]`, the card is mirrored.
  */
 export const idCardGrid = defineLayout({
   areas: ["photo", "identity", "details", "logo?", "qr?", "badge?"],
+  mirror: '[data-photo="end"] &',
   layouts: [
     {
       template: `

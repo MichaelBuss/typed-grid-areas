@@ -151,6 +151,21 @@ defineLayout({
 });
 ```
 
+### `Type '"[data-flip]"' is not assignable to type '`${string}&${string}`'` on `mirror`
+
+The `mirror` selector has no `&` for the grid, so it would never match. Add it where the grid goes: `"[data-flip] &"` for an ancestor, `"&[data-flip]"` for the grid itself.
+
+```ts
+import { defineLayout } from "typed-grid-areas";
+
+defineLayout({
+  areas: ["sidebar", "stage"],
+  // @ts-expect-error -- no "&" for the grid
+  mirror: "[data-flip]",
+  layouts: [{ template: "sidebar stage" }],
+});
+```
+
 ### `Type '"iconn"' is not assignable to type '"icon" | …'` on `when` or `unless`
 
 A condition names an area that isn't in `areas`. Name areas without their `?`.
@@ -208,6 +223,7 @@ Logged with `console.warn` in development only (`process.env.NODE_ENV === "devel
 - **`Layout 0: Breakpoint "@[50%]" isn't supported. …`** and **`Breakpoints mix units: "@[20ch]" (ch), "@sm" (rem). …`**: the breakpoint type errors above, for keys that aren't literals. The second is logged once per definition and names every key with its unit.
 - **`Size query "short": Bad value "500pz" for "max-height".`** (or an unknown feature, or malformed text) The browser would ignore the query, so its arrangement never applies. Fix the text.
 - **`Layout 0: unknown size query "short". Declare it in 'sizeQueries'.`** The type error above, for definitions the types couldn't check.
+- **`mirror "[data-flip]" has no "&" for the grid, so it never matches.`** The `mirror` type error above, for a selector that isn't a literal.
 - **`Layout 2 has the same condition as Layout 1 (unless: cardTag). Layout 2 will override Layout 1 since it appears later.`** Two layouts have the same `when` and `unless`; the earlier one never applies. Merge them, or delete the earlier one.
 
 ### From a grid, after it renders

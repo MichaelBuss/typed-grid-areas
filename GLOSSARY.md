@@ -62,6 +62,10 @@ _Avoid_: Media query, responsive variant
 A rule on the grid's height or aspect ratio at which a layout switches to a different arrangement, measured against the space the grid itself is given. It applies after the layout's breakpoints: when several match, the one written last wins.
 _Avoid_: Breakpoint (that one is width only), media query, ratio breakpoint
 
+**Mirror**:
+A selector on a definition (`&` is the grid). While the grid matches it, every arrangement is drawn with its columns reversed and `justify` start and end swapped.
+_Avoid_: Flip, RTL (right-to-left text is the browser's own mirroring, not this)
+
 **Adapter**:
 What renders grids in one UI framework, turning a definition into that framework's components. Every adapter offers the same concepts (slots, nested grids, hidden areas); how it spells them follows its framework.
 _Avoid_: Renderer, binding, integration

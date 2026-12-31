@@ -5,6 +5,7 @@ sources:
   - src/engine/derive.ts
   - src/engine/cells.ts
   - src/engine/rules.ts
+  - src/engine/mirror.ts
   - src/validateGridConfig.ts
   - src/sizeQueryProblem.ts
   - src/adapter/slotCheck.ts
@@ -192,6 +193,24 @@ defineLayout({
 - **Order.** A matching size query beats every breakpoint of its layout. When several match, the one written last in the layout wins.
 - **A definite height is required.** The grid's wrapper becomes a `size` container, which gets no height from its content. Its parent must have a height (`h-dvh`, a `1fr` track, a stretched flex child). Otherwise it is zero tall, and development warns.
 - Each arrangement is complete, like a breakpoint's. Derived layouts get it too. An override needs its own `sizeQueries`.
+
+## Mirroring
+
+Use `mirror` when the design swaps left and right because of something outside the grid (an attribute on `<html>`, a class on a parent). Don't flip `direction` on the grid for it.
+
+```ts
+import { defineLayout } from "typed-grid-areas";
+
+defineLayout({
+  areas: ["sidebar", "stage"],
+  mirror: '[data-controls="right"] &',
+  layouts: [{ template: "sidebar stage", columns: "16rem minmax(0, 1fr)" }],
+});
+```
+
+- **`&` is the grid**, and is required. While the grid matches the selector, every arrangement (breakpoints, size queries and derived layouts too) has its rows and column tracks reversed, and `justify` start and end swap.
+- **Draw the layout once**, for the unmirrored side. Never write the mirrored template as an override.
+- **Right-to-left pages need no mirror**: the browser already mirrors grid columns there.
 
 ## Layers
 

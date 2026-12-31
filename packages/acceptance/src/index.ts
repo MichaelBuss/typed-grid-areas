@@ -238,7 +238,8 @@ export const idCardImages = {
 
 /**
  * The ID card's checks. `mount` renders `idCardGrid`, as the React adapter's
- * acceptance spec does:
+ * acceptance spec does. The mirrored checks set `data-photo="end"` on the
+ * element `mount` resolves to.
  *
  * - `photo`: your own `<img src={idCardImages.photo} alt="">` as the slot,
  *   styled `width: 100%; height: 100%; object-fit: cover`.
@@ -330,6 +331,50 @@ export function describeIdCard(mount: MountDesign<IdCardOptional>): void {
           expect(bottom(qr)).toBe(bottom(photo));
         } else {
           expect(right(details)).toBe(WIDE);
+        }
+      });
+
+      it("puts the logo and qr on the left of a narrow card mirrored by [data-photo=end]", async () => {
+        const root = await mount(present, NARROW);
+        root.setAttribute("data-photo", "end");
+        const card = measureDesign(root);
+        const rect = (area: string) => card.rect(card.slot(area));
+        const photo = rect("photo");
+
+        if (has("logo")) {
+          expect(right(rect("logo"))).toBe(right(photo));
+        }
+        if (has("badge")) {
+          expect(rect("badge").x).toBe(photo.x);
+        }
+        const details = rect("details");
+        if (has("qr")) {
+          const qr = rect("qr");
+          expect(qr.x).toBe(0);
+          expect(details.x).toBe(right(qr));
+        } else {
+          expect(details).toMatchObject({ x: 0, width: NARROW });
+        }
+      });
+
+      it("puts the photo column on the right of a wide card mirrored by [data-photo=end]", async () => {
+        const root = await mount(present, WIDE);
+        root.setAttribute("data-photo", "end");
+        const card = measureDesign(root);
+        const rect = (area: string) => card.rect(card.slot(area));
+        const photo = rect("photo");
+        const identity = rect("identity");
+
+        expect(right(photo)).toBe(WIDE);
+        expect(right(identity)).toBe(photo.x);
+        if (has("badge")) {
+          expect(rect("badge").x).toBe(photo.x);
+        }
+        if (has("logo")) {
+          expect(rect("logo").x).toBe(0);
+          expect(identity.x).toBe(right(rect("logo")));
+        } else {
+          expect(identity.x).toBe(0);
         }
       });
     });
