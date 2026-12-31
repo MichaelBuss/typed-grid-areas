@@ -3,9 +3,9 @@
   "baseline": "5c28744021dd9d569588d59c256162bbf08d0457",
   "items": {
     "skill:packages/core/skills/typed-grid-areas/SKILL.md": {
-      "fingerprint": "5b9dadac0f4dc1007ecc32ffd46215779c27fd50b777ce7729c089a6e85aaf6b",
+      "fingerprint": "93c2ba9fc1ab86b8c177fad43c7e9147dcff8cfb05ce998d774aa2acaac3e217",
       "snapshot": {
-        "REFERENCE.md": "61fc1a57c23813c0288b8ee2d0123bdbf07993e640b503eae4c6aeda60f9e136",
+        "REFERENCE.md": "3f0aca46a35e83a2b4940c5a2c0c60b776841ff2099de06ba21396f5a0875941",
         "packages/core/skills/typed-grid-areas/SKILL.md": "7590002393a2a13bfcb0c88344e71fec89e2b7215f97496aa5de807821f1c193",
         "packages/core/skills/typed-grid-areas/references/errors.md": "37115dbbeb387b36cb69393059198b45963f8bab4c1598e3e3e70eda5bf88d34",
         "packages/core/skills/typed-grid-areas/references/examples.md": "ba314316b8b9521630d7dce6e79225097eff49fdac93ea36299476e53369a733",
@@ -17,17 +17,17 @@
         "packages/core/src/sizeQueryProblem.ts": "475d640b4105b552665c8b915411451e49d954ec9940711a79e59bb98c211609",
         "packages/core/src/validateGridConfig.ts": "106d5c27bf9a9b49a1424907d517cbcec3ee9d1417fafdcd2179af3bfdab5404"
       },
-      "head": "42baaa04967d59639d3924e687f9ae45a804d3fb",
+      "head": "10374150408ac264c1fff7d34961e417742b49e7",
       "outcome": "no-change",
-      "reason": "REFERENCE.md only gained short per-adapter notes pointing to the Vite plugin section; the skill's guidance still holds.",
+      "reason": "Only the SSR stylesheet note in REFERENCE.md changed; the skill makes no claim about linking the stylesheet. New example apps and .gitignore lines do not affect it.",
       "evidence": [
-        "Changed: REFERENCE.md at 42baaa04967d59639d3924e687f9ae45a804d3fb"
+        "Changed: REFERENCE.md at 10374150408ac264c1fff7d34961e417742b49e7"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "d81a85bbfe45366c10a28380dfdb884be0804b85069227daf37699a5b296ebff",
+      "fingerprint": "69f8c3b0f0e2b470f6ab03a3203b5c90bba77ab5ea0137866a0dc4a84d1f3454",
       "snapshot": {
-        "REFERENCE.md": "61fc1a57c23813c0288b8ee2d0123bdbf07993e640b503eae4c6aeda60f9e136",
+        "REFERENCE.md": "3f0aca46a35e83a2b4940c5a2c0c60b776841ff2099de06ba21396f5a0875941",
         "_artifacts/domain_map.yaml": "b860380083d88b4e652a56702d349bc68a9f96981c35aedb99c1ed765b64e660",
         "_artifacts/skill_spec.md": "41ff0c605a25d062ccc4020db2b618227934dca83f636683690c6223c2b1647d",
         "_artifacts/skill_tree.yaml": "89481ff89d779d732839e94451980d187fc23a75bb388c065faaf213df514acc",
@@ -42,11 +42,11 @@
         "packages/core/src/sizeQueryProblem.ts": "475d640b4105b552665c8b915411451e49d954ec9940711a79e59bb98c211609",
         "packages/core/src/validateGridConfig.ts": "106d5c27bf9a9b49a1424907d517cbcec3ee9d1417fafdcd2179af3bfdab5404"
       },
-      "head": "42baaa04967d59639d3924e687f9ae45a804d3fb",
+      "head": "10374150408ac264c1fff7d34961e417742b49e7",
       "outcome": "no-change",
-      "reason": "REFERENCE.md only gained short per-adapter notes pointing to the Vite plugin section; the skill's guidance still holds.",
+      "reason": "Only the SSR stylesheet note in REFERENCE.md changed; the skill makes no claim about linking the stylesheet. New example apps and .gitignore lines do not affect it.",
       "evidence": [
-        "Changed: REFERENCE.md at 42baaa04967d59639d3924e687f9ae45a804d3fb"
+        "Changed: REFERENCE.md at 10374150408ac264c1fff7d34961e417742b49e7"
       ]
     },
     "source:skills/typed-grid-areas/SKILL.md": {
@@ -482,15 +482,15 @@
       ]
     },
     "source:.gitignore": {
-      "fingerprint": "a9565f32262874979683a800756881bea04157f6d951b84ce9b270e4d05f0f96",
+      "fingerprint": "39144a2c2c906c7cc07260c856f41ade48a2730a34f2bc9330142708c7323a07",
       "snapshot": {
-        ".gitignore": "2491880e9b68de035d147ec9e1103ffec2ca973b805809af6d87e195bfa76972"
+        ".gitignore": "c50899e7b1c8b7cbb6c7cbb975e9d5976ec1cbb063bf7f9887aaf760d2354ce2"
       },
-      "head": "982ed161ee93b7641de448341d66b0ab09e01ffc",
+      "head": "10374150408ac264c1fff7d34961e417742b49e7",
       "outcome": "no-change",
-      "reason": "Only ignores the README, REFERENCE and LICENSE copies made at pack time. The skill and what ships are unaffected.",
+      "reason": "Only the SSR stylesheet note in REFERENCE.md changed; the skill makes no claim about linking the stylesheet. New example apps and .gitignore lines do not affect it.",
       "evidence": [
-        "Changed: .gitignore at 982ed161ee93b7641de448341d66b0ab09e01ffc"
+        "Changed: .gitignore at 10374150408ac264c1fff7d34961e417742b49e7"
       ]
     },
     "source:packages/angular/src/gridStyles.ts": {

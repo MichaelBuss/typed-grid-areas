@@ -1,0 +1,20 @@
+{
+  "name": "typed-grid-areas-example-solid-start",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "check": "npm run build && node ../../scripts/ssr-stylesheet-link.ts .output/public/index.html .output/public"
+  },
+  "dependencies": {
+    "@typed-grid-areas/solid": "^0.1.7",
+    "@typed-grid-areas/vite": "^0.2.1",
+    "typed-grid-areas": "^0.7.0",
+    "solid-js": "^1.9.17",
+    "@solidjs/start": "^2",
+    "@solidjs/router": "^1.0.3",
+    "nitro": "^3.0.260610-beta",
+    "vite": "^8.3.5",
+    "vite-plugin-solid": "^2.11.14"
+  }
+}

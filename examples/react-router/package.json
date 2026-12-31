@@ -1,0 +1,21 @@
+{
+  "name": "typed-grid-areas-example-react-router",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "react-router build",
+    "check": "npm run build && node ../../scripts/ssr-stylesheet-link.ts build/client/index.html build/client"
+  },
+  "dependencies": {
+    "@typed-grid-areas/react": "^0.1.7",
+    "@typed-grid-areas/vite": "^0.2.1",
+    "typed-grid-areas": "^0.7.0",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "react-router": "^7",
+    "@react-router/dev": "^7",
+    "@react-router/node": "^7",
+    "vite": "^8.3.5",
+    "isbot": "^5"
+  }
+}

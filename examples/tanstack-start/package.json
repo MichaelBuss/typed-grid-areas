@@ -1,0 +1,20 @@
+{
+  "name": "typed-grid-areas-example-tanstack-start",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "check": "npm run build && node ../../scripts/ssr-stylesheet-link.ts dist/client/index.html dist/client"
+  },
+  "dependencies": {
+    "@typed-grid-areas/react": "^0.1.7",
+    "@typed-grid-areas/vite": "^0.2.1",
+    "typed-grid-areas": "^0.7.0",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "@tanstack/react-router": "^1",
+    "@tanstack/react-start": "^1",
+    "@vitejs/plugin-react": "^5",
+    "vite": "^8.3.5"
+  }
+}

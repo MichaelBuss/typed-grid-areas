@@ -36,12 +36,15 @@ const sources = (adapter: string) =>
     readFileSync(join(examplesDir, adapter, file), "utf8"),
   );
 
+/** Meta-framework apps: they check the server-rendered page links the grid stylesheet (#48). */
+const ssrApps = ["nuxt", "react-router", "solid-start", "sveltekit", "tanstack-start"];
+
 describe("the example apps", () => {
   it("are one per stable adapter, and the Try it page links to each", () => {
     const folders = readdirSync(examplesDir, { withFileTypes: true })
       .filter(entry => entry.isDirectory())
       .map(entry => entry.name);
-    expect(folders.sort()).toEqual([...stable].sort());
+    expect(folders.sort()).toEqual([...stable, ...ssrApps].sort());
   });
 
   it("are not npm workspaces", () => {
@@ -121,12 +124,18 @@ describe("the examples workflow", () => {
   });
 
   it("installs, type-checks and builds every example, each in its own folder", () => {
-    expect(jobs).toHaveLength(1);
-    const [job] = jobs;
+    const job = examplesWorkflow.jobs.example;
     expect(job!.strategy?.matrix?.example).toEqual(stable);
     expect(job!.defaults?.run?.["working-directory"]).toBe("examples/${{ matrix.example }}");
     const runs = (job!.steps ?? []).flatMap(step => (step.run ? [step.run] : []));
     expect(runs).toEqual(["npm install", "npm run typecheck", "npm run build"]);
+  });
+
+  it("builds each meta-framework app and checks its page links the grid stylesheet", () => {
+    const job = examplesWorkflow.jobs["ssr-stylesheet"];
+    expect(job!.strategy?.matrix?.example).toEqual(ssrApps);
+    const runs = (job!.steps ?? []).flatMap(step => (step.run ? [step.run] : []));
+    expect(runs).toEqual(["npm install", "npm run check"]);
   });
 
   it("skips the Version Packages PR, whose ranges name versions npm doesn't have until it merges", () => {
