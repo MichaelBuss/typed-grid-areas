@@ -133,13 +133,18 @@ describe("the examples workflow", () => {
     expect(jobs[0]!.if).toBe("github.head_ref != 'changeset-release/main'");
   });
 
-  it("runs after each release, against what was just published", () => {
+  it("runs after each release, once npm shows what was just published", () => {
     const release = workflow("publish.yml");
     const callers = Object.values(release.jobs).filter(
       job => job.uses === "./.github/workflows/examples.yml",
     );
     expect(callers).toHaveLength(1);
-    expect([callers[0]!.needs].flat()).toEqual(["release"]);
+    // The examples install from npm, which can show a new version minutes late:
+    // they need the release, and the job that waits for npm to show it.
+    expect([callers[0]!.needs].flat().sort()).toEqual(["npm-live", "release"]);
+    const wait = release.jobs["npm-live"];
+    expect(wait?.needs).toBe("release");
+    expect(wait?.steps?.map(step => step.run)).toContain("node scripts/wait-for-npm.ts");
     expect(callers[0]!.if).toBe("needs.release.outputs.released == 'true'");
   });
 });
