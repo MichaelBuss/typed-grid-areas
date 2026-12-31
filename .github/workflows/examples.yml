@@ -8,6 +8,7 @@ on:
   pull_request:
     paths:
       - "examples/**"
+      - "scripts/ssr-stylesheet-link.ts"
       - ".github/workflows/examples.yml"
   workflow_call:
   workflow_dispatch:
@@ -36,3 +37,23 @@ jobs:
       - run: npm install
       - run: npm run typecheck
       - run: npm run build
+
+  # Meta-frameworks that server-render: the built page must link the
+  # stylesheet that holds a precompiled definition's CSS (#48).
+  ssr-stylesheet:
+    if: github.head_ref != 'changeset-release/main'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        example: [nuxt, react-router, solid-start, sveltekit, tanstack-start]
+    defaults:
+      run:
+        working-directory: examples/${{ matrix.example }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install
+      - run: npm run check
