@@ -1,5 +1,11 @@
 # typed-grid-areas
 
+## 0.6.1
+
+### Patch Changes
+
+- [#102](https://github.com/MichaelBuss/typed-grid-areas/pull/102) [`d5cf6f5`](https://github.com/MichaelBuss/typed-grid-areas/commit/d5cf6f59d19968e53344f5d1d09a429369cfb77e) Thanks [@MichaelBuss](https://github.com/MichaelBuss)! - Agent skill: note that the Vite plugin precompiles `.vue` and `.svelte` scripts, and that it goes before `vue()` or `svelte()`.
+
 ## 0.6.0
 
 ### Minor Changes

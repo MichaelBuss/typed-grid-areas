@@ -1,5 +1,16 @@
 # @typed-grid-areas/vite
 
+## 0.2.0
+
+### Minor Changes
+
+- [#102](https://github.com/MichaelBuss/typed-grid-areas/pull/102) [`d5cf6f5`](https://github.com/MichaelBuss/typed-grid-areas/commit/d5cf6f59d19968e53344f5d1d09a429369cfb77e) Thanks [@MichaelBuss](https://github.com/MichaelBuss)! - Precompile `defineLayout` calls inside the `<script>` blocks of `.vue` and `.svelte` files. List `typedGridAreas()` before `vue()` or `svelte()`.
+
+### Patch Changes
+
+- Updated dependencies [[`d5cf6f5`](https://github.com/MichaelBuss/typed-grid-areas/commit/d5cf6f59d19968e53344f5d1d09a429369cfb77e)]:
+  - typed-grid-areas@0.6.1
+
 ## 0.1.0
 
 ### Minor Changes

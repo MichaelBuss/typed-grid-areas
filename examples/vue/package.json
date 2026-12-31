@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "@typed-grid-areas/vue": "^0.1.6",
-    "typed-grid-areas": "^0.6.0",
+    "typed-grid-areas": "^0.6.1",
     "vue": "^3.5.44"
   },
   "devDependencies": {
