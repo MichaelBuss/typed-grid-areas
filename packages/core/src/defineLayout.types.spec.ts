@@ -406,4 +406,16 @@ describe("size query type checks", () => {
       layouts,
     });
   });
+
+  it("checks that a mirror selector names the grid with &", () => {
+    const layouts = [{ template: "icon information" }];
+
+    defineLayout({ areas, mirror: '[data-controls="right"] &', layouts });
+    defineLayout({
+      areas,
+      // @ts-expect-error -- no "&" for the grid
+      mirror: '[data-controls="right"]',
+      layouts,
+    });
+  });
 });

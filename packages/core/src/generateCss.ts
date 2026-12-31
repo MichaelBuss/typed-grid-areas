@@ -2,6 +2,7 @@ import { registerCssGenerator } from "./adapter/precompiled.ts";
 import { gridId } from "./engine/gridId.ts";
 import { ContainerRange, HideRule, toHideRules } from "./engine/hiding.ts";
 import { parseCell } from "./engine/cells.ts";
+import { mirrorArrangement } from "./engine/mirror.ts";
 import { Placement, placeAreas } from "./engine/placement.ts";
 import { Arrangement, Condition, Rule, toRules } from "./engine/rules.ts";
 import { sizeContainerName } from "./markup.ts";
@@ -46,12 +47,14 @@ function canHoldTogether(a: Condition, b: Condition): boolean {
 }
 
 /**
- * Selects the grid container while a condition holds. Wrapped in `:where()`
- * so every generated rule has zero specificity, and source order alone
- * decides which matching rule wins.
+ * Selects the grid container while a condition holds, and while it matches
+ * `mirror` when given (`&` stands for the grid). Wrapped in `:where()` so
+ * every generated rule has zero specificity, and source order alone decides
+ * which matching rule wins.
  */
-function conditionSelector(scope: string, condition: Condition): string {
-  return `:where(${scope}${conditionCompound(condition)})`;
+function conditionSelector(scope: string, condition: Condition, mirror?: string): string {
+  const grid = `${scope}${conditionCompound(condition)}`;
+  return `:where(${mirror === undefined ? grid : mirror.replaceAll("&", grid)})`;
 }
 
 /**
@@ -184,7 +187,7 @@ function placementsOf(rule: Rule): Map<string, Placement> {
  */
 function ruleToCss(scope: Scope, rule: Rule, earlier: ReadonlyArray<Rule>): string {
   const { cells } = rule.arrangement;
-  const container = conditionSelector(scope.grid, rule.condition);
+  const container = conditionSelector(scope.grid, rule.condition, rule.mirror);
 
   const lines = [
     `${container} { ${[
@@ -247,13 +250,27 @@ export function generateCss<TAreaName extends string>(config: GridConfig<TAreaNa
     containerName: sizeContainerName(id),
   };
   const rules = toRules(config);
+  // Mirrored rules come after every other rule, in the same order, so the
+  // mirror of the rule that would apply is the one that applies (ADR 0010).
+  const { mirror } = config;
+  const emitted =
+    mirror === undefined
+      ? rules
+      : [
+          ...rules,
+          ...rules.map(rule => ({
+            ...rule,
+            mirror,
+            arrangement: mirrorArrangement(rule.arrangement),
+          })),
+        ];
   const css = [
     placementCss(scope, config.areas),
-    ...rules.map((rule, index) =>
+    ...emitted.map((rule, index) =>
       ruleToCss(
         scope,
         rule,
-        rules.slice(0, index).filter(other => canHoldTogether(other.condition, rule.condition)),
+        emitted.slice(0, index).filter(other => canHoldTogether(other.condition, rule.condition)),
       ),
     ),
     ...toHideRules(config.areas, rules).map(hideRule => hideRuleToCss(scope, hideRule)),

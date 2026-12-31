@@ -11,6 +11,7 @@ import {
   BreakpointLayoutConfig,
   LayoutConfig,
   LayoutDefinition,
+  MirrorSelector,
 } from "./types.ts";
 import { validateGridConfig } from "./validateGridConfig.ts";
 
@@ -166,6 +167,14 @@ export function defineLayout<
    * from its parent.
    */
   sizeQueries?: TQueries & SizeQueriesCheck<TQueries>;
+  /**
+   * A selector in which `&` stands for the grid, such as
+   * `'[data-controls="right"] &'`. While the grid matches it, every
+   * arrangement is drawn mirrored: each row and the column tracks reversed,
+   * and `justify` start and end swapped. Right-to-left pages need no mirror:
+   * the browser already mirrors grids there.
+   */
+  mirror?: MirrorSelector;
 }): LayoutDefinition<AreaName<TAreas[number]>> {
   type TAreaName = AreaName<TAreas[number]>;
 
@@ -175,6 +184,7 @@ export function defineLayout<
       .filter(area => area.endsWith("?"))
       .map(area => area.slice(0, -1) as TAreaName),
     sizeQueries: definition.sizeQueries,
+    mirror: definition.mirror,
     layouts: definition.layouts.map(layout => toLayout<TAreaName>(layout)),
   };
 

@@ -47,6 +47,11 @@ export type Rule = {
    * container matches this container query.
    */
   query?: string;
+  /**
+   * Present for a mirrored arrangement, which only applies while the grid
+   * matches this selector (`&` stands for the grid).
+   */
+  mirror?: string;
   arrangement: Arrangement;
 };
 

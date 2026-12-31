@@ -1,4 +1,11 @@
 /**
+ * A selector in which `&` stands for the grid, such as
+ * `'[data-controls="right"] &'`: while the grid matches it, the grid is drawn
+ * mirrored.
+ */
+export type MirrorSelector = `${string}&${string}`;
+
+/**
  * Tailwind CSS default container query breakpoints with @ prefix.
  *
  * These are the standard values used by @sm, @md, @lg, etc. in Tailwind container queries.
@@ -178,6 +185,12 @@ export type GridConfig<TAreaName extends string> = {
   optionalAreas?: ReadonlyArray<TAreaName>;
   /** The size queries layouts refer to: each name's container query text. */
   sizeQueries?: Readonly<Record<string, string>>;
+  /**
+   * A selector in which `&` stands for the grid. While the grid matches it,
+   * every arrangement is drawn mirrored: columns reversed, `justify` start
+   * and end swapped.
+   */
+  mirror?: string;
   /** Layout configurations */
   layouts: Array<LayoutConfig<TAreaName>>;
 };

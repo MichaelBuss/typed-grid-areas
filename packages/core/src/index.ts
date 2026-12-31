@@ -19,6 +19,7 @@ export {
   type GridLayout,
   type LayoutConfig,
   type LayoutDefinition,
+  type MirrorSelector,
   type SizeFeature,
   type SlotProps,
   type TrackSize,

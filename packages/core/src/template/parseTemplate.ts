@@ -19,6 +19,29 @@ export function parseTemplate(template: string): GridLayout<string> {
  * for trailing names).
  */
 export function parseTracks(trackList: string): Array<string> {
+  const tokens = trackTokens(trackList);
+  const tracks: Array<string> = [];
+  let lineNames: Array<string> = [];
+  for (const current of tokens) {
+    if (current.startsWith("[")) {
+      lineNames.push(current);
+      continue;
+    }
+    tracks.push([...lineNames, current].join(" "));
+    lineNames = [];
+  }
+  if (lineNames.length > 0) {
+    const last = tracks.pop();
+    tracks.push([...(last === undefined ? [] : [last]), ...lineNames].join(" "));
+  }
+  return tracks;
+}
+
+/**
+ * A track list's tokens: each track size and each line name (`[name]`).
+ * Whitespace inside parentheses or brackets doesn't split a token.
+ */
+export function trackTokens(trackList: string): Array<string> {
   const tokens: Array<string> = [];
   let depth = 0;
   let token = "";
@@ -40,20 +63,5 @@ export function parseTracks(trackList: string): Array<string> {
   if (token !== "") {
     tokens.push(token);
   }
-
-  const tracks: Array<string> = [];
-  let lineNames: Array<string> = [];
-  for (const current of tokens) {
-    if (current.startsWith("[")) {
-      lineNames.push(current);
-      continue;
-    }
-    tracks.push([...lineNames, current].join(" "));
-    lineNames = [];
-  }
-  if (lineNames.length > 0) {
-    const last = tracks.pop();
-    tracks.push([...(last === undefined ? [] : [last]), ...lineNames].join(" "));
-  }
-  return tracks;
+  return tokens;
 }
