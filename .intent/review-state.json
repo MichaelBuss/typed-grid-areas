@@ -3,9 +3,9 @@
   "baseline": "5c28744021dd9d569588d59c256162bbf08d0457",
   "items": {
     "skill:packages/core/skills/typed-grid-areas/SKILL.md": {
-      "fingerprint": "7bd711b3a09cf14e25a02aa753915905fb24f34b23b3375f0f18476d89091b4c",
+      "fingerprint": "5b9dadac0f4dc1007ecc32ffd46215779c27fd50b777ce7729c089a6e85aaf6b",
       "snapshot": {
-        "REFERENCE.md": "e57e471fa6fb7450f693c4d99de563d1fc40b8960a6a4aaa999d8ff1ca6d17f3",
+        "REFERENCE.md": "61fc1a57c23813c0288b8ee2d0123bdbf07993e640b503eae4c6aeda60f9e136",
         "packages/core/skills/typed-grid-areas/SKILL.md": "7590002393a2a13bfcb0c88344e71fec89e2b7215f97496aa5de807821f1c193",
         "packages/core/skills/typed-grid-areas/references/errors.md": "37115dbbeb387b36cb69393059198b45963f8bab4c1598e3e3e70eda5bf88d34",
         "packages/core/skills/typed-grid-areas/references/examples.md": "ba314316b8b9521630d7dce6e79225097eff49fdac93ea36299476e53369a733",
@@ -17,17 +17,17 @@
         "packages/core/src/sizeQueryProblem.ts": "475d640b4105b552665c8b915411451e49d954ec9940711a79e59bb98c211609",
         "packages/core/src/validateGridConfig.ts": "106d5c27bf9a9b49a1424907d517cbcec3ee9d1417fafdcd2179af3bfdab5404"
       },
-      "head": "78a71d806567bb876cace6c70024d461831c6ff7",
-      "outcome": "updated",
-      "reason": "errors.md covers the new Lit error and the inlineCss option; the rest of the skill (precompiled definitions, strict, SFC order) still holds",
+      "head": "42baaa04967d59639d3924e687f9ae45a804d3fb",
+      "outcome": "no-change",
+      "reason": "REFERENCE.md only gained short per-adapter notes pointing to the Vite plugin section; the skill's guidance still holds.",
       "evidence": [
-        "Changed: REFERENCE.md, packages/core/skills/typed-grid-areas/references/errors.md at 78a71d806567bb876cace6c70024d461831c6ff7"
+        "Changed: REFERENCE.md at 42baaa04967d59639d3924e687f9ae45a804d3fb"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "0c9ae84aca70d5c370beaffa72f484b372547cb9ef91ccc255ae129e39168e8b",
+      "fingerprint": "d81a85bbfe45366c10a28380dfdb884be0804b85069227daf37699a5b296ebff",
       "snapshot": {
-        "REFERENCE.md": "e57e471fa6fb7450f693c4d99de563d1fc40b8960a6a4aaa999d8ff1ca6d17f3",
+        "REFERENCE.md": "61fc1a57c23813c0288b8ee2d0123bdbf07993e640b503eae4c6aeda60f9e136",
         "_artifacts/domain_map.yaml": "b860380083d88b4e652a56702d349bc68a9f96981c35aedb99c1ed765b64e660",
         "_artifacts/skill_spec.md": "41ff0c605a25d062ccc4020db2b618227934dca83f636683690c6223c2b1647d",
         "_artifacts/skill_tree.yaml": "89481ff89d779d732839e94451980d187fc23a75bb388c065faaf213df514acc",
@@ -42,11 +42,11 @@
         "packages/core/src/sizeQueryProblem.ts": "475d640b4105b552665c8b915411451e49d954ec9940711a79e59bb98c211609",
         "packages/core/src/validateGridConfig.ts": "106d5c27bf9a9b49a1424907d517cbcec3ee9d1417fafdcd2179af3bfdab5404"
       },
-      "head": "78a71d806567bb876cace6c70024d461831c6ff7",
-      "outcome": "updated",
-      "reason": "errors.md covers the new Lit error and the inlineCss option; the rest of the skill (precompiled definitions, strict, SFC order) still holds",
+      "head": "42baaa04967d59639d3924e687f9ae45a804d3fb",
+      "outcome": "no-change",
+      "reason": "REFERENCE.md only gained short per-adapter notes pointing to the Vite plugin section; the skill's guidance still holds.",
       "evidence": [
-        "Changed: REFERENCE.md, packages/core/skills/typed-grid-areas/references/errors.md at 78a71d806567bb876cace6c70024d461831c6ff7"
+        "Changed: REFERENCE.md at 42baaa04967d59639d3924e687f9ae45a804d3fb"
       ]
     },
     "source:skills/typed-grid-areas/SKILL.md": {

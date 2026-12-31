@@ -652,6 +652,10 @@ the console when:
 `defineLayout` also warns, once per definition, about areas and layers that
 aren't rectangles.
 
+### Precompiling with Vite
+
+Add `typedGridAreas()` to `vite.config` and each `defineLayout` call is precompiled at build time. The grid renders the same HTML, but its CSS is a stylesheet and the CSS code leaves your bundle. See [Precompiling with Vite](#precompiling-with-vite-typed-grid-areasvite).
+
 ## Examples: PreferenceCard and ID card
 
 **PreferenceCard:** an optional input panel (a checkbox, as a `<label>`)
@@ -890,6 +894,10 @@ slots, or when it has breakpoints or size queries but its parent isn't its
 size container.
 Production builds and server rendering log nothing.
 
+### Precompiling with Vite
+
+On Vite with Analog, add `typedGridAreas()` beside Analog's plugin. Each `defineLayout` call is precompiled at build time, and the CSS code leaves your bundle. The Angular CLI has no plugin yet. See [Precompiling with Vite](#precompiling-with-vite-typed-grid-areasvite).
+
 ## Rendering with Vue: `@typed-grid-areas/vue`
 
 ```sh
@@ -981,6 +989,10 @@ the app's script runs.
 update when a required area's slot isn't rendered, or when it has a direct
 child that isn't one of its slots. Production builds and server rendering
 log nothing.
+
+### Precompiling with Vite
+
+Add `typedGridAreas()` to `vite.config`, before `vue()`. It precompiles `defineLayout` calls in `.vue` script blocks too. The CSS becomes a stylesheet and the CSS code leaves your bundle. See [Precompiling with Vite](#precompiling-with-vite-typed-grid-areasvite).
 
 ## Rendering with Solid: `@typed-grid-areas/solid`
 
@@ -1096,6 +1108,10 @@ function Example() {
   that condition, plain Node loads the browser build, and importing it
   throws Solid's "Client-only API called on the server side".
 
+### Precompiling with Vite
+
+Add `typedGridAreas()` to `vite.config`, and each `defineLayout` call is precompiled at build time. The CSS becomes a stylesheet and the CSS code leaves your bundle. See [Precompiling with Vite](#precompiling-with-vite-typed-grid-areasvite).
+
 ## Rendering with Svelte: `@typed-grid-areas/svelte`
 
 ```sh
@@ -1194,6 +1210,10 @@ slot isn't rendered or it has a direct child that isn't one of its slots,
 once per distinct set of problems, after mount and after each update.
 Production builds and server rendering log nothing.
 
+### Precompiling with Vite
+
+Add `typedGridAreas()` to `vite.config`, before `svelte()`. It precompiles `defineLayout` calls in `.svelte` script blocks too. The CSS becomes a stylesheet and the CSS code leaves your bundle. See [Precompiling with Vite](#precompiling-with-vite-typed-grid-areasvite).
+
 ## Rendering with Preact: `@typed-grid-areas/preact`
 
 ```sh
@@ -1288,6 +1308,10 @@ const html = `<!doctype html><html><head>${sheet}</head><body>${body}</body></ht
 When the page hydrates, the grids reuse the server's style tags. In
 development, a grid rendered on the server outside a sheet warns that its
 CSS is missing.
+
+### Precompiling with Vite
+
+Add `typedGridAreas()` to `vite.config`, and each `defineLayout` call is precompiled at build time. The CSS becomes a stylesheet and the CSS code leaves your bundle. See [Precompiling with Vite](#precompiling-with-vite-typed-grid-areasvite).
 
 ## Rendering with Lit: grid template functions
 
@@ -1411,6 +1435,10 @@ set of problems.
 Supported: Lit 3, and `@lit-labs/ssr` 4 (still labelled pre-release by the
 Lit team) for server rendering.
 
+### Precompiling with Vite
+
+Add `typedGridAreas()` to `vite.config` to precompile each `defineLayout` call at build time. Lit adopts the CSS into shadow roots, which a stylesheet can't reach, so the plugin keeps the CSS text for Lit. The template parsing code still leaves your bundle. See [Precompiling with Vite](#precompiling-with-vite-typed-grid-areasvite).
+
 ## Rendering with Octane: `@typed-grid-areas/octane` (experimental)
 
 ```sh
@@ -1489,6 +1517,10 @@ import { App } from "./App.tsrx";
 const { html, css } = renderToString(App);
 const page = `<!doctype html><html><head>${css}</head><body><div id="root">${html}</div></body></html>`;
 ```
+
+### Precompiling with Vite
+
+Add `typedGridAreas()` to `vite.config`, and each `defineLayout` call is precompiled at build time. The CSS becomes a stylesheet and the CSS code leaves your bundle. See [Precompiling with Vite](#precompiling-with-vite-typed-grid-areasvite).
 
 ## Precompiling with Vite: `@typed-grid-areas/vite`
 
