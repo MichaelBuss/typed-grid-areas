@@ -22,7 +22,11 @@ function lineBefore(code: string, offset: number): number {
 }
 
 /** Precompiles each `<script>` block of the component `code` read from `id`. */
-export function precompileSfc(code: string, id: string): Precompiled | undefined {
+export function precompileSfc(
+  code: string,
+  id: string,
+  inlineCss = false,
+): Precompiled | undefined {
   if (!code.includes("defineLayout")) {
     return undefined;
   }
@@ -42,6 +46,7 @@ export function precompileSfc(code: string, id: string): Precompiled | undefined
     const result = precompile(content, id, {
       lang: scriptLang(attributes),
       helper: String(index++),
+      inlineCss,
     });
     if (result === undefined) {
       continue;

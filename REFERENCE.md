@@ -1530,9 +1530,14 @@ It also precompiles calls inside the `<script>` blocks of `.vue` and
 included). List `typedGridAreas()` before `vue()` or `svelte()` in `plugins`,
 so it reads the component before their compilers do.
 
-What the plugin doesn't do yet: keep the CSS text out of the JavaScript (Lit
-needs it), or link the stylesheet in server-rendered HTML (that is up to the
-framework's Vite integration).
+The CSS text stays out of the JavaScript, unless Lit needs it. Lit's shadow
+roots can't see a stylesheet, so with `@typed-grid-areas/lit` installed the
+plugin also keeps each definition's CSS as a string. Set `inlineCss: true` or
+`false` to choose yourself: `typedGridAreas({ inlineCss: false })`. Lit
+throws a clear error for a definition built without the text.
+
+What the plugin doesn't do yet: link the stylesheet in server-rendered HTML
+(that is up to the framework's Vite integration).
 
 ## Zero JavaScript
 

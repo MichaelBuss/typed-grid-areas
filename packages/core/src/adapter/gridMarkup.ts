@@ -1,7 +1,7 @@
 import { gridId } from "../engine/gridId.ts";
 import { containerType, sizeContainerName } from "../markup.ts";
 import { GridConfig, SlotProps } from "../types.ts";
-import { runtimeCss, stylesheetCss } from "./precompiled.ts";
+import { isPrecompiled, runtimeCss, stylesheetCss } from "./precompiled.ts";
 
 /** The inline styles of a grid's size container, as camelCase properties. */
 export type SizeContainerStyle = {
@@ -102,7 +102,7 @@ export function gridMarkup<TAreaName extends string>(
 
   const markup: GridMarkup<string> = {
     id,
-    css: stylesheetCss(config) === undefined ? runtimeCss(config) : undefined,
+    css: isPrecompiled(config) ? undefined : runtimeCss(config),
     cssKey: `typed-grid-areas-${id}`,
     elements(outerArea) {
       const area = outerArea === undefined ? {} : { "data-area": outerArea };
@@ -129,5 +129,15 @@ export function gridMarkup<TAreaName extends string>(
  * page, which skips precompiled definitions.
  */
 export function definitionCss(definition: GridConfig<string>): string {
-  return stylesheetCss(definition) ?? runtimeCss(definition);
+  if (isPrecompiled(definition)) {
+    const css = stylesheetCss(definition);
+    if (css === undefined) {
+      throw new Error(
+        "typed-grid-areas: this precompiled definition has no CSS text for a shadow root. " +
+          "Set `inlineCss: true` in the @typed-grid-areas/vite options.",
+      );
+    }
+    return css;
+  }
+  return runtimeCss(definition);
 }

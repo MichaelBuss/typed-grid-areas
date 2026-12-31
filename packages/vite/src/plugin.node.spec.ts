@@ -16,6 +16,8 @@ import typedGridAreas, { type TypedGridAreasOptions } from "./index.ts";
 type Built = {
   /** Every module in the JavaScript chunks, by path. */
   modules: Array<string>;
+  /** The JavaScript chunks' code, joined. */
+  js: string;
   /** The CSS assets' text, joined. */
   css: string;
   /** What the build warned about. */
@@ -36,7 +38,8 @@ async function buildApp(
     root: import.meta.dirname,
     mode: "production",
     logLevel: "silent",
-    plugins: [typedGridAreas(options), ...plugins],
+    // The workspace has Lit installed, which would turn the CSS text on.
+    plugins: [typedGridAreas({ inlineCss: false, ...options }), ...plugins],
     build: {
       write: false,
       minify: true,
@@ -59,6 +62,7 @@ async function buildApp(
   const files = outputs.flatMap(output => output.output);
   return {
     modules: files.flatMap(file => (file.type === "chunk" ? file.moduleIds : [])),
+    js: files.flatMap(file => (file.type === "chunk" ? [file.code] : [])).join("\n"),
     css: files
       .flatMap(file =>
         file.type === "asset" && file.fileName.endsWith(".css") ? [String(file.source)] : [],
@@ -104,6 +108,47 @@ describe("a build whose definitions are all precompiled", () => {
 
   it("warns about nothing", () => {
     expect(built.warnings).toEqual([]);
+  });
+
+  it("keeps the CSS text out of the JavaScript", () => {
+    expect(built.js).not.toContain("display: grid");
+  });
+});
+
+describe("a build with `inlineCss: true` (for Lit's shadow roots)", () => {
+  it("also carries each definition's CSS in the JavaScript", async () => {
+    const built = await buildApp(fixture("precompiled/app.ts"), { inlineCss: true });
+
+    expect({
+      js: built.js.includes("display: grid"),
+      css: built.css.includes("display: grid"),
+    }).toEqual({ js: true, css: true });
+  });
+
+  it("does so by default where `@typed-grid-areas/lit` is installed", async () => {
+    // Not through `buildApp`, which turns it off.
+    const result = await build({
+      configFile: false,
+      envFile: false,
+      root: import.meta.dirname,
+      logLevel: "silent",
+      plugins: [typedGridAreas()],
+      build: {
+        write: false,
+        minify: true,
+        rollupOptions: {
+          input: fixture("precompiled/app.ts"),
+          external: id => /^(react|react-dom)(\/|$)/.test(id),
+        },
+      },
+    });
+    const outputs = Array.isArray(result) ? result : "output" in result ? [result] : [];
+    const js = outputs
+      .flatMap(output => output.output)
+      .flatMap(file => (file.type === "chunk" ? [file.code] : []))
+      .join("\n");
+
+    expect(js).toContain("display: grid");
   });
 });
 

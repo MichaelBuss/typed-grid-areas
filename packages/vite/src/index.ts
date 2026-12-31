@@ -4,7 +4,8 @@
  * definition, its CSS a stylesheet Vite bundles, and the CSS generator stays
  * out of the app's JavaScript.
  */
-import { relative } from "node:path";
+import { existsSync } from "node:fs";
+import { dirname, join, relative } from "node:path";
 import type { Plugin } from "vite";
 import { CSS_MODULE_PREFIX, type Problem, precompile } from "./precompile.ts";
 import { precompileSfc, SFC } from "./sfc.ts";
@@ -16,7 +17,26 @@ export type TypedGridAreasOptions = {
    * the same file), instead of warning and leaving it to run in the browser.
    */
   strict?: boolean;
+  /**
+   * Also keep each definition's CSS text in the JavaScript. A precompiled
+   * definition's CSS is a stylesheet, which a shadow root can't see, so
+   * `@typed-grid-areas/lit` needs the text. Defaults to `true` when the
+   * project has `@typed-grid-areas/lit` installed, else `false`.
+   */
+  inlineCss?: boolean;
 };
+
+/** Whether `@typed-grid-areas/lit` is installed at `root` or above. */
+function hasLit(root: string): boolean {
+  for (let dir = root; ; dir = dirname(dir)) {
+    if (existsSync(join(dir, "node_modules", "@typed-grid-areas", "lit"))) {
+      return true;
+    }
+    if (dirname(dir) === dir) {
+      return false;
+    }
+  }
+}
 
 /** The module ids the CSS modules resolve to, as Vite's convention for virtual modules has them. */
 const RESOLVED_PREFIX = `\0${CSS_MODULE_PREFIX}`;
@@ -41,6 +61,7 @@ export default function typedGridAreas(options: TypedGridAreasOptions = {}): Arr
   /** The modules whose calls the first pass precompiled. */
   const precompiledModules = new Set<string>();
   let root = process.cwd();
+  let inlineCss = options.inlineCss ?? false;
 
   const isSource = (id: string, file: string) =>
     !id.startsWith("\0") &&
@@ -54,6 +75,7 @@ export default function typedGridAreas(options: TypedGridAreasOptions = {}): Arr
       enforce: "pre",
       configResolved(config) {
         root = config.root;
+        inlineCss = options.inlineCss ?? hasLit(root);
       },
       resolveId(source) {
         return source.startsWith(CSS_MODULE_PREFIX) ? `\0${source}` : undefined;
@@ -69,7 +91,9 @@ export default function typedGridAreas(options: TypedGridAreasOptions = {}): Arr
         if (!isSource(id, file)) {
           return undefined;
         }
-        const result = SFC.test(file) ? precompileSfc(code, file) : precompile(code, file);
+        const result = SFC.test(file)
+          ? precompileSfc(code, file, inlineCss)
+          : precompile(code, file, { inlineCss });
         if (result === undefined) {
           precompiledModules.delete(id);
           return undefined;
@@ -108,7 +132,11 @@ export default function typedGridAreas(options: TypedGridAreasOptions = {}): Arr
           return undefined;
         }
         const [file = id] = id.split("?");
-        return (SFC.test(file) ? precompileSfc(code, file) : precompile(code, file))?.transformed;
+        return (
+          SFC.test(file)
+            ? precompileSfc(code, file, inlineCss)
+            : precompile(code, file, { inlineCss })
+        )?.transformed;
       },
     },
   ];

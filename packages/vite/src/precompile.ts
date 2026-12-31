@@ -21,6 +21,8 @@ export type PrecompileOptions = {
   lang?: "js" | "jsx" | "ts" | "tsx";
   /** Distinguishes the helper import where one file has several scripts. */
   helper?: string;
+  /** Also put each definition's CSS text in the JavaScript (Lit's shadow roots need it). */
+  inlineCss?: boolean;
 };
 
 export type Problem = {
@@ -206,7 +208,7 @@ export function precompile(
     output.overwrite(
       node.start,
       node.end,
-      `${helper}(${JSON.stringify(definition)}, ${JSON.stringify(css)})`,
+      `${helper}(${JSON.stringify(definition)}${options.inlineCss === true ? `, ${JSON.stringify(css)}` : ""})`,
     );
     replaced++;
   }
