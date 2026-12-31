@@ -3,7 +3,13 @@
  * plugin can call the real `defineLayout` with it. A value of another shape
  * is left for the runtime path, which reports it as it does today.
  */
-import type { Alignment, AreaAlignment, AreaAlignments, LayoutInput } from "typed-grid-areas";
+import type {
+  Alignment,
+  AreaAlignment,
+  AreaAlignments,
+  LayoutInput,
+  MirrorSelector,
+} from "typed-grid-areas";
 import type { StaticValue } from "./staticValue.ts";
 
 /** `defineLayout`'s argument, with any area names. */
@@ -11,6 +17,7 @@ export type DefinitionInput = {
   areas: ReadonlyArray<string>;
   layouts: ReadonlyArray<LayoutInput<string>>;
   sizeQueries?: Record<string, string>;
+  mirror?: MirrorSelector;
 };
 
 type Arrangement = {
@@ -168,12 +175,26 @@ function queries(value: StaticValue): Record<string, string> | undefined {
   return result;
 }
 
+function isMirrorSelector(value: StaticValue): value is MirrorSelector {
+  return typeof value === "string" && value.includes("&");
+}
+
+function mirrorSelector(value: StaticValue): MirrorSelector | undefined {
+  return isMirrorSelector(value) ? value : undefined;
+}
+
 /** `value` as `defineLayout`'s argument, or `undefined` when it has another shape. */
 export function definitionInput(value: StaticValue): DefinitionInput | undefined {
   if (!isFields(value)) {
     return undefined;
   }
-  const { areas: areaValue, layouts: layoutValues, sizeQueries: queryValue, ...rest } = value;
+  const {
+    areas: areaValue,
+    layouts: layoutValues,
+    sizeQueries: queryValue,
+    mirror: mirrorValue,
+    ...rest
+  } = value;
   const areas = strings(areaValue);
   if (areas === undefined || !Array.isArray(layoutValues) || Object.keys(rest).length > 0) {
     return undefined;
@@ -187,12 +208,14 @@ export function definitionInput(value: StaticValue): DefinitionInput | undefined
     layouts.push(read);
   }
   const sizeQueries = optional(queryValue, queries);
-  if (!sizeQueries.ok) {
+  const mirror = optional(mirrorValue, mirrorSelector);
+  if (!sizeQueries.ok || !mirror.ok) {
     return undefined;
   }
   return {
     areas,
     layouts,
     ...(sizeQueries.value === undefined ? {} : { sizeQueries: sizeQueries.value }),
+    ...(mirror.value === undefined ? {} : { mirror: mirror.value }),
   };
 }

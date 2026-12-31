@@ -20,6 +20,7 @@ skills:
       - src/engine/derive.ts
       - src/engine/cells.ts
       - src/engine/rules.ts
+      - src/engine/mirror.ts
       - src/validateGridConfig.ts
       - src/sizeQueryProblem.ts
       - src/adapter/slotCheck.ts

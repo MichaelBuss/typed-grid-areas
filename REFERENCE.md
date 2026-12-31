@@ -368,6 +368,45 @@ breakpoints.
 - **Measures the grid's own space**, like a breakpoint. Breakpoints keep
   working next to size queries.
 
+## Mirroring: `mirror`
+
+Some layouts swap left and right because of something set higher up the
+page. Give the definition a `mirror` selector, in which `&` stands for the
+grid. While the grid matches it, the grid is drawn mirrored:
+
+```ts
+// <html data-controls="left|right">: the sidebar goes on the window controls' side.
+defineLayout({
+  areas: ["sidebar", "stage", "close"],
+  mirror: '[data-controls="right"] &',
+  layouts: [
+    {
+      template: "sidebar stage+close",
+      columns: "16rem minmax(0, 1fr)",
+      align: { close: { justify: "start", align: "start" } },
+    },
+  ],
+});
+```
+
+- **What flips.** Each template row and the column track list (line names
+  too) are reversed, and `justify: "start"` and `"end"` swap. Rows and
+  `align` stay. Above, under `data-controls="right"` the sidebar is on the
+  right and `close` sits in the stage's top-right corner.
+- **Everywhere.** Every layout, breakpoint, size query and derived layout is
+  mirrored. Precedence is unchanged: the mirror of the arrangement that
+  would apply is the one that applies.
+- **The selector** is any selector with `&` in it: an ancestor
+  (`'[data-controls="right"] &'`) or the grid itself (`"&.flipped"`). A
+  selector without `&` is a type error. In a shadow root, the ancestor must
+  be inside the same shadow root.
+- **Right-to-left text needs no mirror.** In a `dir="rtl"` page the browser
+  already lays grid columns out from the right, and `start` and `end` follow.
+  `mirror` flips relative to the text direction, so in such a page it flips
+  back to left-to-right order.
+- A `repeat()` of different tracks counts as one track, so its inside isn't
+  reversed. Write the tracks out if the order matters.
+
 ## Layers: `base+layer`
 
 A cell written `base+layer` (or `base+layer+layer…`) is owned by `base` as
@@ -702,7 +741,8 @@ export function PreferenceCard({ input, icon, title, tag, children }: Preference
 **ID card:** the layered card from [Layers](#layers-baselayer). On narrow
 cards the logo, badge and identity sit in the photo's corners, and the name
 turns white over the photo; from `@md` the photo is a column of its own and
-everything else moves beside it.
+everything else moves beside it. Inside `[data-photo="end"]` the card is
+[mirrored](#mirroring-mirror).
 
 ```tsx
 import { defineLayout } from "typed-grid-areas";
@@ -711,6 +751,7 @@ import { createGridComponent } from "@typed-grid-areas/react";
 const Card = createGridComponent(
   defineLayout({
     areas: ["photo", "identity", "details", "logo?", "qr?", "badge?"],
+    mirror: '[data-photo="end"] &',
     layouts: [
       {
         template: `

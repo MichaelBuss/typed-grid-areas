@@ -87,6 +87,7 @@ describe("a build whose definitions are all precompiled", () => {
     const photoGrid = defineLayout({
       areas: ["photo", "caption?"],
       sizeQueries: { short: "(max-height: 20rem)" },
+      mirror: '[data-controls="right"] &',
       layouts: [
         {
           template: "photo / caption",

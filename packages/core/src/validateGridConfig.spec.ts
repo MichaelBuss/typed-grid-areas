@@ -537,4 +537,14 @@ describe("validateGridConfig size queries", () => {
 
     expect(errors).toEqual([expect.stringContaining('Layout 0, size query "q"')]);
   });
+
+  it("warns when the mirror selector has no & for the grid", () => {
+    const errors = validateGridConfig({
+      areas: ["icon"],
+      mirror: "[data-flip]",
+      layouts: [{ cells: [["icon"]] }],
+    });
+
+    expect(errors).toEqual([expect.stringContaining('mirror "[data-flip]" has no "&"')]);
+  });
 });

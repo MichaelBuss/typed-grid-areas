@@ -360,6 +360,11 @@ export function validateGridConfig<TAreaName extends string>(
   errors.push(...validateDuplicateConditions(layouts));
   errors.push(...validateBreakpointKeys(layouts));
   errors.push(...validateSizeQueries(config));
+  if (config.mirror !== undefined && !config.mirror.includes("&")) {
+    errors.push(
+      `mirror "${config.mirror}" has no "&" for the grid, so it never matches. Write it as "${config.mirror} &".`,
+    );
+  }
 
   // Validate each layout
   for (let i = 0; i < layouts.length; i++) {
