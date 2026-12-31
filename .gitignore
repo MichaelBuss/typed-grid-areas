@@ -19,3 +19,4 @@ build/
 .nitro/
 .tanstack/
 examples/tanstack-start/src/routeTree.gen.ts
+packages/vite/src/fixtures/.hmr-run/
