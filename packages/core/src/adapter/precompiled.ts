@@ -11,27 +11,36 @@
  */
 import { GridConfig } from "../types.ts";
 
-/** Each precompiled definition's CSS, as the build emitted it. */
-const precompiledCss = new WeakMap<GridConfig<string>, string>();
+/**
+ * Each precompiled definition, with its CSS when the build kept it in the
+ * JavaScript (it does for Lit's shadow roots; elsewhere the stylesheet has it).
+ */
+const precompiledCss = new WeakMap<GridConfig<string>, string | undefined>();
 
 /** The CSS generator, once it has loaded. */
 let generator: ((definition: GridConfig<string>) => string) | undefined;
 
 /**
- * Marks `definition` as precompiled: `css` is its CSS, which the build has
- * already put on the page as a stylesheet. Returns the same definition.
+ * Marks `definition` as precompiled: its CSS is already on the page as a
+ * stylesheet. `css` is that CSS, for a shadow root; the build leaves it out
+ * where none needs it. Returns the same definition.
  *
  * For a build plugin; apps don't call it.
  */
 export function precompiledDefinition<TDefinition extends GridConfig<string>>(
   definition: TDefinition,
-  css: string,
+  css?: string,
 ): TDefinition {
   precompiledCss.set(definition, css);
   return definition;
 }
 
-/** A precompiled definition's CSS, or `undefined` for a runtime definition. */
+/** Whether the build precompiled `definition`: its CSS is already a stylesheet. */
+export function isPrecompiled(definition: GridConfig<string>): boolean {
+  return precompiledCss.has(definition);
+}
+
+/** A precompiled definition's CSS, when the build kept it in the JavaScript. */
 export function stylesheetCss(definition: GridConfig<string>): string | undefined {
   return precompiledCss.get(definition);
 }

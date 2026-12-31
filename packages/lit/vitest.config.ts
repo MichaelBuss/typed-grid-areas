@@ -78,7 +78,7 @@ export default defineConfig({
       {
         // The shared suites again with the Vite plugin: every definition precompiled (#48).
         extends: true,
-        plugins: [typedGridAreas({ strict: true })],
+        plugins: [typedGridAreas({ strict: true, inlineCss: true })],
         test: {
           name: "browser-precompiled",
           include: ["src/acceptance.browser.spec.ts", "src/conformance.browser.spec.ts"],
@@ -88,7 +88,7 @@ export default defineConfig({
       },
       {
         extends: true,
-        plugins: [typedGridAreas({ strict: true })],
+        plugins: [typedGridAreas({ strict: true, inlineCss: true })],
         define: { "process.env.NODE_ENV": JSON.stringify("development") },
         test: {
           name: "browser-precompiled-development",

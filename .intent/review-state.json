@@ -3,11 +3,11 @@
   "baseline": "5c28744021dd9d569588d59c256162bbf08d0457",
   "items": {
     "skill:packages/core/skills/typed-grid-areas/SKILL.md": {
-      "fingerprint": "885235a18d93fc12ab3c4a26339fd0369f545af8740f37c73e545f2b9083d01c",
+      "fingerprint": "7bd711b3a09cf14e25a02aa753915905fb24f34b23b3375f0f18476d89091b4c",
       "snapshot": {
-        "REFERENCE.md": "65dbf8619b064fe93f514aa69c89e3d6e4222a3b3859fc01f7d3914d6b6cc3e5",
+        "REFERENCE.md": "e57e471fa6fb7450f693c4d99de563d1fc40b8960a6a4aaa999d8ff1ca6d17f3",
         "packages/core/skills/typed-grid-areas/SKILL.md": "7590002393a2a13bfcb0c88344e71fec89e2b7215f97496aa5de807821f1c193",
-        "packages/core/skills/typed-grid-areas/references/errors.md": "375b6415d3865343e0b4044856a73d9e8c77eeafd674ac5566c956ee4cbcf091",
+        "packages/core/skills/typed-grid-areas/references/errors.md": "37115dbbeb387b36cb69393059198b45963f8bab4c1598e3e3e70eda5bf88d34",
         "packages/core/skills/typed-grid-areas/references/examples.md": "ba314316b8b9521630d7dce6e79225097eff49fdac93ea36299476e53369a733",
         "packages/core/src/adapter/slotCheck.ts": "51ed3cabde447005fb02cc130ce805de9bf9aa10462c7b322abbeb59a9a94106",
         "packages/core/src/engine/cells.ts": "585a1174441065edf99620cc7498ef86cbc2adb632e83c5bae04de0dd7ba50a7",
@@ -17,22 +17,22 @@
         "packages/core/src/sizeQueryProblem.ts": "475d640b4105b552665c8b915411451e49d954ec9940711a79e59bb98c211609",
         "packages/core/src/validateGridConfig.ts": "106d5c27bf9a9b49a1424907d517cbcec3ee9d1417fafdcd2179af3bfdab5404"
       },
-      "head": "84b6ffe0b1f1e4b8a3c10cf126b0640199a8cd3c",
+      "head": "78a71d806567bb876cace6c70024d461831c6ff7",
       "outcome": "updated",
-      "reason": "Added a Mirroring section (the mirror option: & is the grid, what flips, no mirror for RTL), the mirror type error and dev warning in errors.md, and engine/mirror.ts as a source. Other changes (Vite input, acceptance checks, README line, glossary) need no further skill guidance.",
+      "reason": "errors.md covers the new Lit error and the inlineCss option; the rest of the skill (precompiled definitions, strict, SFC order) still holds",
       "evidence": [
-        "Changed: REFERENCE.md, packages/core/skills/typed-grid-areas/SKILL.md, packages/core/skills/typed-grid-areas/references/errors.md, packages/core/src/engine/mirror.ts, packages/core/src/engine/rules.ts, packages/core/src/validateGridConfig.ts at 84b6ffe0b1f1e4b8a3c10cf126b0640199a8cd3c"
+        "Changed: REFERENCE.md, packages/core/skills/typed-grid-areas/references/errors.md at 78a71d806567bb876cace6c70024d461831c6ff7"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "00efecffb253743d7af79d05e2fc8b2b5815a5ce540e5975fa096e8bf0545acb",
+      "fingerprint": "0c9ae84aca70d5c370beaffa72f484b372547cb9ef91ccc255ae129e39168e8b",
       "snapshot": {
-        "REFERENCE.md": "65dbf8619b064fe93f514aa69c89e3d6e4222a3b3859fc01f7d3914d6b6cc3e5",
+        "REFERENCE.md": "e57e471fa6fb7450f693c4d99de563d1fc40b8960a6a4aaa999d8ff1ca6d17f3",
         "_artifacts/domain_map.yaml": "b860380083d88b4e652a56702d349bc68a9f96981c35aedb99c1ed765b64e660",
         "_artifacts/skill_spec.md": "41ff0c605a25d062ccc4020db2b618227934dca83f636683690c6223c2b1647d",
         "_artifacts/skill_tree.yaml": "89481ff89d779d732839e94451980d187fc23a75bb388c065faaf213df514acc",
         "packages/core/skills/typed-grid-areas/SKILL.md": "7590002393a2a13bfcb0c88344e71fec89e2b7215f97496aa5de807821f1c193",
-        "packages/core/skills/typed-grid-areas/references/errors.md": "375b6415d3865343e0b4044856a73d9e8c77eeafd674ac5566c956ee4cbcf091",
+        "packages/core/skills/typed-grid-areas/references/errors.md": "37115dbbeb387b36cb69393059198b45963f8bab4c1598e3e3e70eda5bf88d34",
         "packages/core/skills/typed-grid-areas/references/examples.md": "ba314316b8b9521630d7dce6e79225097eff49fdac93ea36299476e53369a733",
         "packages/core/src/adapter/slotCheck.ts": "51ed3cabde447005fb02cc130ce805de9bf9aa10462c7b322abbeb59a9a94106",
         "packages/core/src/engine/cells.ts": "585a1174441065edf99620cc7498ef86cbc2adb632e83c5bae04de0dd7ba50a7",
@@ -42,11 +42,11 @@
         "packages/core/src/sizeQueryProblem.ts": "475d640b4105b552665c8b915411451e49d954ec9940711a79e59bb98c211609",
         "packages/core/src/validateGridConfig.ts": "106d5c27bf9a9b49a1424907d517cbcec3ee9d1417fafdcd2179af3bfdab5404"
       },
-      "head": "84b6ffe0b1f1e4b8a3c10cf126b0640199a8cd3c",
+      "head": "78a71d806567bb876cace6c70024d461831c6ff7",
       "outcome": "updated",
-      "reason": "Added a Mirroring section (the mirror option: & is the grid, what flips, no mirror for RTL), the mirror type error and dev warning in errors.md, and engine/mirror.ts as a source. Other changes (Vite input, acceptance checks, README line, glossary) need no further skill guidance.",
+      "reason": "errors.md covers the new Lit error and the inlineCss option; the rest of the skill (precompiled definitions, strict, SFC order) still holds",
       "evidence": [
-        "Changed: REFERENCE.md, _artifacts/skill_tree.yaml, packages/core/skills/typed-grid-areas/SKILL.md, packages/core/skills/typed-grid-areas/references/errors.md, packages/core/src/engine/mirror.ts, packages/core/src/engine/rules.ts, packages/core/src/validateGridConfig.ts at 84b6ffe0b1f1e4b8a3c10cf126b0640199a8cd3c"
+        "Changed: REFERENCE.md, packages/core/skills/typed-grid-areas/references/errors.md at 78a71d806567bb876cace6c70024d461831c6ff7"
       ]
     },
     "source:skills/typed-grid-areas/SKILL.md": {
@@ -410,15 +410,15 @@
       ]
     },
     "source:packages/core/src/adapter/gridMarkup.ts": {
-      "fingerprint": "96def2998094e0c8a96c50d6531bde008503b03ce48975a5fbc29bde9e4b794a",
+      "fingerprint": "1c41b5cc3422073c5cf9b6cb19ec7870d8db04d3bdcdf6f88c7e2dbcb9f239bc",
       "snapshot": {
-        "packages/core/src/adapter/gridMarkup.ts": "adb26423f0b6eecdfa09e0168979b9462b9fe421255afcc8f1c70854b929c475"
+        "packages/core/src/adapter/gridMarkup.ts": "da5940464623b1036d39d6451159a283f0a7875b259e7c52550ac2b5a1de53cd"
       },
-      "head": "41fae61d7fbfb3a40d3365c9f9e9fb046634a808",
+      "head": "78a71d806567bb876cace6c70024d461831c6ff7",
       "outcome": "updated",
-      "reason": "Vite plugin (#48): SKILL.md defines precompiled definitions and asks for literal or same-file constant arguments; errors.md explains the plugin's build warning and strict mode; REFERENCE documents the plugin. Core and plugin source changes don't alter layout guidance.",
+      "reason": "errors.md covers the new Lit error and the inlineCss option; the rest of the skill (precompiled definitions, strict, SFC order) still holds",
       "evidence": [
-        "Changed: packages/core/src/adapter/gridMarkup.ts at 41fae61d7fbfb3a40d3365c9f9e9fb046634a808"
+        "Changed: packages/core/src/adapter/gridMarkup.ts at 78a71d806567bb876cace6c70024d461831c6ff7"
       ]
     },
     "source:packages/core/src/engine/hiding.ts": {
@@ -530,15 +530,15 @@
       ]
     },
     "source:packages/core/src/adapter/precompiled.ts": {
-      "fingerprint": "7be76ad680f29494ab1f19f56ae793a5197ae692d8f855ecfb0ac40d6dffc7d2",
+      "fingerprint": "ac0f638bc17188d9ce7fce2de8ca595ad43a423ac5b1d35cefcbb72193338acf",
       "snapshot": {
-        "packages/core/src/adapter/precompiled.ts": "2b65bb52144c383c90662cb02624328ca5c49212da8f16762a344a890e5b8806"
+        "packages/core/src/adapter/precompiled.ts": "3448655d3c943f13d77f4d40fd78856c885a80e49aff3abe9e9a121c21f27a43"
       },
-      "head": "41fae61d7fbfb3a40d3365c9f9e9fb046634a808",
+      "head": "78a71d806567bb876cace6c70024d461831c6ff7",
       "outcome": "updated",
-      "reason": "Vite plugin (#48): SKILL.md defines precompiled definitions and asks for literal or same-file constant arguments; errors.md explains the plugin's build warning and strict mode; REFERENCE documents the plugin. Core and plugin source changes don't alter layout guidance.",
+      "reason": "errors.md covers the new Lit error and the inlineCss option; the rest of the skill (precompiled definitions, strict, SFC order) still holds",
       "evidence": [
-        "Changed: packages/core/src/adapter/precompiled.ts at 41fae61d7fbfb3a40d3365c9f9e9fb046634a808"
+        "Changed: packages/core/src/adapter/precompiled.ts at 78a71d806567bb876cace6c70024d461831c6ff7"
       ]
     },
     "source:packages/lit/src/styleSheets.ts": {
@@ -638,27 +638,27 @@
       ]
     },
     "source:packages/vite/src/index.ts": {
-      "fingerprint": "eb870b13f3b75785c2567cff524601dd7b158ac24f05467d60aae436f3eb0ca2",
+      "fingerprint": "551f299dd37d3d7ed816b15a6d37862cbef22efa4667d0b5a3043420a69baf3d",
       "snapshot": {
-        "packages/vite/src/index.ts": "e851202b491ab0943cd040a6038edfb186623f2884470e9683024b3b3250cb4e"
+        "packages/vite/src/index.ts": "5303747af1dd37e303396efda200e5c6033ace554042904b5d056da0133fabde"
       },
-      "head": "6e407eb3f79b74fcfb2c505e6972034b9af87499",
+      "head": "78a71d806567bb876cace6c70024d461831c6ff7",
       "outcome": "updated",
-      "reason": "Skill now says the Vite plugin precompiles .vue/.svelte script blocks and must be listed before vue()/svelte(); vite internals and fixtures don't change other guidance",
+      "reason": "errors.md covers the new Lit error and the inlineCss option; the rest of the skill (precompiled definitions, strict, SFC order) still holds",
       "evidence": [
-        "Changed: packages/vite/src/index.ts at 6e407eb3f79b74fcfb2c505e6972034b9af87499"
+        "Changed: packages/vite/src/index.ts at 78a71d806567bb876cace6c70024d461831c6ff7"
       ]
     },
     "source:packages/vite/src/precompile.ts": {
-      "fingerprint": "5e88e22fc8205dee1f573e760d0fc34df4f17a27a5bcf36d6f093df8577e3fbc",
+      "fingerprint": "a5e6c0014cade3b41df5995c9bcb5fcf254c3f552a65ee09cfde355d6a3c39a4",
       "snapshot": {
-        "packages/vite/src/precompile.ts": "61edc6fbab78ab52dbd30be434faadce7de077dacced375c9c1e3e32892da26c"
+        "packages/vite/src/precompile.ts": "7bcae29e564ca3400b5cab94bd5aaa1776224e0a083f9e22dac822623f03c6ba"
       },
-      "head": "6e407eb3f79b74fcfb2c505e6972034b9af87499",
+      "head": "78a71d806567bb876cace6c70024d461831c6ff7",
       "outcome": "updated",
-      "reason": "Skill now says the Vite plugin precompiles .vue/.svelte script blocks and must be listed before vue()/svelte(); vite internals and fixtures don't change other guidance",
+      "reason": "errors.md covers the new Lit error and the inlineCss option; the rest of the skill (precompiled definitions, strict, SFC order) still holds",
       "evidence": [
-        "Changed: packages/vite/src/precompile.ts at 6e407eb3f79b74fcfb2c505e6972034b9af87499"
+        "Changed: packages/vite/src/precompile.ts at 78a71d806567bb876cace6c70024d461831c6ff7"
       ]
     },
     "source:packages/vite/src/staticValue.ts": {
@@ -1058,15 +1058,15 @@
       ]
     },
     "source:packages/lit/vitest.config.ts": {
-      "fingerprint": "6081a06b9e6249df5cc44087c39f8ee69437c289409a0937890222cf0e5d466e",
+      "fingerprint": "5d8f6a761362a0ca7832ffe4263803df8d72812cd6fecc811adf385fcf3eb0f2",
       "snapshot": {
-        "packages/lit/vitest.config.ts": "354b0487c00c61c53b25c4aa947e34ec830e247db78b6b40af2dd82c3d9deccc"
+        "packages/lit/vitest.config.ts": "37c869468c29ae2b998b64a658fc0d8b3f135209b4ff391af33c3c95373fd676"
       },
-      "head": "a386e675c92965822ad8aa175445960d6bd5495c",
-      "outcome": "no-change",
-      "reason": "The skill's guidance on precompiled definitions still holds: these changes run the acceptance and conformance suites with precompiled definitions, make the plugin work after Analog's Angular plugin, and add a Zero JavaScript table to the README and REFERENCE.md. No API, warning or error message the skill documents changed.",
+      "head": "78a71d806567bb876cace6c70024d461831c6ff7",
+      "outcome": "updated",
+      "reason": "errors.md covers the new Lit error and the inlineCss option; the rest of the skill (precompiled definitions, strict, SFC order) still holds",
       "evidence": [
-        "Changed: packages/lit/vitest.config.ts at a386e675c92965822ad8aa175445960d6bd5495c"
+        "Changed: packages/lit/vitest.config.ts at 78a71d806567bb876cace6c70024d461831c6ff7"
       ]
     },
     "source:packages/octane/src/__snapshots__/output.css": {
@@ -1358,15 +1358,15 @@
       ]
     },
     "source:packages/vite/src/sfc.ts": {
-      "fingerprint": "2b27da3255171b0b5470fe1f26fd55117bb0aa632347646c5e4820a2ca02dcd3",
+      "fingerprint": "c29e03b4cbc7beb0f1dbc5b307c95804b92ea6d8d6c49a8b38066951b84b5ecb",
       "snapshot": {
-        "packages/vite/src/sfc.ts": "3b76d982c384d37a594ecc9d75a084fc1045fd2ea439b289135ca415ec8118be"
+        "packages/vite/src/sfc.ts": "2a7c304551233d5394535ab603e922df8af91901564f1af997b8f5a060c4a1dd"
       },
-      "head": "6e407eb3f79b74fcfb2c505e6972034b9af87499",
+      "head": "78a71d806567bb876cace6c70024d461831c6ff7",
       "outcome": "updated",
-      "reason": "Skill now says the Vite plugin precompiles .vue/.svelte script blocks and must be listed before vue()/svelte(); vite internals and fixtures don't change other guidance",
+      "reason": "errors.md covers the new Lit error and the inlineCss option; the rest of the skill (precompiled definitions, strict, SFC order) still holds",
       "evidence": [
-        "Changed: packages/vite/src/sfc.ts at 6e407eb3f79b74fcfb2c505e6972034b9af87499"
+        "Changed: packages/vite/src/sfc.ts at 78a71d806567bb876cace6c70024d461831c6ff7"
       ]
     },
     "source:packages/core/src/template/parseTemplate.ts": {

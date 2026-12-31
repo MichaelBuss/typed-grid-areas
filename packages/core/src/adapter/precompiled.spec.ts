@@ -70,6 +70,26 @@ describe("a precompiled definition", () => {
   });
 });
 
+describe("a precompiled definition whose CSS stayed out of the JavaScript", () => {
+  const bare = () =>
+    precompiledDefinition(
+      defineLayout({ areas: ["media", "body"], layouts: [{ template: "media body" }] }),
+    );
+
+  it("still has no CSS for the adapter to put on the page", () => {
+    const page = document.implementation.createHTMLDocument();
+
+    expect({ css: gridMarkup(bare()).css, style: insertGridStyle(page, bare()) }).toEqual({
+      css: undefined,
+      style: undefined,
+    });
+  });
+
+  it("can't give a shadow root CSS, and says how to get it", () => {
+    expect(() => definitionCss(bare())).toThrow("inlineCss");
+  });
+});
+
 describe("a runtime definition", () => {
   it("has its generated CSS to put on the page", () => {
     expect(gridMarkup(card).css).toBe(generateCss(card));

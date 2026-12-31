@@ -242,3 +242,7 @@ Prefixed `typed-grid-areas:`, once per distinct set of problems (the height warn
 The Vite plugin couldn't precompile this `defineLayout` call, so it runs in the browser as without the plugin: the grid still works, but the CSS-generation code stays in the bundle. The plugin evaluates only literals and constants declared at the top of the same file; the message names what stopped it, such as `` `areas` is imported from another module`` or `a template literal with \`${}\` isn't static`. Move that value into the file as a literal or a top-level `const`. With `typedGridAreas({ strict: true })` this is a build error.
 
 The plugin also reports, as build warnings, the `defineLayout:` development warnings above for each definition it precompiles, since they no longer reach the browser's console.
+
+### `typed-grid-areas: this precompiled definition has no CSS text for a shadow root. …`
+
+A Lit component rendered a definition the plugin precompiled without keeping its CSS text in the JavaScript. The plugin keeps it when `@typed-grid-areas/lit` is installed; where Lit is installed somewhere the plugin doesn't look, set `typedGridAreas({ inlineCss: true })`.
