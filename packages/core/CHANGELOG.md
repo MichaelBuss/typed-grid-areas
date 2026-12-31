@@ -1,5 +1,11 @@
 # typed-grid-areas
 
+## 0.7.0
+
+### Minor Changes
+
+- [#106](https://github.com/MichaelBuss/typed-grid-areas/pull/106) [`e560939`](https://github.com/MichaelBuss/typed-grid-areas/commit/e560939ccfbe45f2e72236307f78bf5b7f1aa0c0) Thanks [@MichaelBuss](https://github.com/MichaelBuss)! - Mirror a layout with `mirror`: a selector in which `&` is the grid, such as `'[data-controls="right"] &'`. While the grid matches it, every arrangement is drawn with its columns reversed and `justify` start and end swapped. You draw the layout once, and the types still check every area name. The Vite plugin precompiles definitions that use it.
+
 ## 0.6.1
 
 ### Patch Changes

@@ -9,8 +9,8 @@
     "typecheck": "vue-tsc --noEmit"
   },
   "dependencies": {
-    "@typed-grid-areas/vue": "^0.1.6",
-    "typed-grid-areas": "^0.6.1",
+    "@typed-grid-areas/vue": "^0.1.7",
+    "typed-grid-areas": "^0.7.0",
     "vue": "^3.5.44"
   },
   "devDependencies": {
