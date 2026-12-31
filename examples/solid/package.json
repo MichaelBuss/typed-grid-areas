@@ -11,7 +11,7 @@
   "dependencies": {
     "@typed-grid-areas/solid": "^0.1.6",
     "solid-js": "^1.9.17",
-    "typed-grid-areas": "^0.6.0"
+    "typed-grid-areas": "^0.6.1"
   },
   "devDependencies": {
     "typescript": "~6.0.3",

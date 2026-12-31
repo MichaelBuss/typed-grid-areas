@@ -12,7 +12,7 @@
     "@typed-grid-areas/react": "^0.1.6",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
-    "typed-grid-areas": "^0.6.0"
+    "typed-grid-areas": "^0.6.1"
   },
   "devDependencies": {
     "@types/react": "^19.3.0",
