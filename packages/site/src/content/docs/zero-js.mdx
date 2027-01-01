@@ -1,0 +1,67 @@
+---
+title: Zero JS
+description: Server-only grids ship none of the library's code to the browser. What works in each framework today, and what the browser downloads with and without it.
+---
+
+import { kB, sizes } from "../../zeroJs.ts";
+
+A [grid's layout is CSS](/typed-grid-areas/how-it-works/): no script measures
+or places anything. So a grid that is rendered on the server, in a page that
+is never hydrated, lays out with no JavaScript at all. This is a
+**server-only grid**.
+
+## What still runs in the browser
+
+- **Nothing of the library.** The HTML carries the markup and the CSS. The
+  browser lays it out. No adapter code, no `defineLayout`, no slot check.
+- **No development warnings.** The slot check runs in the browser, so a
+  server-only grid has none. In React Server Components, development builds
+  add a small Client Component that warns for you.
+
+## What works today
+
+| Framework                                     | Server-only grid                                            |
+| --------------------------------------------- | ----------------------------------------------------------- |
+| React with Server Components (Next.js)        | Works. Tested: no library module reaches the client bundle. |
+| TanStack Start, React Router                  | Not yet. Their Server Components are not tested here.       |
+| SvelteKit, Nuxt, Fresh, Astro, Angular, Lit   | Not yet tested. No setup is shipped for them.               |
+| React without Server Components               | Not possible: every grid hydrates.                          |
+
+"Not yet" means we have not built and tested it, so we do not promise it.
+Progress is tracked in
+[#47](https://github.com/MichaelBuss/typed-grid-areas/issues/47). For setup, see the
+[Server-only grids table](https://github.com/MichaelBuss/typed-grid-areas/blob/main/REFERENCE.md#server-only-grids).
+
+## What the browser downloads
+
+One React page with two grids: the PreferenceCard and the ID card from the
+[Examples](/typed-grid-areas/examples/) page. Built for production with
+Vite, minified. Sizes are gzipped JavaScript.
+
+| Build                                         | Page JavaScript             | Of which typed-grid-areas        |
+| --------------------------------------------- | --------------------------- | -------------------------------- |
+| No grid library (plain `div`s)                | {kB(sizes.none.gzip)}       | 0                                |
+| Client Components, runtime                    | {kB(sizes.runtime.gzip)}    | {kB(sizes.runtime.libraryGzip)}  |
+| Client Components, with the Vite plugin       | {kB(sizes.precompiled.gzip)} | {kB(sizes.precompiled.libraryGzip)} |
+| Server Components                             | {kB(sizes.none.gzip)}       | 0                                |
+
+- The Vite plugin moves the CSS into a stylesheet. That adds
+  {kB(sizes.precompiled.css.gzip)} gzipped of CSS, and it is not counted
+  above.
+- A Server Component grid is in no browser bundle, so its page is the
+  "no grid library" build. It still sends the CSS in its HTML.
+- The "of which" column is the build minus the "no grid library" build.
+
+### How this is measured
+
+`packages/site/scripts/download-sizes.ts` builds the same page with Vite
+three ways, sums the JavaScript files in each build's output, and gzips
+them. It writes `src/zeroJsSizes.json`, which this page reads. Run it again
+with:
+
+```sh
+npm run build
+npm run sizes -w @typed-grid-areas/site
+```
+
+Numbers change with the versions of React, Vite and the library.

@@ -1633,10 +1633,20 @@ it lays out the same, since its CSS is in the HTML.
 | ------------------------------------------------- | ----------------------------- | ---------------------------------------------------------------- |
 | React with Server Components (Next.js App Router) | Server Components             | None: the `react-server` export condition picks the server build |
 | React without Server Components                   | None: every grid hydrates     | Use a framework with Server Components                           |
+| TanStack Start, React Router                      | Not tested yet ¹              | None shipped                                                     |
+| SvelteKit, Nuxt, Fresh, Astro, Angular, Lit       | Not tested yet ¹              | None shipped                                                     |
+
+1. The layout is CSS and each adapter renders its CSS on the server, so a page
+   that is never hydrated should lay out. No test or example app proves it
+   for these yet, so none is promised. Progress:
+   [#47](https://github.com/MichaelBuss/typed-grid-areas/issues/47).
 
 In development, a React Server Component grid still warns: see
-[Server Components](#server-components). The other frameworks' rows are
-still to come.
+[Server Components](#server-components). Outside React, a server-only grid
+gives no development warnings.
+
+What a page downloads in each mode, measured, is on the
+[Zero JS page](https://michaelbuss.github.io/typed-grid-areas/zero-js/).
 
 ## Without React: `typed-grid-areas/adapter`
 

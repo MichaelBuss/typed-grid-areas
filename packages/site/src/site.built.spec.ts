@@ -59,6 +59,7 @@ describe("the built site", () => {
       `${base}type-errors/`,
       `${base}examples/`,
       `${base}try-it/`,
+      `${base}zero-js/`,
     ]);
   });
 

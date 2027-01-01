@@ -1,0 +1,30 @@
+{
+  "none": {
+    "raw": 219689,
+    "gzip": 67880,
+    "css": {
+      "raw": 0,
+      "gzip": 0
+    }
+  },
+  "runtime": {
+    "raw": 237671,
+    "gzip": 74354,
+    "css": {
+      "raw": 0,
+      "gzip": 0
+    },
+    "libraryRaw": 17982,
+    "libraryGzip": 6474
+  },
+  "precompiled": {
+    "raw": 227510,
+    "gzip": 70689,
+    "css": {
+      "raw": 22474,
+      "gzip": 1295
+    },
+    "libraryRaw": 7821,
+    "libraryGzip": 2809
+  }
+}
