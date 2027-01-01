@@ -6,3 +6,4 @@ declare module "*.svelte" {
   const component: object;
   export default component;
 }
+declare module "*.css";
