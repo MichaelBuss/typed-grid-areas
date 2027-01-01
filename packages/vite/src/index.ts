@@ -5,10 +5,12 @@
  * out of the app's JavaScript.
  */
 import { existsSync } from "node:fs";
-import { dirname, join, posix, relative } from "node:path";
+import { readFile } from "node:fs/promises";
+import { dirname, isAbsolute, join, posix, relative } from "node:path";
 import type { Plugin, Rolldown } from "vite";
 import { CSS_MODULE_PREFIX, type Problem, precompile } from "./precompile.ts";
 import { precompileSfc, SFC } from "./sfc.ts";
+import { compileSlots, JSX_SOURCE } from "./slots.ts";
 
 export type TypedGridAreasOptions = {
   /**
@@ -24,6 +26,13 @@ export type TypedGridAreasOptions = {
    * project has `@typed-grid-areas/lit` installed, else `false`.
    */
   inlineCss?: boolean;
+  /**
+   * Compile slot elements (`<Card.icon>`) in React JSX into the plain
+   * elements they render (`<div data-area="icon">`), where the plugin can
+   * tell `Card` is a grid component over a precompiled definition. The DOM
+   * is the same. Defaults to `true`.
+   */
+  compileSlots?: boolean;
 };
 
 /** Whether `@typed-grid-areas/lit` is installed at `root` or above. */
@@ -36,6 +45,36 @@ function hasLit(root: string): boolean {
       return false;
     }
   }
+}
+
+/** The package a bare import names: `@scope/name/sub` is `@scope/name`. */
+function bareName(source: string): string | undefined {
+  const match = /^(@[^/]+\/[^/]+|[^./@][^/]*)/.exec(source);
+  return match?.[1];
+}
+
+/** The name in the nearest `package.json` above each file, read once per folder. */
+function packageNameFinder() {
+  const byDir = new Map<string, Promise<string | undefined>>();
+  const inDir = (dir: string): Promise<string | undefined> => {
+    let name = byDir.get(dir);
+    if (name === undefined) {
+      name = readFile(join(dir, "package.json"), "utf8").then(
+        text => {
+          const parsed: unknown = JSON.parse(text);
+          return typeof parsed === "object" && parsed !== null && "name" in parsed
+            ? typeof parsed.name === "string"
+              ? parsed.name
+              : undefined
+            : undefined;
+        },
+        () => (dirname(dir) === dir ? undefined : inDir(dirname(dir))),
+      );
+      byDir.set(dir, name);
+    }
+    return name;
+  };
+  return { of: (file: string) => inDir(dirname(file)) };
 }
 
 /** The module ids the CSS modules resolve to, as Vite's convention for virtual modules has them. */
@@ -128,6 +167,7 @@ export default function typedGridAreas(options: TypedGridAreasOptions = {}): Arr
   let root = process.cwd();
   let inlineCss = options.inlineCss ?? false;
   let base = "/";
+  const packageNames = packageNameFinder();
 
   const isSource = (id: string, file: string) =>
     !id.startsWith("\0") &&
@@ -184,6 +224,45 @@ export default function typedGridAreas(options: TypedGridAreasOptions = {}): Arr
           precompiledModules.add(id);
         }
         return result.transformed;
+      },
+    },
+    {
+      // After the definitions are precompiled, still before JSX is compiled away.
+      name: "typed-grid-areas:compile-slots",
+      enforce: "pre",
+      async transform(code, id) {
+        const [file = id] = id.split("?");
+        if (options.compileSlots === false || !isSource(id, file) || !JSX_SOURCE.test(file)) {
+          return undefined;
+        }
+        const context = this;
+        const resolve = async (source: string, importer: string) => {
+          const resolved = await context.resolve(source, importer, { skipSelf: true });
+          return resolved == null || resolved.id.startsWith("\0") ? undefined : resolved;
+        };
+        return compileSlots(code, file, {
+          async load(source, importer) {
+            const resolved = await resolve(source, importer);
+            const [resolvedFile = ""] = resolved?.id.split("?") ?? [];
+            if (
+              resolved === undefined ||
+              resolved.external === true ||
+              resolved.external === "absolute" ||
+              !isSource(resolved.id, resolvedFile) ||
+              !SOURCE.test(resolvedFile)
+            ) {
+              return undefined;
+            }
+            // A change to the grid's module compiles this one again.
+            context.addWatchFile(resolvedFile);
+            return { id: resolvedFile, code: await readFile(resolvedFile, "utf8") };
+          },
+          async packageOf(source, importer) {
+            const resolved = await resolve(source, importer);
+            const [resolvedFile = ""] = resolved?.id.split("?") ?? [];
+            return isAbsolute(resolvedFile) ? packageNames.of(resolvedFile) : bareName(source);
+          },
+        });
       },
     },
     {
