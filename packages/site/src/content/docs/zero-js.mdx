@@ -4,6 +4,11 @@ description: Server-only grids ship none of the library's code to the browser. W
 ---
 
 import { kB, sizes } from "../../zeroJs.ts";
+import {
+  precompiledExamples,
+  precompiledSourceUrl,
+  precompiledStackblitzUrl,
+} from "../../examples.ts";
 
 A [grid's layout is CSS](/typed-grid-areas/how-it-works/): no script measures
 or places anything. So a grid that is rendered on the server, in a page that
@@ -32,6 +37,63 @@ is never hydrated, lays out with no JavaScript at all. This is a
 Progress is tracked in
 [#47](https://github.com/MichaelBuss/typed-grid-areas/issues/47). For setup, see the
 [Server-only grids table](https://github.com/MichaelBuss/typed-grid-areas/blob/main/REFERENCE.md#server-only-grids).
+
+## Precompiled definitions
+
+A server-only grid needs a server and a page that is never hydrated. The
+other way to take the library out of the browser works in a single-page app
+too. Add the Vite plugin, and the build runs each `defineLayout` call: the
+grid's CSS ships as a stylesheet, and the code that writes CSS is not in
+your bundle.
+
+- **What leaves the browser:** the code that turns a definition into CSS, and
+  the CSS text. The browser gets a stylesheet instead, which it caches and
+  applies before any script runs.
+- **What stays:** your framework, the adapter and the markup it renders.
+  Placement is still CSS, so the page looks the same.
+- **Lit** keeps the CSS text in its JavaScript, because its shadow roots
+  cannot see a stylesheet.
+
+For which setups work and how to set them up, see the
+[Zero JavaScript table](https://github.com/MichaelBuss/typed-grid-areas/blob/main/README.md#zero-javascript).
+The Angular CLI has no plugin yet, so there is no Angular app here.
+
+Each app is its [Try it](/typed-grid-areas/try-it/) example with the plugin
+added to `vite.config.ts`. The script builds it twice: with the plugin, and
+with that one line taken out. Sizes are the JavaScript Vite writes, minified
+and gzipped.
+
+<table>
+  <thead>
+    <tr>
+      <th>Framework</th>
+      <th>Without the plugin</th>
+      <th>With the plugin</th>
+      <th>Saved</th>
+      <th>Stylesheet added</th>
+      <th>Open</th>
+    </tr>
+  </thead>
+  <tbody>
+    {precompiledExamples.map(({ adapter, label }) => {
+      const on = sizes.precompiledApps[adapter].with;
+      const off = sizes.precompiledApps[adapter].without;
+      return (
+        <tr>
+          <td>{label}</td>
+          <td>{kB(off.gzip)}</td>
+          <td>{kB(on.gzip)}</td>
+          <td>{kB(off.gzip - on.gzip)}</td>
+          <td>{kB(on.css.gzip - off.css.gzip)}</td>
+          <td>
+            <a href={precompiledStackblitzUrl(adapter)}>StackBlitz</a> ·{" "}
+            <a href={precompiledSourceUrl(adapter)}>source</a>
+          </td>
+        </tr>
+      );
+    })}
+  </tbody>
+</table>
 
 ## What the browser downloads
 
@@ -72,8 +134,8 @@ built with `ng build` in production mode, the others with Vite.
 
 - "Server-only grid" is 0 kB because the tested server-only page has no
   `<script>` at all. The "with the grid" column is the page hydrated.
-- These are the grid as the runtime builds it. The Vite plugin is not
-  measured here except for React.
+- These are the grid as the runtime builds it. The Vite plugin is measured
+  for React above, and for each app in [Precompiled definitions](#precompiled-definitions).
 - Angular's share is larger because the directives use Angular features
   (signals, effects, dependency injection) that the plain page leaves out.
   Those are Angular's code, counted here as the grid's.
@@ -87,7 +149,7 @@ built with `ng build` in production mode, the others with Vite.
 
 `packages/site/scripts/download-sizes.ts` builds the same React page with Vite
 three ways, sums the JavaScript files in each build's output, and gzips
-them. It then builds the other frameworks' pages the same way, with and without the grid (Angular with `ng build`). It writes `src/zeroJsSizes.json`, which this page reads. Run it again
+them. It then builds the other frameworks' pages the same way, with and without the grid (Angular with `ng build`). Last, it installs each `examples/*-precompiled` app from npm and builds it with and without the plugin. It writes `src/zeroJsSizes.json`, which this page reads. Run it again
 with:
 
 ```sh
