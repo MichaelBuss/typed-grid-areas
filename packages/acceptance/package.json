@@ -12,6 +12,7 @@
     "./definitions": "./src/definitions.ts",
     "./conformance": "./src/conformance/index.ts",
     "./packaging": "./src/packaging.ts",
+    "./packOnce": "./src/packOnce.ts",
     "./readme": "./src/readme.ts"
   },
   "scripts": {
