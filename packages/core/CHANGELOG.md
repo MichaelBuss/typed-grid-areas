@@ -1,5 +1,11 @@
 # typed-grid-areas
 
+## 0.8.1
+
+### Patch Changes
+
+- [#116](https://github.com/MichaelBuss/typed-grid-areas/pull/116) [`76f0b16`](https://github.com/MichaelBuss/typed-grid-areas/commit/76f0b16c4bc3436d755d1f551edce47560b1ace0) Thanks [@MichaelBuss](https://github.com/MichaelBuss)! - The bundled README and `REFERENCE.md` explain server-only grids, starting with React Server Components.
+
 ## 0.8.0
 
 ### Minor Changes

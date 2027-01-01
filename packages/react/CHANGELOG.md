@@ -1,5 +1,16 @@
 # @typed-grid-areas/react
 
+## 0.2.0
+
+### Minor Changes
+
+- [#116](https://github.com/MichaelBuss/typed-grid-areas/pull/116) [`76f0b16`](https://github.com/MichaelBuss/typed-grid-areas/commit/76f0b16c4bc3436d755d1f551edce47560b1ace0) Thanks [@MichaelBuss](https://github.com/MichaelBuss)! - `createGridComponent` now works in React Server Components, through the same import. The `react-server` export condition picks a build that ships none of the adapter's code to the browser, and renders the same HTML and CSS. In development, a small Client Component runs the slot check in the browser, so a Server Component grid warns as a Client Component grid does.
+
+### Patch Changes
+
+- Updated dependencies [[`76f0b16`](https://github.com/MichaelBuss/typed-grid-areas/commit/76f0b16c4bc3436d755d1f551edce47560b1ace0)]:
+  - typed-grid-areas@0.8.1
+
 ## 0.1.8
 
 ### Patch Changes
