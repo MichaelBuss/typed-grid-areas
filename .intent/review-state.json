@@ -1380,6 +1380,18 @@
       "evidence": [
         "Changed: packages/core/src/template/parseTemplate.ts at 84b6ffe0b1f1e4b8a3c10cf126b0640199a8cd3c"
       ]
+    },
+    "source:.prettierignore": {
+      "fingerprint": "2bde5b852fc57aa69d0342b945f8977c254f3ce0b81bc93edcea87177c6c66e8",
+      "snapshot": {
+        ".prettierignore": "255900415f6f1543ae9a7a7a08af73405abbaba8c2d494953ad7e7b4e84f00a7"
+      },
+      "head": "984180887346993ee3d86adbc49ac45a01a25074",
+      "outcome": "no-change",
+      "reason": "Only Prettier config and a spec were formatted; the skill guidance is unaffected.",
+      "evidence": [
+        "Changed: .prettierignore at 984180887346993ee3d86adbc49ac45a01a25074"
+      ]
     }
   }
 }
