@@ -10,12 +10,20 @@ import { type AstNode, type Bindings, evaluate, isNode, isRecord } from "./stati
 
 /** What the plugin knows about a grid component: its areas, and the grids nested into them. */
 export type GridShape = {
+  /** The JSX dialect of the adapter that made it. */
+  flavor: SlotFlavor;
   areas: ReadonlySet<string>;
   nest: ReadonlyMap<string, GridShape>;
 };
 
-/** The adapters whose slot components the plugin compiles. */
-export const JSX_ADAPTERS: ReadonlySet<string> = new Set(["@typed-grid-areas/react"]);
+/** How an adapter's JSX differs: React's `className` and Radix `Slot`, Preact's `class` and `slotChild`. */
+export type SlotFlavor = "react" | "preact";
+
+/** The adapters whose slot components the plugin compiles, and their flavor. */
+export const JSX_ADAPTERS: ReadonlyMap<string, SlotFlavor> = new Map<string, SlotFlavor>([
+  ["@typed-grid-areas/react", "react"],
+  ["@typed-grid-areas/preact", "preact"],
+]);
 
 /** A module the plugin read: its code, by the id it resolved to. */
 export type LoadedModule = { id: string; code: string };
@@ -364,12 +372,16 @@ export function gridResolver(
     }
     const callee = calleeImport(scope, node.callee);
     const [definition, options, ...rest] = nodes(node.arguments);
+    const flavor =
+      callee === undefined
+        ? undefined
+        : JSX_ADAPTERS.get((await packageOf(callee.source, scope.id)) ?? "");
     if (
       callee === undefined ||
       callee.imported !== "createGridComponent" ||
       definition === undefined ||
       rest.length > 0 ||
-      !JSX_ADAPTERS.has((await packageOf(callee.source, scope.id)) ?? "")
+      flavor === undefined
     ) {
       return undefined;
     }
@@ -382,7 +394,7 @@ export function gridResolver(
     if (nest === undefined || [...nest.keys()].some(area => !areas.includes(area))) {
       return undefined;
     }
-    return { areas: new Set(areas), nest };
+    return { flavor, areas: new Set(areas), nest };
   }
 
   /** The `{ nest: { area: Grid } }` option, written as object literals. */
