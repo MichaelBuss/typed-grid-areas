@@ -3,9 +3,9 @@
   "baseline": "5c28744021dd9d569588d59c256162bbf08d0457",
   "items": {
     "skill:packages/core/skills/typed-grid-areas/SKILL.md": {
-      "fingerprint": "7a8bbb5e64c53860fb3dce51f77fdc4d4a36571bcc65f3043df26849fe06bf3d",
+      "fingerprint": "bdc59f4dd603df43aa386722bae11a96506b62e8d005b8738fdd138939c092cc",
       "snapshot": {
-        "REFERENCE.md": "01c596c895c34905f48c86902fc3df73134a2a242292219a113f4d5c21003b34",
+        "REFERENCE.md": "1aa08ac430bdbf7149c7d6ef0672b3fbec031db80e9d1d5af06cf7d2e52903ad",
         "packages/core/skills/typed-grid-areas/SKILL.md": "7590002393a2a13bfcb0c88344e71fec89e2b7215f97496aa5de807821f1c193",
         "packages/core/skills/typed-grid-areas/references/errors.md": "37115dbbeb387b36cb69393059198b45963f8bab4c1598e3e3e70eda5bf88d34",
         "packages/core/skills/typed-grid-areas/references/examples.md": "ba314316b8b9521630d7dce6e79225097eff49fdac93ea36299476e53369a733",
@@ -17,17 +17,17 @@
         "packages/core/src/sizeQueryProblem.ts": "475d640b4105b552665c8b915411451e49d954ec9940711a79e59bb98c211609",
         "packages/core/src/validateGridConfig.ts": "106d5c27bf9a9b49a1424907d517cbcec3ee9d1417fafdcd2179af3bfdab5404"
       },
-      "head": "eb75d3fa65ac0784c25955c9355ef0a358ff705b",
+      "head": "8918493e87cca9cb7ed9bb64f38dce05ee97996f",
       "outcome": "no-change",
-      "reason": "Only the Analog and hot-reload notes in REFERENCE.md changed; the skill makes no claim about either. The vitest config and .gitignore changes add a browser test project and an ignored temp folder.",
+      "reason": "The skill says nothing about Analog or how stylesheets are linked; the plugin now links grid-only lazy CSS in index.html, which needs no change in how agents use the library.",
       "evidence": [
-        "Changed: REFERENCE.md at eb75d3fa65ac0784c25955c9355ef0a358ff705b"
+        "Changed: REFERENCE.md at 8918493e87cca9cb7ed9bb64f38dce05ee97996f"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "432f042309bce221dc96a10e6aa33abd7afd1ed22e7f5c9de5b7ada789e08d3e",
+      "fingerprint": "ac43d85151c4b359c5b4b1ca945d9bb3506adee397c4f99f377f1069fc66787c",
       "snapshot": {
-        "REFERENCE.md": "01c596c895c34905f48c86902fc3df73134a2a242292219a113f4d5c21003b34",
+        "REFERENCE.md": "1aa08ac430bdbf7149c7d6ef0672b3fbec031db80e9d1d5af06cf7d2e52903ad",
         "_artifacts/domain_map.yaml": "b860380083d88b4e652a56702d349bc68a9f96981c35aedb99c1ed765b64e660",
         "_artifacts/skill_spec.md": "41ff0c605a25d062ccc4020db2b618227934dca83f636683690c6223c2b1647d",
         "_artifacts/skill_tree.yaml": "89481ff89d779d732839e94451980d187fc23a75bb388c065faaf213df514acc",
@@ -42,11 +42,11 @@
         "packages/core/src/sizeQueryProblem.ts": "475d640b4105b552665c8b915411451e49d954ec9940711a79e59bb98c211609",
         "packages/core/src/validateGridConfig.ts": "106d5c27bf9a9b49a1424907d517cbcec3ee9d1417fafdcd2179af3bfdab5404"
       },
-      "head": "eb75d3fa65ac0784c25955c9355ef0a358ff705b",
+      "head": "8918493e87cca9cb7ed9bb64f38dce05ee97996f",
       "outcome": "no-change",
-      "reason": "Only the Analog and hot-reload notes in REFERENCE.md changed; the skill makes no claim about either. The vitest config and .gitignore changes add a browser test project and an ignored temp folder.",
+      "reason": "The skill says nothing about Analog or how stylesheets are linked; the plugin now links grid-only lazy CSS in index.html, which needs no change in how agents use the library.",
       "evidence": [
-        "Changed: REFERENCE.md at eb75d3fa65ac0784c25955c9355ef0a358ff705b"
+        "Changed: REFERENCE.md at 8918493e87cca9cb7ed9bb64f38dce05ee97996f"
       ]
     },
     "source:skills/typed-grid-areas/SKILL.md": {
@@ -638,15 +638,15 @@
       ]
     },
     "source:packages/vite/src/index.ts": {
-      "fingerprint": "551f299dd37d3d7ed816b15a6d37862cbef22efa4667d0b5a3043420a69baf3d",
+      "fingerprint": "451036af4a779ae6f56b7bafb2a1c0d368270cb87b67635f67e885800b220bca",
       "snapshot": {
-        "packages/vite/src/index.ts": "5303747af1dd37e303396efda200e5c6033ace554042904b5d056da0133fabde"
+        "packages/vite/src/index.ts": "6fa3c08d114e393202ea6162503b8501d8e36ae914b0f01064722525fd47b84e"
       },
-      "head": "78a71d806567bb876cace6c70024d461831c6ff7",
-      "outcome": "updated",
-      "reason": "errors.md covers the new Lit error and the inlineCss option; the rest of the skill (precompiled definitions, strict, SFC order) still holds",
+      "head": "8918493e87cca9cb7ed9bb64f38dce05ee97996f",
+      "outcome": "no-change",
+      "reason": "The skill says nothing about Analog or how stylesheets are linked; the plugin now links grid-only lazy CSS in index.html, which needs no change in how agents use the library.",
       "evidence": [
-        "Changed: packages/vite/src/index.ts at 78a71d806567bb876cace6c70024d461831c6ff7"
+        "Changed: packages/vite/src/index.ts at 8918493e87cca9cb7ed9bb64f38dce05ee97996f"
       ]
     },
     "source:packages/vite/src/precompile.ts": {
@@ -1274,15 +1274,15 @@
       ]
     },
     "source:packages/vite/src/fixtures/shims.d.ts": {
-      "fingerprint": "ec44cc78e698b12e2172a87c7fd786f132ddb9cda120eeac1fb1d38a1a34c722",
+      "fingerprint": "c8438b21358ca2f08acb088679c406591085aea92e87ca71fcbd61ea28702b25",
       "snapshot": {
-        "packages/vite/src/fixtures/shims.d.ts": "8a44f7f3fa1ef91a7d4226ff16fa8586ca342fbb59a43814d2f53da308a83a87"
+        "packages/vite/src/fixtures/shims.d.ts": "65f0e6e36129df9feb6688342e0737d61823ef1ea3b83815e3ee5cb2ecc6335d"
       },
-      "head": "6e407eb3f79b74fcfb2c505e6972034b9af87499",
-      "outcome": "updated",
-      "reason": "Skill now says the Vite plugin precompiles .vue/.svelte script blocks and must be listed before vue()/svelte(); vite internals and fixtures don't change other guidance",
+      "head": "8918493e87cca9cb7ed9bb64f38dce05ee97996f",
+      "outcome": "no-change",
+      "reason": "The skill says nothing about Analog or how stylesheets are linked; the plugin now links grid-only lazy CSS in index.html, which needs no change in how agents use the library.",
       "evidence": [
-        "Changed: packages/vite/src/fixtures/shims.d.ts at 6e407eb3f79b74fcfb2c505e6972034b9af87499"
+        "Changed: packages/vite/src/fixtures/shims.d.ts at 8918493e87cca9cb7ed9bb64f38dce05ee97996f"
       ]
     },
     "source:packages/vite/src/fixtures/svelte/Card.svelte": {
@@ -1379,6 +1379,66 @@
       "reason": "Added a Mirroring section (the mirror option: & is the grid, what flips, no mirror for RTL), the mirror type error and dev warning in errors.md, and engine/mirror.ts as a source. Other changes (Vite input, acceptance checks, README line, glossary) need no further skill guidance.",
       "evidence": [
         "Changed: packages/core/src/template/parseTemplate.ts at 84b6ffe0b1f1e4b8a3c10cf126b0640199a8cd3c"
+      ]
+    },
+    "source:packages/vite/src/fixtures/lazy/gridPage.ts": {
+      "fingerprint": "f58ba1ebbd49e874943c07948ef7fcb93a7bb6dd303eac9d463ef6c89aeb8ba6",
+      "snapshot": {
+        "packages/vite/src/fixtures/lazy/gridPage.ts": "734b983abd07d58ea7f1198454f5adb4a4e0630ebb2fc06864f5ee760fb71a9a"
+      },
+      "head": "8918493e87cca9cb7ed9bb64f38dce05ee97996f",
+      "outcome": "no-change",
+      "reason": "The skill says nothing about Analog or how stylesheets are linked; the plugin now links grid-only lazy CSS in index.html, which needs no change in how agents use the library.",
+      "evidence": [
+        "Changed: packages/vite/src/fixtures/lazy/gridPage.ts at 8918493e87cca9cb7ed9bb64f38dce05ee97996f"
+      ]
+    },
+    "source:packages/vite/src/fixtures/lazy/index.html": {
+      "fingerprint": "461de63773eb94661197df49f8b529689e87b72e85b24ef7e5ae9a8fcb2f2ec0",
+      "snapshot": {
+        "packages/vite/src/fixtures/lazy/index.html": "33e47f13f67a7fd0eac75cabd037a0d4c541974581ffb729983019a04ca2fc2e"
+      },
+      "head": "8918493e87cca9cb7ed9bb64f38dce05ee97996f",
+      "outcome": "no-change",
+      "reason": "The skill says nothing about Analog or how stylesheets are linked; the plugin now links grid-only lazy CSS in index.html, which needs no change in how agents use the library.",
+      "evidence": [
+        "Changed: packages/vite/src/fixtures/lazy/index.html at 8918493e87cca9cb7ed9bb64f38dce05ee97996f"
+      ]
+    },
+    "source:packages/vite/src/fixtures/lazy/main.ts": {
+      "fingerprint": "fb4ac6155cb1081d30aed3b5fd1268a15594368c21ef211c1804fe63966b0743",
+      "snapshot": {
+        "packages/vite/src/fixtures/lazy/main.ts": "52b43848afaf7fb5a342070edfb5369ead762d8f0b581cf0cd252e0689a60127"
+      },
+      "head": "8918493e87cca9cb7ed9bb64f38dce05ee97996f",
+      "outcome": "no-change",
+      "reason": "The skill says nothing about Analog or how stylesheets are linked; the plugin now links grid-only lazy CSS in index.html, which needs no change in how agents use the library.",
+      "evidence": [
+        "Changed: packages/vite/src/fixtures/lazy/main.ts at 8918493e87cca9cb7ed9bb64f38dce05ee97996f"
+      ]
+    },
+    "source:packages/vite/src/fixtures/lazy/styledPage.css": {
+      "fingerprint": "39a01c4926ba27bfe1f9f033678e8972dd0df006704135ab04e56e1d13edb86d",
+      "snapshot": {
+        "packages/vite/src/fixtures/lazy/styledPage.css": "ea3bf1431b1ef3c9992ccc31830ccf9b4f0a6a1582286452044730704db37465"
+      },
+      "head": "8918493e87cca9cb7ed9bb64f38dce05ee97996f",
+      "outcome": "no-change",
+      "reason": "The skill says nothing about Analog or how stylesheets are linked; the plugin now links grid-only lazy CSS in index.html, which needs no change in how agents use the library.",
+      "evidence": [
+        "Changed: packages/vite/src/fixtures/lazy/styledPage.css at 8918493e87cca9cb7ed9bb64f38dce05ee97996f"
+      ]
+    },
+    "source:packages/vite/src/fixtures/lazy/styledPage.ts": {
+      "fingerprint": "4aa701cd2afad9b9b98e02d5a973c0e56cfa3f7a3f19bdb412bc73f7f0b70cb5",
+      "snapshot": {
+        "packages/vite/src/fixtures/lazy/styledPage.ts": "f847c45f4408d2a8d18534a6c7f6616439cd0ea23e9c9ab1c5196955e413b836"
+      },
+      "head": "8918493e87cca9cb7ed9bb64f38dce05ee97996f",
+      "outcome": "no-change",
+      "reason": "The skill says nothing about Analog or how stylesheets are linked; the plugin now links grid-only lazy CSS in index.html, which needs no change in how agents use the library.",
+      "evidence": [
+        "Changed: packages/vite/src/fixtures/lazy/styledPage.ts at 8918493e87cca9cb7ed9bb64f38dce05ee97996f"
       ]
     }
   }

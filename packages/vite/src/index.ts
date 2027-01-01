@@ -5,8 +5,8 @@
  * out of the app's JavaScript.
  */
 import { existsSync } from "node:fs";
-import { dirname, join, relative } from "node:path";
-import type { Plugin } from "vite";
+import { dirname, join, posix, relative } from "node:path";
+import type { Plugin, Rolldown } from "vite";
 import { CSS_MODULE_PREFIX, type Problem, precompile } from "./precompile.ts";
 import { precompileSfc, SFC } from "./sfc.ts";
 
@@ -44,6 +44,71 @@ const RESOLVED_PREFIX = `\0${CSS_MODULE_PREFIX}`;
 /** Modules the plugin reads: JavaScript, TypeScript and Vue and Svelte components, outside dependencies. */
 const SOURCE = /\.[cm]?[jt]sx?$/;
 
+/** Whether a stylesheet's text is only grid CSS: `@layer typed-grid-areas { … }` blocks. */
+function isGridCssOnly(css: string): boolean {
+  let rest = css;
+  for (;;) {
+    const start = /^\s*@layer\s+typed-grid-areas\s*\{/.exec(rest);
+    if (start === null) {
+      return rest.trim() === "" && css.trim() !== "";
+    }
+    let depth = 1;
+    let index = start[0].length;
+    for (; index < rest.length && depth > 0; index++) {
+      depth += rest[index] === "{" ? 1 : rest[index] === "}" ? -1 : 0;
+    }
+    if (depth > 0) {
+      return false;
+    }
+    rest = rest.slice(index);
+  }
+}
+
+/**
+ * The stylesheets of the chunks an HTML entry loads with `import()`, at any
+ * depth, that hold only grid CSS. Vite loads them from JavaScript, so a page
+ * server-rendered into that HTML (Analog's) shows its grids without layout
+ * until the script runs. Grid CSS only applies to its own grids, so linking
+ * it early changes nothing else; a stylesheet with other CSS stays lazy.
+ */
+function lazyGridStylesheets(
+  bundle: Rolldown.OutputBundle,
+  entry: Rolldown.OutputChunk,
+): Array<string> {
+  const eager = new Set<string>();
+  const lazy = new Set<string>();
+  const seen = new Set<string>();
+  const visit = (chunk: Rolldown.OutputChunk, isLazy: boolean) => {
+    const key = `${chunk.fileName}:${isLazy}`;
+    if (seen.has(key)) {
+      return;
+    }
+    seen.add(key);
+    for (const css of chunk.viteMetadata?.importedCss ?? []) {
+      (isLazy ? lazy : eager).add(css);
+    }
+    for (const [imports, lazyImport] of [
+      [chunk.imports, isLazy],
+      [chunk.dynamicImports, true],
+    ] as const) {
+      for (const fileName of imports) {
+        const imported = bundle[fileName];
+        if (imported?.type === "chunk") {
+          visit(imported, lazyImport);
+        }
+      }
+    }
+  };
+  visit(entry, false);
+  return [...lazy].filter(fileName => {
+    const asset = bundle[fileName];
+    return !eager.has(fileName) && asset?.type === "asset" && isGridCssOnly(String(asset.source));
+  });
+}
+
+/** Whether Vite's `base` is relative (`./` or empty), so URLs in HTML are relative to the page. */
+const isRelativeBase = (base: string) => base === "" || base.startsWith(".");
+
 /**
  * The Vite plugin. Put it in `plugins`; it precompiles every definition
  * written with literals and constants declared in the same file.
@@ -62,6 +127,7 @@ export default function typedGridAreas(options: TypedGridAreasOptions = {}): Arr
   const precompiledModules = new Set<string>();
   let root = process.cwd();
   let inlineCss = options.inlineCss ?? false;
+  let base = "/";
 
   const isSource = (id: string, file: string) =>
     !id.startsWith("\0") &&
@@ -118,6 +184,32 @@ export default function typedGridAreas(options: TypedGridAreasOptions = {}): Arr
           precompiledModules.add(id);
         }
         return result.transformed;
+      },
+    },
+    {
+      // Links the grid stylesheets of lazy chunks in the built HTML (#112).
+      name: "typed-grid-areas:link-lazy-css",
+      apply: "build",
+      configResolved(config) {
+        base = config.base;
+      },
+      transformIndexHtml: {
+        order: "post",
+        handler(html, { path, bundle, chunk }) {
+          if (bundle === undefined || chunk === undefined) {
+            return undefined;
+          }
+          const hrefs = lazyGridStylesheets(bundle, chunk).map(fileName =>
+            isRelativeBase(base) ? posix.relative(posix.dirname(path), fileName) : base + fileName,
+          );
+          return hrefs
+            .filter(href => !html.includes(`href="${href}"`))
+            .map(href => ({
+              tag: "link",
+              attrs: { rel: "stylesheet", crossorigin: true, href },
+              injectTo: "head",
+            }));
+        },
       },
     },
     {
