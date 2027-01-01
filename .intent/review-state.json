@@ -314,15 +314,15 @@
       ]
     },
     "source:README.md": {
-      "fingerprint": "ed5f233b4541546d527544d8a8895f735bdca745bc5685afbc33fb6531ac26eb",
+      "fingerprint": "49fdec82d300c7981cc66d40884c65cf94e512554098f2c07771cdd04fdae63a",
       "snapshot": {
-        "README.md": "9cbf1e6256836d6a0b5e4b6d0c82b8e3e9273e558b66c121fcfe8036f7c2aac6"
+        "README.md": "a83e69374da9c1bf00514ffa0ea946b807c3fd00fc4ea1cd06043cef855dfa3f"
       },
-      "head": "d41cff4fda18dd4a9c7d3b43d91cdc216cebfa9d",
-      "outcome": "updated",
-      "reason": "The Vite plugin now compiles React slot elements into plain elements (#49). The skill's Precompiled definition entry says so, and how to write slots that compile: props written out, not spread, and asChild around a literal element. No API, warning or error the skill documents changed.",
+      "head": "354421bb74cc1b9855112c4c6a2f3d6c3ea7018a",
+      "outcome": "no-change",
+      "reason": "README wording only: the Zero JavaScript paragraph is shorter, and says the same as the skill.",
       "evidence": [
-        "Changed: README.md at d41cff4fda18dd4a9c7d3b43d91cdc216cebfa9d"
+        "Changed: README.md at 354421bb74cc1b9855112c4c6a2f3d6c3ea7018a"
       ]
     },
     "source:packages/angular/finish-dist.ts": {
