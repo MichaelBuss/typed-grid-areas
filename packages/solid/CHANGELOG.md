@@ -1,5 +1,12 @@
 # @typed-grid-areas/solid
 
+## 0.1.8
+
+### Patch Changes
+
+- Updated dependencies [[`57e40b9`](https://github.com/MichaelBuss/typed-grid-areas/commit/57e40b9ec260a194fe01b945ae99274f361f4b1a), [`42baaa0`](https://github.com/MichaelBuss/typed-grid-areas/commit/42baaa04967d59639d3924e687f9ae45a804d3fb)]:
+  - typed-grid-areas@0.8.0
+
 ## 0.1.7
 
 ### Patch Changes
