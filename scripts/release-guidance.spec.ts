@@ -60,7 +60,9 @@ describe("shipped paths", () => {
   it("count the sources a build tool without a tsconfig.build.json compiles, from the workspace's buildSources", () => {
     // Svelte builds with svelte-package from src/lib.
     expect(shipping("packages/svelte/src/lib/Grid.svelte")).toEqual(["@typed-grid-areas/svelte"]);
-    expect(shipping("packages/svelte/src/lib/styleOwners.ts")).toEqual(["@typed-grid-areas/svelte"]);
+    expect(shipping("packages/svelte/src/lib/styleOwners.ts")).toEqual([
+      "@typed-grid-areas/svelte",
+    ]);
     expect(shipping("packages/svelte/src/fixtures/Checked.svelte")).toEqual([]);
     expect(shipping("packages/svelte/src/types/GridComponentTypes.svelte")).toEqual([]);
     expect(shipping("packages/svelte/src/serverRender.node.spec.ts")).toEqual([]);
