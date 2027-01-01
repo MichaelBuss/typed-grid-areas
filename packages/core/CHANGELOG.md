@@ -1,5 +1,15 @@
 # typed-grid-areas
 
+## 0.8.0
+
+### Minor Changes
+
+- [#108](https://github.com/MichaelBuss/typed-grid-areas/pull/108) [`42baaa0`](https://github.com/MichaelBuss/typed-grid-areas/commit/42baaa04967d59639d3924e687f9ae45a804d3fb) Thanks [@MichaelBuss](https://github.com/MichaelBuss)! - A precompiled definition no longer carries its CSS text in the JavaScript. The CSS is only a stylesheet now. Lit needs the text for its shadow roots, so the plugin keeps it when `@typed-grid-areas/lit` is installed, or when you set `inlineCss: true`. In the core's adapter entry, `precompiledDefinition(definition, css?)` takes the CSS as an optional second argument.
+
+### Patch Changes
+
+- [#110](https://github.com/MichaelBuss/typed-grid-areas/pull/110) [`57e40b9`](https://github.com/MichaelBuss/typed-grid-areas/commit/57e40b9ec260a194fe01b945ae99274f361f4b1a) Thanks [@MichaelBuss](https://github.com/MichaelBuss)! - The reference now has a short "Precompiling with Vite" note in each adapter's section.
+
 ## 0.7.0
 
 ### Minor Changes

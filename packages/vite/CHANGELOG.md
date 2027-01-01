@@ -1,5 +1,17 @@
 # @typed-grid-areas/vite
 
+## 0.3.0
+
+### Minor Changes
+
+- [#108](https://github.com/MichaelBuss/typed-grid-areas/pull/108) [`42baaa0`](https://github.com/MichaelBuss/typed-grid-areas/commit/42baaa04967d59639d3924e687f9ae45a804d3fb) Thanks [@MichaelBuss](https://github.com/MichaelBuss)! - A precompiled definition no longer carries its CSS text in the JavaScript. The CSS is only a stylesheet now. Lit needs the text for its shadow roots, so the plugin keeps it when `@typed-grid-areas/lit` is installed, or when you set `inlineCss: true`. In the core's adapter entry, `precompiledDefinition(definition, css?)` takes the CSS as an optional second argument.
+
+### Patch Changes
+
+- [#115](https://github.com/MichaelBuss/typed-grid-areas/pull/115) [`ff8db62`](https://github.com/MichaelBuss/typed-grid-areas/commit/ff8db62a8e1287b988c62030f8887cdb5594f7b8) Thanks [@MichaelBuss](https://github.com/MichaelBuss)! - The built `index.html` now links the grid stylesheet of each chunk your app loads with `import()`, when that stylesheet holds only grid CSS. Analog server-renders its lazy pages into that file, so their grids now have their layout before JavaScript runs. A lazy stylesheet with other CSS still loads from JavaScript.
+- Updated dependencies [[`57e40b9`](https://github.com/MichaelBuss/typed-grid-areas/commit/57e40b9ec260a194fe01b945ae99274f361f4b1a), [`42baaa0`](https://github.com/MichaelBuss/typed-grid-areas/commit/42baaa04967d59639d3924e687f9ae45a804d3fb)]:
+  - typed-grid-areas@0.8.0
+
 ## 0.2.1
 
 ### Patch Changes
