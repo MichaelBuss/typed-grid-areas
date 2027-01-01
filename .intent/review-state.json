@@ -254,15 +254,15 @@
       ]
     },
     "source:packages/react/vitest.config.ts": {
-      "fingerprint": "4e8432200f2fc28814dbbc9c49c8eaa79776da54a1c524ec21168bfeda822628",
+      "fingerprint": "a232875a286c8c2d551eab132e616c97b379e4b8ad596f8016e5c24ee9bd2fa5",
       "snapshot": {
-        "packages/react/vitest.config.ts": "c91d4805d186a0b3766fd45f8196f785a2edecaa8e82b89483137c5388ee06d3"
+        "packages/react/vitest.config.ts": "d4d40fdbdc0c231c04fc2ef1d5c75bd8643c21cd7f6c8d0450854b6f9d559df3"
       },
-      "head": "a386e675c92965822ad8aa175445960d6bd5495c",
+      "head": "89693e2b0962db0c0c4fee9acefb652634e062c1",
       "outcome": "no-change",
-      "reason": "The skill's guidance on precompiled definitions still holds: these changes run the acceptance and conformance suites with precompiled definitions, make the plugin work after Analog's Angular plugin, and add a Zero JavaScript table to the README and REFERENCE.md. No API, warning or error message the skill documents changed.",
+      "reason": "Test setup only: the packed-package specs now pack each package once per run. Nothing a consumer sees changes.",
       "evidence": [
-        "Changed: packages/react/vitest.config.ts at a386e675c92965822ad8aa175445960d6bd5495c"
+        "Changed: packages/react/vitest.config.ts at 89693e2b0962db0c0c4fee9acefb652634e062c1"
       ]
     },
     "source:GLOSSARY.md": {
@@ -794,15 +794,15 @@
       ]
     },
     "source:packages/acceptance/src/packaging.ts": {
-      "fingerprint": "0b4c7b2387373b213ad962b2ae12e3d1d3798f2fbc98e219b61c42b907334193",
+      "fingerprint": "36ea00b861fd609789a5785316d6d7480dc4a7d4933fa7d4394aeff95bd22d5e",
       "snapshot": {
-        "packages/acceptance/src/packaging.ts": "93b027ae42830f94e7735c7ff5780dd7d954cea6666a752200a7b77ab7d00f89"
+        "packages/acceptance/src/packaging.ts": "39d4d0492c363d57c5225532d72540c56996be82538853d4c87eecf1b1796959"
       },
-      "head": "dd28d95c9134d225ba076459990545eac6a1cf08",
+      "head": "89693e2b0962db0c0c4fee9acefb652634e062c1",
       "outcome": "no-change",
-      "reason": "Test-only change: the adapter conformance suite and shared test helpers. No adapter or core behaviour, API or docs changed, so the guidance still holds.",
+      "reason": "Test setup only: the packed-package specs now pack each package once per run. Nothing a consumer sees changes.",
       "evidence": [
-        "Changed: packages/acceptance/src/packaging.ts at dd28d95c9134d225ba076459990545eac6a1cf08"
+        "Changed: packages/acceptance/src/packaging.ts at 89693e2b0962db0c0c4fee9acefb652634e062c1"
       ]
     },
     "source:packages/acceptance/src/readme.ts": {
@@ -1058,15 +1058,15 @@
       ]
     },
     "source:packages/lit/vitest.config.ts": {
-      "fingerprint": "5d8f6a761362a0ca7832ffe4263803df8d72812cd6fecc811adf385fcf3eb0f2",
+      "fingerprint": "f872e66c6c6b76725d27782dc632254c486daa79730bca38130968077efd1523",
       "snapshot": {
-        "packages/lit/vitest.config.ts": "37c869468c29ae2b998b64a658fc0d8b3f135209b4ff391af33c3c95373fd676"
+        "packages/lit/vitest.config.ts": "fb189f93ac17f1f5c85389066bd536015a9330c033e652ba30c4d4d6dd2387f6"
       },
-      "head": "78a71d806567bb876cace6c70024d461831c6ff7",
-      "outcome": "updated",
-      "reason": "errors.md covers the new Lit error and the inlineCss option; the rest of the skill (precompiled definitions, strict, SFC order) still holds",
+      "head": "89693e2b0962db0c0c4fee9acefb652634e062c1",
+      "outcome": "no-change",
+      "reason": "Test setup only: the packed-package specs now pack each package once per run. Nothing a consumer sees changes.",
       "evidence": [
-        "Changed: packages/lit/vitest.config.ts at 78a71d806567bb876cace6c70024d461831c6ff7"
+        "Changed: packages/lit/vitest.config.ts at 89693e2b0962db0c0c4fee9acefb652634e062c1"
       ]
     },
     "source:packages/octane/src/__snapshots__/output.css": {
@@ -1094,15 +1094,15 @@
       ]
     },
     "source:packages/octane/vitest.config.ts": {
-      "fingerprint": "28d4d8d5a50a6be13b8758d38c38cfb5f08c540e01c505b32b7bc674863cd40b",
+      "fingerprint": "b757d5fc248440e7530551635cb85cb2170791521c2bec3e77d967e95e0d0055",
       "snapshot": {
-        "packages/octane/vitest.config.ts": "4da130c01b32cfa98062d06dde87bfb3caa8e207a8bcf6643de7da6c0d3998ed"
+        "packages/octane/vitest.config.ts": "0eeb3363474540601c4744deecff523ca8c50ca33d3b8fdb0958d258503ceec4"
       },
-      "head": "a386e675c92965822ad8aa175445960d6bd5495c",
+      "head": "89693e2b0962db0c0c4fee9acefb652634e062c1",
       "outcome": "no-change",
-      "reason": "The skill's guidance on precompiled definitions still holds: these changes run the acceptance and conformance suites with precompiled definitions, make the plugin work after Analog's Angular plugin, and add a Zero JavaScript table to the README and REFERENCE.md. No API, warning or error message the skill documents changed.",
+      "reason": "Test setup only: the packed-package specs now pack each package once per run. Nothing a consumer sees changes.",
       "evidence": [
-        "Changed: packages/octane/vitest.config.ts at a386e675c92965822ad8aa175445960d6bd5495c"
+        "Changed: packages/octane/vitest.config.ts at 89693e2b0962db0c0c4fee9acefb652634e062c1"
       ]
     },
     "source:packages/preact/src/__snapshots__/output.css": {
@@ -1130,15 +1130,15 @@
       ]
     },
     "source:packages/preact/vitest.config.ts": {
-      "fingerprint": "78fc0492767a694dd95034b61ed7b486b8d90a7716cfe72a501ed67e61965dec",
+      "fingerprint": "36e5657582b3494ad702985ecef5719537321bc96c393387375e95c6e42167c0",
       "snapshot": {
-        "packages/preact/vitest.config.ts": "789db7e81e7832bf828fe15a4408be82aa0f56fcc4546d1b068c982430c5976b"
+        "packages/preact/vitest.config.ts": "8b8e5a9d8bbc8552d2771bb67502a90484caebd480e3911338bf9e162f5c62af"
       },
-      "head": "a386e675c92965822ad8aa175445960d6bd5495c",
+      "head": "89693e2b0962db0c0c4fee9acefb652634e062c1",
       "outcome": "no-change",
-      "reason": "The skill's guidance on precompiled definitions still holds: these changes run the acceptance and conformance suites with precompiled definitions, make the plugin work after Analog's Angular plugin, and add a Zero JavaScript table to the README and REFERENCE.md. No API, warning or error message the skill documents changed.",
+      "reason": "Test setup only: the packed-package specs now pack each package once per run. Nothing a consumer sees changes.",
       "evidence": [
-        "Changed: packages/preact/vitest.config.ts at a386e675c92965822ad8aa175445960d6bd5495c"
+        "Changed: packages/preact/vitest.config.ts at 89693e2b0962db0c0c4fee9acefb652634e062c1"
       ]
     },
     "source:packages/react/src/__snapshots__/output.css": {
@@ -1190,15 +1190,15 @@
       ]
     },
     "source:packages/solid/vitest.config.ts": {
-      "fingerprint": "9f32208807d05937380913358780a2411d7db1dafb6c7e62a4e2971e051cd5e2",
+      "fingerprint": "279c90ddaf909d7b8b2c2eecf43077bc0d0b2af734afc78fb10e6855511c01ad",
       "snapshot": {
-        "packages/solid/vitest.config.ts": "f6f6bee8fe84a5b605f159cc863f63d8db6fc2be40247b817c805aafc7e3d722"
+        "packages/solid/vitest.config.ts": "5b31270314c69acea55c8b8b1e8eed872204523d8f28c37726fd2a179936f528"
       },
-      "head": "a386e675c92965822ad8aa175445960d6bd5495c",
+      "head": "89693e2b0962db0c0c4fee9acefb652634e062c1",
       "outcome": "no-change",
-      "reason": "The skill's guidance on precompiled definitions still holds: these changes run the acceptance and conformance suites with precompiled definitions, make the plugin work after Analog's Angular plugin, and add a Zero JavaScript table to the README and REFERENCE.md. No API, warning or error message the skill documents changed.",
+      "reason": "Test setup only: the packed-package specs now pack each package once per run. Nothing a consumer sees changes.",
       "evidence": [
-        "Changed: packages/solid/vitest.config.ts at a386e675c92965822ad8aa175445960d6bd5495c"
+        "Changed: packages/solid/vitest.config.ts at 89693e2b0962db0c0c4fee9acefb652634e062c1"
       ]
     },
     "source:packages/svelte/src/__snapshots__/output.css": {
@@ -1226,15 +1226,15 @@
       ]
     },
     "source:packages/svelte/vitest.config.ts": {
-      "fingerprint": "c8b88f03037af401939cbb7311cb2da19da494adbe7f0b56042ae1bffe83e96e",
+      "fingerprint": "16f1553e7ef88ae7e052bbec5ccba51b58bcd74f32321a0cb71eef4fadbe0671",
       "snapshot": {
-        "packages/svelte/vitest.config.ts": "1c108f5872e8396016857f962aa42e5b3bd06a91965b4b3ac58ebf83ddb4c3c1"
+        "packages/svelte/vitest.config.ts": "7116d6556d579e6f6db15a8d82420a6b0052d5264c61d6550a14a53d5b914205"
       },
-      "head": "a386e675c92965822ad8aa175445960d6bd5495c",
+      "head": "89693e2b0962db0c0c4fee9acefb652634e062c1",
       "outcome": "no-change",
-      "reason": "The skill's guidance on precompiled definitions still holds: these changes run the acceptance and conformance suites with precompiled definitions, make the plugin work after Analog's Angular plugin, and add a Zero JavaScript table to the README and REFERENCE.md. No API, warning or error message the skill documents changed.",
+      "reason": "Test setup only: the packed-package specs now pack each package once per run. Nothing a consumer sees changes.",
       "evidence": [
-        "Changed: packages/svelte/vitest.config.ts at a386e675c92965822ad8aa175445960d6bd5495c"
+        "Changed: packages/svelte/vitest.config.ts at 89693e2b0962db0c0c4fee9acefb652634e062c1"
       ]
     },
     "source:packages/vue/src/__snapshots__/output.css": {
@@ -1262,15 +1262,15 @@
       ]
     },
     "source:packages/vue/vitest.config.ts": {
-      "fingerprint": "414b3e26fa451d1548b4986859b6cd2bf4cd5f73ab62732614faf781fe758d6b",
+      "fingerprint": "8421e62852c20da7a8c9e3042fc068edfe09e9a8b5c8812de6ed8e01a79efe1d",
       "snapshot": {
-        "packages/vue/vitest.config.ts": "e54a8f4d0861dddaf38b2ea99f1f99ec58e10d59ad14ea242a42cbc19edd1e3b"
+        "packages/vue/vitest.config.ts": "a427f71de77b0ac09afe7aed589c7039bea5379703313f72cd4dc19a94ce5bed"
       },
-      "head": "a386e675c92965822ad8aa175445960d6bd5495c",
+      "head": "89693e2b0962db0c0c4fee9acefb652634e062c1",
       "outcome": "no-change",
-      "reason": "The skill's guidance on precompiled definitions still holds: these changes run the acceptance and conformance suites with precompiled definitions, make the plugin work after Analog's Angular plugin, and add a Zero JavaScript table to the README and REFERENCE.md. No API, warning or error message the skill documents changed.",
+      "reason": "Test setup only: the packed-package specs now pack each package once per run. Nothing a consumer sees changes.",
       "evidence": [
-        "Changed: packages/vue/vitest.config.ts at a386e675c92965822ad8aa175445960d6bd5495c"
+        "Changed: packages/vue/vitest.config.ts at 89693e2b0962db0c0c4fee9acefb652634e062c1"
       ]
     },
     "source:packages/vite/src/fixtures/shims.d.ts": {
@@ -1607,6 +1607,18 @@
       "reason": "REFERENCE.md gained server-only rows for Angular and Lit and a note on TanStack Start and React Router, and test files changed. How agents use the library is the same; the skill already says server-only grids ship no JavaScript and warn only in React.",
       "evidence": [
         "Changed: packages/angular/src/test-utils/renderOnServer.ts at d9e3f590e65dc6abde58ca4f6b2cc6e8d6bf8502"
+      ]
+    },
+    "source:packages/acceptance/src/packOnce.ts": {
+      "fingerprint": "d2a68db6be6c4f624484b6cd9a7dca8030488c9acbe016914680729c81cacece",
+      "snapshot": {
+        "packages/acceptance/src/packOnce.ts": "90e467e8065d4e54c6c0b3dde94cfcf4cd9fded1983d2946b139d94757b844e8"
+      },
+      "head": "89693e2b0962db0c0c4fee9acefb652634e062c1",
+      "outcome": "no-change",
+      "reason": "Test setup only: the packed-package specs now pack each package once per run. Nothing a consumer sees changes.",
+      "evidence": [
+        "Changed: packages/acceptance/src/packOnce.ts at 89693e2b0962db0c0c4fee9acefb652634e062c1"
       ]
     }
   }
