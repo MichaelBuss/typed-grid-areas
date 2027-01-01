@@ -8,11 +8,21 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { compileWithReactCompiler } from "./test-utils/reactCompiler.ts";
 
-const sourcePath = resolve(__dirname, "gridComponent.tsx");
+/** Every source file that declares components: both builds' grid roots, and what they share. */
+const sourcePaths = [
+  "components.tsx",
+  "gridComponent.tsx",
+  "gridComponent.server.tsx",
+  "slotCheck.client.tsx",
+].map(file => resolve(__dirname, file));
 
 describe("the React adapter under React Compiler", () => {
   it("compiles every component it creates, without errors or bailouts", async () => {
-    const { events } = await compileWithReactCompiler(readFileSync(sourcePath, "utf8"), sourcePath);
+    const events = [];
+    for (const sourcePath of sourcePaths) {
+      const compiled = await compileWithReactCompiler(readFileSync(sourcePath, "utf8"), sourcePath);
+      events.push(...compiled.events);
+    }
 
     const problems = events.flatMap(event => {
       const line = "fnLoc" in event ? event.fnLoc?.start.line : undefined;
@@ -33,7 +43,9 @@ describe("the React adapter under React Compiler", () => {
     const compiled = events.flatMap(event =>
       event.kind === "CompileSuccess" ? [event.fnName] : [],
     );
-    // The grid root, a slot, and the root of a nested grid.
-    expect(compiled).toEqual(expect.arrayContaining(["Root", "SlotComponent", "NestedRoot"]));
+    // Each build's grid root, a slot, the root of a nested grid, and the Server Components slot check.
+    expect(compiled.sort()).toEqual(
+      ["GridSlotCheck", "NestedRoot", "Root", "Root", "SlotComponent"].sort(),
+    );
   });
 });
