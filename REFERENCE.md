@@ -671,7 +671,7 @@ bundle. A `ref` on the grid needs a Client Component, as on any element.
 
 ### Precompiling with Vite
 
-Add `typedGridAreas()` to `vite.config` and each `defineLayout` call is precompiled at build time. The grid renders the same HTML, but its CSS is a stylesheet and the CSS code leaves your bundle. See [Precompiling with Vite](#precompiling-with-vite-typed-grid-areasvite).
+Add `typedGridAreas()` to `vite.config` and each `defineLayout` call is precompiled at build time. The grid renders the same HTML, but its CSS is a stylesheet and the CSS code leaves your bundle. The plugin also compiles slot elements such as `<Card.icon>` into the plain elements they render, so no slot component runs. See [Precompiling with Vite](#precompiling-with-vite-typed-grid-areasvite).
 
 ## Examples: PreferenceCard and ID card
 
@@ -1595,6 +1595,52 @@ that file. Grid CSS only styles its own grids, so loading it early changes
 nothing else. Hot reload works: editing a definition updates the grid in the
 browser without a page reload.
 
+### Compiled slots (React)
+
+In React JSX, the plugin also compiles each slot element into the element
+the slot component renders. The DOM is the same, but no slot component runs:
+
+```tsx
+import { defineLayout } from "typed-grid-areas";
+import { createGridComponent } from "@typed-grid-areas/react";
+
+const Card = createGridComponent(
+  defineLayout({ areas: ["icon", "title"], layouts: [{ template: "icon title" }] }),
+);
+
+// You write:
+export const written = <Card.icon className="p-2">★</Card.icon>;
+// The build compiles it into:
+export const compiled = (
+  <div className="p-2" data-area="icon">
+    ★
+  </div>
+);
+```
+
+- A nested grid's slot compiles through its path: `<Card.content.icon>`
+  gets the inner grid's area, `data-area="icon"`.
+- `asChild` compiles when its only child is a literal element such as
+  `<label>`: the slot's props merge onto it as Radix `Slot` merges them.
+  Around a component or an expression, the slot stays a component.
+- The grid's root (`<Card>`, and `<Card.content>` for a nested grid) is not
+  compiled: it owns the size container and the development check.
+- A slot element with a spread (`{...props}`) stays a component, since the
+  spread could hold `asChild`. So does a slot whose handler or `ref` is set
+  on both the slot and its `asChild` child.
+
+It compiles only where it can tell, at build time, that `Card` comes from
+`createGridComponent` over a precompiled definition, in this file or
+imported from another file of your app (not from a dependency). Where it
+can't tell, the slot stays a component, with no warning. It is on by
+default; `typedGridAreas({ compileSlots: false })` turns it off. Types are
+unchanged: TypeScript checks your source before the build compiles it.
+
+Today this saves work on each render, not bytes: the slot components are
+still in the bundle, since another file could use them. Preact and Solid
+slots are not compiled yet
+([#49](https://github.com/MichaelBuss/typed-grid-areas/issues/49)).
+
 ## Zero JavaScript
 
 The layout is CSS: no script measures or places anything, in any adapter.
@@ -1606,10 +1652,12 @@ What JavaScript the grid still costs depends on how the app is built:
 - **Precompiled** (`@typed-grid-areas/vite`): the build runs `defineLayout`.
   The CSS ships as a stylesheet, and the code that generates CSS leaves the
   bundle.
+  In React, slot elements compile into plain elements, so no slot component
+  runs ([Compiled slots](#compiled-slots-react)).
 
 | Framework or app                                          | Mode with no CSS code in the bundle | Setup                                           |
 | --------------------------------------------------------- | ----------------------------------- | ----------------------------------------------- |
-| React, Preact, Solid or Octane on Vite                    | Precompiled                         | `typedGridAreas()` in `vite.config`             |
+| React, Preact, Solid or Octane on Vite                    | Precompiled, React slots compiled   | `typedGridAreas()` in `vite.config`             |
 | Vue or Svelte on Vite                                     | Precompiled                         | `typedGridAreas()` before `vue()` or `svelte()` |
 | Lit on Vite                                               | Precompiled, CSS text kept ¹        | `typedGridAreas()` in `vite.config`             |
 | Angular on Vite (Analog)                                  | Precompiled                         | `typedGridAreas()` beside Analog's plugin       |
