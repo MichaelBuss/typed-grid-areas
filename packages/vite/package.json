@@ -35,7 +35,7 @@
     "prepack": "npm run build && cp ../../README.md ../../REFERENCE.md ../../LICENSE .",
     "test": "vitest run --project node",
     "test:browser": "vitest run --project browser",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "npm run build -w @typed-grid-areas/preact && tsc --noEmit"
   },
   "peerDependencies": {
     "vite": "^8.0.0"
