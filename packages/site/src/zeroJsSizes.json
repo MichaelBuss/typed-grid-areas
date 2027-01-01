@@ -39,13 +39,13 @@
       },
       "grid": {
         "raw": 57466,
-        "gzip": 21473,
+        "gzip": 21472,
         "css": {
           "raw": 0,
           "gzip": 0
         },
         "libraryRaw": 34555,
-        "libraryGzip": 12254
+        "libraryGzip": 12253
       }
     },
     "vue": {
@@ -126,6 +126,26 @@
         },
         "libraryRaw": 18327,
         "libraryGzip": 6511
+      }
+    },
+    "angular": {
+      "none": {
+        "raw": 93095,
+        "gzip": 31036,
+        "css": {
+          "raw": 0,
+          "gzip": 0
+        }
+      },
+      "grid": {
+        "raw": 133528,
+        "gzip": 44840,
+        "css": {
+          "raw": 0,
+          "gzip": 0
+        },
+        "libraryRaw": 40433,
+        "libraryGzip": 13804
       }
     }
   }

@@ -55,10 +55,11 @@ Vite, minified. Sizes are gzipped JavaScript.
 
 ### The other frameworks
 
-The same measurement for Svelte, Vue, Preact, Solid and Lit: one page with a
+The same measurement for Svelte, Vue, Preact, Solid, Lit and Angular: one page with a
 PreferenceCard (a grid with a nested grid, optional areas and a breakpoint),
 against a page that has the same boxes and no grid library. Built with Vite,
-minified, gzipped. The framework's own code is in both builds.
+minified, gzipped. The framework's own code is in both builds. Angular is
+built with `ng build` in production mode, the others with Vite.
 
 | Framework | Without the library | With the grid | Of which typed-grid-areas | Server-only grid |
 | --------- | ------------------- | ------------- | ------------------------- | ---------------- |
@@ -66,14 +67,16 @@ minified, gzipped. The framework's own code is in both builds.
 | Vue       | {kB(sizes.others.vue.none.gzip)}    | {kB(sizes.others.vue.grid.gzip)}    | {kB(sizes.others.vue.grid.libraryGzip)}    | 0 kB |
 | Preact    | {kB(sizes.others.preact.none.gzip)} | {kB(sizes.others.preact.grid.gzip)} | {kB(sizes.others.preact.grid.libraryGzip)} | 0 kB |
 | Solid     | {kB(sizes.others.solid.none.gzip)}  | {kB(sizes.others.solid.grid.gzip)}  | {kB(sizes.others.solid.grid.libraryGzip)}  | 0 kB |
+| Angular   | {kB(sizes.others.angular.none.gzip)} | {kB(sizes.others.angular.grid.gzip)} | {kB(sizes.others.angular.grid.libraryGzip)} | 0 kB |
 | Lit       | {kB(sizes.others.lit.none.gzip)}    | {kB(sizes.others.lit.grid.gzip)}    | {kB(sizes.others.lit.grid.libraryGzip)}    | 0 kB |
 
 - "Server-only grid" is 0 kB because the tested server-only page has no
   `<script>` at all. The "with the grid" column is the page hydrated.
 - These are the grid as the runtime builds it. The Vite plugin is not
   measured here except for React.
-- **Angular is not measured.** It builds with its own toolchain, and no
-  script here builds it.
+- Angular's share is larger because the directives use Angular features
+  (signals, effects, dependency injection) that the plain page leaves out.
+  Those are Angular's code, counted here as the grid's.
 - **TanStack Start and React Router are not measured.** Their server-only
   mode is not tested (see above).
 - These are small pages built with Vite, not the framework apps. An app that
@@ -84,7 +87,7 @@ minified, gzipped. The framework's own code is in both builds.
 
 `packages/site/scripts/download-sizes.ts` builds the same React page with Vite
 three ways, sums the JavaScript files in each build's output, and gzips
-them. It then builds the other frameworks' pages the same way, with and without the grid. It writes `src/zeroJsSizes.json`, which this page reads. Run it again
+them. It then builds the other frameworks' pages the same way, with and without the grid (Angular with `ng build`). It writes `src/zeroJsSizes.json`, which this page reads. Run it again
 with:
 
 ```sh

@@ -13,14 +13,17 @@
  *
  * The same is done for the other frameworks that build with Vite (Svelte, Vue,
  * Preact, Solid, Lit): a page with no grid library, and the same page with one
- * PreferenceCard grid (`others` in the JSON). Angular is not measured here: it
- * builds with its own toolchain.
+ * PreferenceCard grid (`others` in the JSON). Angular has its own toolchain:
+ * its two pages are built with `ng build` (`buildAngular`), and the result is
+ * the same shape.
  *
  * Size is the minified JavaScript Vite writes, raw and gzipped, and the
  * stylesheet when there is one. The
  * library's share is a build minus the `none` build.
  */
-import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { mkdirSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { gzipSync } from "node:zlib";
@@ -376,6 +379,131 @@ async function measureOthers() {
   return result;
 }
 
+const angularMain = {
+  none: `import { bootstrapApplication } from "@angular/platform-browser";
+import { Component } from "@angular/core";
+@Component({
+  selector: "app-root",
+  template: \`<main><div><div>icon</div><div>info</div></div><div><div>tag</div></div></main>\`,
+})
+class App {}
+bootstrapApplication(App);
+`,
+  grid: `import { bootstrapApplication } from "@angular/platform-browser";
+import { Component } from "@angular/core";
+import { createGrid, TgaArea, TgaGrid } from "@typed-grid-areas/angular";
+import { card, content } from "./designs";
+const Content = createGrid(content);
+const Card = createGrid(card, { nest: { content: Content } });
+@Component({
+  selector: "app-root",
+  imports: [TgaGrid, TgaArea],
+  template: \`<main>
+    <div [tgaGrid]="Card">
+      <div [tgaGrid]="Card.content">
+        <span [tgaArea]="Card.content.icon">i</span>
+        <div [tgaArea]="Card.content.information">info</div>
+        <span [tgaArea]="Card.content.cardTag">tag</span>
+      </div>
+    </div>
+  </main>\`,
+})
+class App {
+  protected readonly Card = Card;
+}
+bootstrapApplication(App);
+`,
+};
+
+/** Builds one Angular page with `ng build` (production), and sums what it wrote. */
+function buildAngular(name: "none" | "grid"): Sizes {
+  const root = join(work, `angular-${name}`);
+  rmSync(root, { recursive: true, force: true });
+  mkdirSync(join(root, "src"), { recursive: true });
+  writeFileSync(join(root, "src", "main.ts"), angularMain[name]);
+  writeFileSync(join(root, "src", "designs.ts"), definitions);
+  // The workspace package ships only its built `dist`: link that as the package.
+  mkdirSync(join(root, "node_modules", "@typed-grid-areas"), { recursive: true });
+  symlinkSync(
+    join(site, "..", "angular", "dist"),
+    join(root, "node_modules", "@typed-grid-areas", "angular"),
+  );
+  writeFileSync(join(root, "src", "index.html"), `<app-root></app-root>`);
+  writeFileSync(
+    join(root, "tsconfig.json"),
+    JSON.stringify({
+      compilerOptions: {
+        target: "ES2022",
+        module: "ES2022",
+        moduleResolution: "bundler",
+        strict: true,
+        skipLibCheck: true,
+      },
+      files: ["src/main.ts"],
+    }),
+  );
+  writeFileSync(
+    join(root, "angular.json"),
+    JSON.stringify({
+      version: 1,
+      cli: { analytics: false },
+      projects: {
+        app: {
+          projectType: "application",
+          root: "",
+          sourceRoot: "src",
+          architect: {
+            build: {
+              builder: "@angular/build:application",
+              options: {
+                browser: "src/main.ts",
+                tsConfig: "tsconfig.json",
+                index: "src/index.html",
+                outputHashing: "none",
+              },
+            },
+          },
+        },
+      },
+    }),
+  );
+  execFileSync(
+    process.execPath,
+    [
+      join(
+        dirname(createRequire(import.meta.url).resolve("@angular/cli/package.json")),
+        "bin",
+        "ng.js",
+      ),
+      "build",
+      "app",
+    ],
+    {
+      cwd: root,
+      stdio: "inherit",
+    },
+  );
+  let raw = 0;
+  let gzip = 0;
+  const out = join(root, "dist", "app", "browser");
+  for (const file of readdirSync(out)) {
+    if (!file.endsWith(".js")) continue;
+    const bytes = readFileSync(join(out, file));
+    raw += bytes.length;
+    gzip += gzipSync(bytes).length;
+  }
+  return { raw, gzip, css: { raw: 0, gzip: 0 } };
+}
+
+async function measureAngular() {
+  const none = buildAngular("none");
+  const grid = buildAngular("grid");
+  return {
+    none,
+    grid: { ...grid, libraryRaw: grid.raw - none.raw, libraryGzip: grid.gzip - none.gzip },
+  };
+}
+
 const none = await measure("none");
 const runtime = await measure("runtime");
 const precompiled = await measure("precompiled");
@@ -392,7 +520,7 @@ writeFileSync(
       none,
       runtime: share(runtime),
       precompiled: share(precompiled),
-      others: await measureOthers(),
+      others: { ...(await measureOthers()), angular: await measureAngular() },
     },
     undefined,
     2,
