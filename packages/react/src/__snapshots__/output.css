@@ -1,32 +1,72 @@
 @layer typed-grid-areas {
-  :where([data-grid-id="tga-1kjrfq5"]) { display: grid; }
-  :where([data-grid-id="tga-1kjrfq5"]) > :where([data-area]) { --tga-over: none; }
-  :where([data-grid-id="tga-1kjrfq5"]) > :where([data-area="input"]) { grid-area: input; }
-  :where([data-grid-id="tga-1kjrfq5"]) > :where([data-area="content"]) { grid-area: content; }
-  :where([data-grid-id="tga-1kjrfq5"]) > :where([data-area="aside"]) { grid-area: aside; }
-  :where([data-grid-id="tga-1kjrfq5"]) { grid-template-areas: "input content aside"; }
-  :where([data-grid-id="tga-1kjrfq5"]:not(:has(> [data-area="input"]))) { grid-template-areas: "content aside"; }
+  :where([data-grid-id="tga-1kjrfq5"]) {
+    display: grid;
+  }
+  :where([data-grid-id="tga-1kjrfq5"]) > :where([data-area]) {
+    --tga-over: none;
+  }
+  :where([data-grid-id="tga-1kjrfq5"]) > :where([data-area="input"]) {
+    grid-area: input;
+  }
+  :where([data-grid-id="tga-1kjrfq5"]) > :where([data-area="content"]) {
+    grid-area: content;
+  }
+  :where([data-grid-id="tga-1kjrfq5"]) > :where([data-area="aside"]) {
+    grid-area: aside;
+  }
+  :where([data-grid-id="tga-1kjrfq5"]) {
+    grid-template-areas: "input content aside";
+  }
+  :where([data-grid-id="tga-1kjrfq5"]:not(:has(> [data-area="input"]))) {
+    grid-template-areas: "content aside";
+  }
 }
 
 @layer typed-grid-areas {
-  :where([data-grid-id="tga-c5r3m0"]) { display: grid; }
-  :where([data-grid-id="tga-c5r3m0"]) > :where([data-area]) { --tga-over: none; }
-  :where([data-grid-id="tga-c5r3m0"]) > :where([data-area="icon"]) { grid-area: icon; }
-  :where([data-grid-id="tga-c5r3m0"]) > :where([data-area="title"]) { grid-area: title; }
-  :where([data-grid-id="tga-c5r3m0"]) { grid-template-areas: "icon title"; }
-  :where([data-grid-id="tga-c5r3m0"]:not(:has(> [data-area="icon"]))) { grid-template-areas: "title"; }
+  :where([data-grid-id="tga-c5r3m0"]) {
+    display: grid;
+  }
+  :where([data-grid-id="tga-c5r3m0"]) > :where([data-area]) {
+    --tga-over: none;
+  }
+  :where([data-grid-id="tga-c5r3m0"]) > :where([data-area="icon"]) {
+    grid-area: icon;
+  }
+  :where([data-grid-id="tga-c5r3m0"]) > :where([data-area="title"]) {
+    grid-area: title;
+  }
+  :where([data-grid-id="tga-c5r3m0"]) {
+    grid-template-areas: "icon title";
+  }
+  :where([data-grid-id="tga-c5r3m0"]:not(:has(> [data-area="icon"]))) {
+    grid-template-areas: "title";
+  }
 }
 
 @layer typed-grid-areas {
-  :where([data-grid-id="tga-13nael0"]) { display: grid; }
-  :where([data-grid-id="tga-13nael0"]) > :where([data-area]) { --tga-over: none; }
-  :where([data-grid-id="tga-13nael0"]) > :where([data-area="icon"]) { grid-area: icon; }
-  :where([data-grid-id="tga-13nael0"]) > :where([data-area="info"]) { grid-area: info; }
-  :where([data-grid-id="tga-13nael0"]) { grid-template-areas: "info"; }
+  :where([data-grid-id="tga-13nael0"]) {
+    display: grid;
+  }
+  :where([data-grid-id="tga-13nael0"]) > :where([data-area]) {
+    --tga-over: none;
+  }
+  :where([data-grid-id="tga-13nael0"]) > :where([data-area="icon"]) {
+    grid-area: icon;
+  }
+  :where([data-grid-id="tga-13nael0"]) > :where([data-area="info"]) {
+    grid-area: info;
+  }
+  :where([data-grid-id="tga-13nael0"]) {
+    grid-template-areas: "info";
+  }
   @container grid-tga-13nael0 (min-width: 24rem) {
-  :where([data-grid-id="tga-13nael0"]) { grid-template-areas: "icon info"; }
-}
+    :where([data-grid-id="tga-13nael0"]) {
+      grid-template-areas: "icon info";
+    }
+  }
   @container grid-tga-13nael0 (not (min-width: 24rem)) {
-  :where([data-grid-id="tga-13nael0"]) > :where([data-area="icon"]) { display: none !important; }
-}
+    :where([data-grid-id="tga-13nael0"]) > :where([data-area="icon"]) {
+      display: none !important;
+    }
+  }
 }
