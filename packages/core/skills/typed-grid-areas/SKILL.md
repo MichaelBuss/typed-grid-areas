@@ -30,7 +30,7 @@ Use these terms, in code comments and in what you tell the user:
 - **Size query**: a named rule on the grid's height or aspect ratio at which a layout switches arrangement.
 - **Layer**: an area drawn over cells another area owns, written `base+layer` in a cell.
 - **Nested grid**: a grid that is the slot of an area in another grid.
-- **Precompiled definition**: a definition the Vite plugin (`@typed-grid-areas/vite`) turned into CSS at build time. Keep `defineLayout`'s argument to literals and top-level constants of the same file so it precompiles, in `.vue` and `.svelte` `<script>` blocks too (list `typedGridAreas()` before `vue()` or `svelte()`); a build warning names any that can't. In React, the plugin also compiles slot elements (`<Card.icon>`) of such grids into plain elements, with the same DOM; write slot props out rather than spreading them (`{...props}` keeps the slot a component), and give `asChild` a literal element child.
+- **Precompiled definition**: a definition the Vite plugin (`@typed-grid-areas/vite`) turned into CSS at build time. Keep `defineLayout`'s argument to literals and top-level constants of the same file so it precompiles, in `.vue` and `.svelte` `<script>` blocks too (list `typedGridAreas()` before `vue()` or `svelte()`); a build warning names any that can't. In React and Preact, the plugin also compiles slot elements (`<Card.icon>`) of such grids into plain elements, with the same DOM; write slot props out rather than spreading them (`{...props}` keeps the slot a component), and give `asChild` a literal element child.
 - **Adapter**: the package that renders grids in one UI framework (`@typed-grid-areas/react`, `/vue`, `/svelte`, `/solid`, `/preact`, `/angular`, `/lit`, `/octane`).
 
 ## Pick the branch
