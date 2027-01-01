@@ -3,10 +3,10 @@
   "baseline": "5c28744021dd9d569588d59c256162bbf08d0457",
   "items": {
     "skill:packages/core/skills/typed-grid-areas/SKILL.md": {
-      "fingerprint": "bdc59f4dd603df43aa386722bae11a96506b62e8d005b8738fdd138939c092cc",
+      "fingerprint": "f1cb6e410fef1f583c139f7a50090f4ff418eddab6491b75bb3a1fecbb85ed11",
       "snapshot": {
-        "REFERENCE.md": "1aa08ac430bdbf7149c7d6ef0672b3fbec031db80e9d1d5af06cf7d2e52903ad",
-        "packages/core/skills/typed-grid-areas/SKILL.md": "7590002393a2a13bfcb0c88344e71fec89e2b7215f97496aa5de807821f1c193",
+        "REFERENCE.md": "9984f4ac2529369c8c98377b113bd9be669d316a65fbbef2cd6d71f3f1e738b0",
+        "packages/core/skills/typed-grid-areas/SKILL.md": "5896aa44e4a286d0f93eb308a8d710e384e44e14f85d60a6e2ee39c681380e64",
         "packages/core/skills/typed-grid-areas/references/errors.md": "37115dbbeb387b36cb69393059198b45963f8bab4c1598e3e3e70eda5bf88d34",
         "packages/core/skills/typed-grid-areas/references/examples.md": "ba314316b8b9521630d7dce6e79225097eff49fdac93ea36299476e53369a733",
         "packages/core/src/adapter/slotCheck.ts": "51ed3cabde447005fb02cc130ce805de9bf9aa10462c7b322abbeb59a9a94106",
@@ -17,21 +17,21 @@
         "packages/core/src/sizeQueryProblem.ts": "475d640b4105b552665c8b915411451e49d954ec9940711a79e59bb98c211609",
         "packages/core/src/validateGridConfig.ts": "106d5c27bf9a9b49a1424907d517cbcec3ee9d1417fafdcd2179af3bfdab5404"
       },
-      "head": "8918493e87cca9cb7ed9bb64f38dce05ee97996f",
-      "outcome": "no-change",
-      "reason": "The skill says nothing about Analog or how stylesheets are linked; the plugin now links grid-only lazy CSS in index.html, which needs no change in how agents use the library.",
+      "head": "7b1644319d537537977941d5412b8b3b38e2443c",
+      "outcome": "updated",
+      "reason": "React grids now work in Server Components through the same import (the react-server export condition), and in development a small Client Component runs the slot check. SKILL.md step 8 gained one bullet: don't add \"use client\" for a grid's sake. REFERENCE.md documents it in the React section and adds a server-only grids table; the README mentions it. The rest of the skill still holds.",
       "evidence": [
-        "Changed: REFERENCE.md at 8918493e87cca9cb7ed9bb64f38dce05ee97996f"
+        "Changed: REFERENCE.md, packages/core/skills/typed-grid-areas/SKILL.md at 7b1644319d537537977941d5412b8b3b38e2443c"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "ac43d85151c4b359c5b4b1ca945d9bb3506adee397c4f99f377f1069fc66787c",
+      "fingerprint": "f7638eecd40d2d88eef3bcdd48b93efa7dab010114ab852cc641b25d7976cb1a",
       "snapshot": {
-        "REFERENCE.md": "1aa08ac430bdbf7149c7d6ef0672b3fbec031db80e9d1d5af06cf7d2e52903ad",
+        "REFERENCE.md": "9984f4ac2529369c8c98377b113bd9be669d316a65fbbef2cd6d71f3f1e738b0",
         "_artifacts/domain_map.yaml": "b860380083d88b4e652a56702d349bc68a9f96981c35aedb99c1ed765b64e660",
         "_artifacts/skill_spec.md": "41ff0c605a25d062ccc4020db2b618227934dca83f636683690c6223c2b1647d",
         "_artifacts/skill_tree.yaml": "89481ff89d779d732839e94451980d187fc23a75bb388c065faaf213df514acc",
-        "packages/core/skills/typed-grid-areas/SKILL.md": "7590002393a2a13bfcb0c88344e71fec89e2b7215f97496aa5de807821f1c193",
+        "packages/core/skills/typed-grid-areas/SKILL.md": "5896aa44e4a286d0f93eb308a8d710e384e44e14f85d60a6e2ee39c681380e64",
         "packages/core/skills/typed-grid-areas/references/errors.md": "37115dbbeb387b36cb69393059198b45963f8bab4c1598e3e3e70eda5bf88d34",
         "packages/core/skills/typed-grid-areas/references/examples.md": "ba314316b8b9521630d7dce6e79225097eff49fdac93ea36299476e53369a733",
         "packages/core/src/adapter/slotCheck.ts": "51ed3cabde447005fb02cc130ce805de9bf9aa10462c7b322abbeb59a9a94106",
@@ -42,11 +42,11 @@
         "packages/core/src/sizeQueryProblem.ts": "475d640b4105b552665c8b915411451e49d954ec9940711a79e59bb98c211609",
         "packages/core/src/validateGridConfig.ts": "106d5c27bf9a9b49a1424907d517cbcec3ee9d1417fafdcd2179af3bfdab5404"
       },
-      "head": "8918493e87cca9cb7ed9bb64f38dce05ee97996f",
-      "outcome": "no-change",
-      "reason": "The skill says nothing about Analog or how stylesheets are linked; the plugin now links grid-only lazy CSS in index.html, which needs no change in how agents use the library.",
+      "head": "7b1644319d537537977941d5412b8b3b38e2443c",
+      "outcome": "updated",
+      "reason": "React grids now work in Server Components through the same import (the react-server export condition), and in development a small Client Component runs the slot check. SKILL.md step 8 gained one bullet: don't add \"use client\" for a grid's sake. REFERENCE.md documents it in the React section and adds a server-only grids table; the README mentions it. The rest of the skill still holds.",
       "evidence": [
-        "Changed: REFERENCE.md at 8918493e87cca9cb7ed9bb64f38dce05ee97996f"
+        "Changed: REFERENCE.md, packages/core/skills/typed-grid-areas/SKILL.md at 7b1644319d537537977941d5412b8b3b38e2443c"
       ]
     },
     "source:skills/typed-grid-areas/SKILL.md": {
@@ -182,15 +182,15 @@
       ]
     },
     "source:packages/react/src/gridComponent.tsx": {
-      "fingerprint": "9185cf3d239df68ee6085d6de3cd28867282cd8332f2015f8770394a0ea4ae4f",
+      "fingerprint": "8cec17cf8bad7e9faa4605df9f1f8c88c20258da2800c14571f480a56b2ab38e",
       "snapshot": {
-        "packages/react/src/gridComponent.tsx": "198da800f1a08e6f3c8b2d490093bf0af6beeb821e9159f2434af5b862e9edd5"
+        "packages/react/src/gridComponent.tsx": "81bec05f7132a1aff51c39e8c230fb35ac969501d1d354e6a8a3acfca61190e8"
       },
-      "head": "49b1f7c15e1e8b91891a151bbaaec51dcf04e42d",
-      "outcome": "no-change",
-      "reason": "#66 moves the precompiled-definition check and the per-render style collector into typed-grid-areas/adapter. It is adapter-author API only; app-facing usage, defineLayout and adapter components are unchanged, so the skill's guidance still holds.",
+      "head": "7b1644319d537537977941d5412b8b3b38e2443c",
+      "outcome": "updated",
+      "reason": "React grids now work in Server Components through the same import (the react-server export condition), and in development a small Client Component runs the slot check. SKILL.md step 8 gained one bullet: don't add \"use client\" for a grid's sake. REFERENCE.md documents it in the React section and adds a server-only grids table; the README mentions it. The rest of the skill still holds.",
       "evidence": [
-        "Changed: packages/react/src/gridComponent.tsx at 49b1f7c15e1e8b91891a151bbaaec51dcf04e42d"
+        "Changed: packages/react/src/gridComponent.tsx at 7b1644319d537537977941d5412b8b3b38e2443c"
       ]
     },
     "source:packages/solid/src/gridComponent.tsx": {
@@ -314,15 +314,15 @@
       ]
     },
     "source:README.md": {
-      "fingerprint": "7e44fea452a74b650d9da3a54f6e1458b52104979474a52e53e46695160ea6ff",
+      "fingerprint": "15808ef33630b3318160e6425175a24d75e39197023971c41bd5ac8bceca575e",
       "snapshot": {
-        "README.md": "6760d050cbbdceef07f45a39e835c170fabff9991ef4c7455fd015bae77c328b"
+        "README.md": "4fb7a7df0db6cc385f7f29797a013abd0b13916050ec293730f293ec548e28ab"
       },
-      "head": "84b6ffe0b1f1e4b8a3c10cf126b0640199a8cd3c",
+      "head": "7b1644319d537537977941d5412b8b3b38e2443c",
       "outcome": "updated",
-      "reason": "Added a Mirroring section (the mirror option: & is the grid, what flips, no mirror for RTL), the mirror type error and dev warning in errors.md, and engine/mirror.ts as a source. Other changes (Vite input, acceptance checks, README line, glossary) need no further skill guidance.",
+      "reason": "React grids now work in Server Components through the same import (the react-server export condition), and in development a small Client Component runs the slot check. SKILL.md step 8 gained one bullet: don't add \"use client\" for a grid's sake. REFERENCE.md documents it in the React section and adds a server-only grids table; the README mentions it. The rest of the skill still holds.",
       "evidence": [
-        "Changed: README.md at 84b6ffe0b1f1e4b8a3c10cf126b0640199a8cd3c"
+        "Changed: README.md at 7b1644319d537537977941d5412b8b3b38e2443c"
       ]
     },
     "source:packages/angular/finish-dist.ts": {
@@ -1451,6 +1451,126 @@
       "reason": "Only Prettier config and a spec were formatted; the skill guidance is unaffected.",
       "evidence": [
         "Changed: .prettierignore at 984180887346993ee3d86adbc49ac45a01a25074"
+      ]
+    },
+    "source:packages/react/src/components.tsx": {
+      "fingerprint": "0ee6324fbfa72124b7703814ad78c2dacd97c5b430ddd09dd9ca022aeb2aa966",
+      "snapshot": {
+        "packages/react/src/components.tsx": "1bf5107610e0847dde985c3cdb896899481869550b26015febaabfb558ac6db5"
+      },
+      "head": "7b1644319d537537977941d5412b8b3b38e2443c",
+      "outcome": "updated",
+      "reason": "React grids now work in Server Components through the same import (the react-server export condition), and in development a small Client Component runs the slot check. SKILL.md step 8 gained one bullet: don't add \"use client\" for a grid's sake. REFERENCE.md documents it in the React section and adds a server-only grids table; the README mentions it. The rest of the skill still holds.",
+      "evidence": [
+        "Changed: packages/react/src/components.tsx at 7b1644319d537537977941d5412b8b3b38e2443c"
+      ]
+    },
+    "source:packages/react/src/gridComponent.server.tsx": {
+      "fingerprint": "679a5d5e1f0d8b8a02940ba59c412766666a35cd648873ae58df3211b94a1e94",
+      "snapshot": {
+        "packages/react/src/gridComponent.server.tsx": "7f500510f108503798153da3c3f078cd043ab06e9de4cc5ce4383e858f652cc7"
+      },
+      "head": "7b1644319d537537977941d5412b8b3b38e2443c",
+      "outcome": "updated",
+      "reason": "React grids now work in Server Components through the same import (the react-server export condition), and in development a small Client Component runs the slot check. SKILL.md step 8 gained one bullet: don't add \"use client\" for a grid's sake. REFERENCE.md documents it in the React section and adds a server-only grids table; the README mentions it. The rest of the skill still holds.",
+      "evidence": [
+        "Changed: packages/react/src/gridComponent.server.tsx at 7b1644319d537537977941d5412b8b3b38e2443c"
+      ]
+    },
+    "source:packages/react/src/index.server.ts": {
+      "fingerprint": "9c94961291f93e153785931ba9fc74ad05e92e060d618703f1988d6e048807e2",
+      "snapshot": {
+        "packages/react/src/index.server.ts": "1c850f9d07a1fa5901f6bedae7abb585de2dac07f74881a605b87200e576bab0"
+      },
+      "head": "7b1644319d537537977941d5412b8b3b38e2443c",
+      "outcome": "updated",
+      "reason": "React grids now work in Server Components through the same import (the react-server export condition), and in development a small Client Component runs the slot check. SKILL.md step 8 gained one bullet: don't add \"use client\" for a grid's sake. REFERENCE.md documents it in the React section and adds a server-only grids table; the README mentions it. The rest of the skill still holds.",
+      "evidence": [
+        "Changed: packages/react/src/index.server.ts at 7b1644319d537537977941d5412b8b3b38e2443c"
+      ]
+    },
+    "source:packages/react/src/slotCheck.client.tsx": {
+      "fingerprint": "c0e993cc54b5ba050f2ffde3377f1445bcba563512e9870d91a55fe16161d81a",
+      "snapshot": {
+        "packages/react/src/slotCheck.client.tsx": "5d27f27eac6063704d09374c509142c7db2bdd596b2937ad2b70b3fe1cbe28c7"
+      },
+      "head": "7b1644319d537537977941d5412b8b3b38e2443c",
+      "outcome": "updated",
+      "reason": "React grids now work in Server Components through the same import (the react-server export condition), and in development a small Client Component runs the slot check. SKILL.md step 8 gained one bullet: don't add \"use client\" for a grid's sake. REFERENCE.md documents it in the React section and adds a server-only grids table; the README mentions it. The rest of the skill still holds.",
+      "evidence": [
+        "Changed: packages/react/src/slotCheck.client.tsx at 7b1644319d537537977941d5412b8b3b38e2443c"
+      ]
+    },
+    "source:packages/react/src/slotCheckOptions.ts": {
+      "fingerprint": "79b24021eb636e338360020b89bf96b1752edf984b9e0614c0dc8621976f2d4a",
+      "snapshot": {
+        "packages/react/src/slotCheckOptions.ts": "5b6223b802d23e2420199c996bc172a6579594ac714c50855d2d13d0a4697c7c"
+      },
+      "head": "7b1644319d537537977941d5412b8b3b38e2443c",
+      "outcome": "updated",
+      "reason": "React grids now work in Server Components through the same import (the react-server export condition), and in development a small Client Component runs the slot check. SKILL.md step 8 gained one bullet: don't add \"use client\" for a grid's sake. REFERENCE.md documents it in the React section and adds a server-only grids table; the README mentions it. The rest of the skill still holds.",
+      "evidence": [
+        "Changed: packages/react/src/slotCheckOptions.ts at 7b1644319d537537977941d5412b8b3b38e2443c"
+      ]
+    },
+    "source:packages/react/src/test-utils/mountSlots.tsx": {
+      "fingerprint": "79dba72855a311b1ab3821f4feb3d6f39a3632c73138176d028aff055d759abc",
+      "snapshot": {
+        "packages/react/src/test-utils/mountSlots.tsx": "66d11af3fb17cf7f6e144ef5f3cb5387c9c2af6ff3b0c434596d7ce06ea18b03"
+      },
+      "head": "7b1644319d537537977941d5412b8b3b38e2443c",
+      "outcome": "updated",
+      "reason": "React grids now work in Server Components through the same import (the react-server export condition), and in development a small Client Component runs the slot check. SKILL.md step 8 gained one bullet: don't add \"use client\" for a grid's sake. REFERENCE.md documents it in the React section and adds a server-only grids table; the README mentions it. The rest of the skill still holds.",
+      "evidence": [
+        "Changed: packages/react/src/test-utils/mountSlots.tsx at 7b1644319d537537977941d5412b8b3b38e2443c"
+      ]
+    },
+    "source:packages/react/src/test-utils/serverComponents/registerLoader.mjs": {
+      "fingerprint": "030b654bfe9f8c6cb7f12b2f4e2ac9de52382fc810c4c6ca563d83230030be98",
+      "snapshot": {
+        "packages/react/src/test-utils/serverComponents/registerLoader.mjs": "f997029a9176b52700fc5edf52ed43f67605ed7a3c22b33cb70eaa1583ef351f"
+      },
+      "head": "7b1644319d537537977941d5412b8b3b38e2443c",
+      "outcome": "updated",
+      "reason": "React grids now work in Server Components through the same import (the react-server export condition), and in development a small Client Component runs the slot check. SKILL.md step 8 gained one bullet: don't add \"use client\" for a grid's sake. REFERENCE.md documents it in the React section and adds a server-only grids table; the README mentions it. The rest of the skill still holds.",
+      "evidence": [
+        "Changed: packages/react/src/test-utils/serverComponents/registerLoader.mjs at 7b1644319d537537977941d5412b8b3b38e2443c"
+      ]
+    },
+    "source:packages/react/src/test-utils/serverComponents/renderHtml.mjs": {
+      "fingerprint": "7e43d7583bbf1cf52079559fcdf5ca8ab7b3ab2a757fb7b15b7e3e62c9b48363",
+      "snapshot": {
+        "packages/react/src/test-utils/serverComponents/renderHtml.mjs": "a22b46b092ea170736b213924a816d09a1d1441d74ee00c13eeaa7606538c4cb"
+      },
+      "head": "7b1644319d537537977941d5412b8b3b38e2443c",
+      "outcome": "updated",
+      "reason": "React grids now work in Server Components through the same import (the react-server export condition), and in development a small Client Component runs the slot check. SKILL.md step 8 gained one bullet: don't add \"use client\" for a grid's sake. REFERENCE.md documents it in the React section and adds a server-only grids table; the README mentions it. The rest of the skill still holds.",
+      "evidence": [
+        "Changed: packages/react/src/test-utils/serverComponents/renderHtml.mjs at 7b1644319d537537977941d5412b8b3b38e2443c"
+      ]
+    },
+    "source:packages/react/src/test-utils/serverComponents/renderPayload.mjs": {
+      "fingerprint": "9286043c2b500b58d69a9a114ffe3d7508a2c41d0401485569e2774f61ab3283",
+      "snapshot": {
+        "packages/react/src/test-utils/serverComponents/renderPayload.mjs": "df849257512ac5c6568b110779e36b6c1b4b4ee425b6285565b718d5aabe2796"
+      },
+      "head": "7b1644319d537537977941d5412b8b3b38e2443c",
+      "outcome": "updated",
+      "reason": "React grids now work in Server Components through the same import (the react-server export condition), and in development a small Client Component runs the slot check. SKILL.md step 8 gained one bullet: don't add \"use client\" for a grid's sake. REFERENCE.md documents it in the React section and adds a server-only grids table; the README mentions it. The rest of the skill still holds.",
+      "evidence": [
+        "Changed: packages/react/src/test-utils/serverComponents/renderPayload.mjs at 7b1644319d537537977941d5412b8b3b38e2443c"
+      ]
+    },
+    "source:packages/react/src/test-utils/serverComponents/useClientLoader.mjs": {
+      "fingerprint": "0fd163d2cb2a87c987c4b6cd4b2bf04b690c7f4cb140d3e81b0cd3a694bcf23a",
+      "snapshot": {
+        "packages/react/src/test-utils/serverComponents/useClientLoader.mjs": "91a8c3aaaf04b1b7b40ac02406cc0c7a8ed87bf85a46d4aae4c5deeff7c8f675"
+      },
+      "head": "7b1644319d537537977941d5412b8b3b38e2443c",
+      "outcome": "updated",
+      "reason": "React grids now work in Server Components through the same import (the react-server export condition), and in development a small Client Component runs the slot check. SKILL.md step 8 gained one bullet: don't add \"use client\" for a grid's sake. REFERENCE.md documents it in the React section and adds a server-only grids table; the README mentions it. The rest of the skill still holds.",
+      "evidence": [
+        "Changed: packages/react/src/test-utils/serverComponents/useClientLoader.mjs at 7b1644319d537537977941d5412b8b3b38e2443c"
       ]
     }
   }
