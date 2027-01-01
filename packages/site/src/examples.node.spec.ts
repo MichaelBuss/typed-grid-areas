@@ -37,20 +37,14 @@ const sources = (adapter: string) =>
   );
 
 /** Meta-framework apps: they check the server-rendered page links the grid stylesheet (#48). */
-const ssrApps = ["nuxt", "react-router", "solid-start", "sveltekit", "tanstack-start"];
-
-/**
- * Analog builds and prerenders, but its page doesn't link the stylesheet yet (#112), so its
- * `check` fails and the workflow doesn't run it. Move it to `ssrApps` once it passes.
- */
-const pendingSsrApps = ["analog"];
+const ssrApps = ["analog", "nuxt", "react-router", "solid-start", "sveltekit", "tanstack-start"];
 
 describe("the example apps", () => {
   it("are one per stable adapter, and the Try it page links to each", () => {
     const folders = readdirSync(examplesDir, { withFileTypes: true })
       .filter(entry => entry.isDirectory())
       .map(entry => entry.name);
-    expect(folders.sort()).toEqual([...stable, ...ssrApps, ...pendingSsrApps].sort());
+    expect(folders.sort()).toEqual([...stable, ...ssrApps].sort());
   });
 
   it("are not npm workspaces", () => {
@@ -106,7 +100,7 @@ describe("the example apps", () => {
   });
 });
 
-type Step = { run?: string; uses?: string; with?: Record<string, unknown> };
+type Step = { if?: string; run?: string; uses?: string; with?: Record<string, unknown> };
 type Job = {
   needs?: string | Array<string>;
   if?: string;
@@ -140,8 +134,20 @@ describe("the examples workflow", () => {
   it("builds each meta-framework app and checks its page links the grid stylesheet", () => {
     const job = examplesWorkflow.jobs["ssr-stylesheet"];
     expect(job!.strategy?.matrix?.example).toEqual(ssrApps);
-    const runs = (job!.steps ?? []).flatMap(step => (step.run ? [step.run] : []));
+    const runs = (job!.steps ?? []).flatMap(step =>
+      step.run !== undefined && step.if === undefined ? [step.run] : [],
+    );
     expect(runs).toEqual(["npm install", "npm run check"]);
+  });
+
+  it("checks the meta-framework apps with the PR's Vite plugin on a PR, and npm's after a release", () => {
+    const steps = examplesWorkflow.jobs["ssr-stylesheet"]!.steps ?? [];
+    const prOnly = steps.filter(step => step.if === "github.event_name == 'pull_request'");
+    expect(prOnly.map(step => step.run)).toEqual([
+      expect.stringContaining("npm pack -w @typed-grid-areas/vite"),
+      expect.stringContaining("npm install --no-save"),
+    ]);
+    expect(examplesWorkflow.on.pull_request?.paths).toContain("packages/vite/**");
   });
 
   it("skips the Version Packages PR, whose ranges name versions npm doesn't have until it merges", () => {

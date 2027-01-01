@@ -9,6 +9,7 @@ on:
     paths:
       - "examples/**"
       - "scripts/ssr-stylesheet-link.ts"
+      - "packages/vite/**"
       - ".github/workflows/examples.yml"
   workflow_call:
   workflow_dispatch:
@@ -46,7 +47,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        example: [nuxt, react-router, solid-start, sveltekit, tanstack-start]
+        example: [analog, nuxt, react-router, solid-start, sveltekit, tanstack-start]
     defaults:
       run:
         working-directory: examples/${{ matrix.example }}
@@ -55,5 +56,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      # On a PR, check the PR's Vite plugin, not the one on npm, so a change
+      # to how it links stylesheets shows here before it is released.
+      - name: Pack the PR's Vite plugin
+        if: github.event_name == 'pull_request'
+        working-directory: .
+        run: npm ci && npm run build:core && npm pack -w @typed-grid-areas/vite --pack-destination "$RUNNER_TEMP"
       - run: npm install
+      - name: Install the PR's Vite plugin
+        if: github.event_name == 'pull_request'
+        run: npm install --no-save "$RUNNER_TEMP"/typed-grid-areas-vite-*.tgz
       - run: npm run check
