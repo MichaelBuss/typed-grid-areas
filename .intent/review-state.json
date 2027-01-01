@@ -3,10 +3,10 @@
   "baseline": "5c28744021dd9d569588d59c256162bbf08d0457",
   "items": {
     "skill:packages/core/skills/typed-grid-areas/SKILL.md": {
-      "fingerprint": "7ad5b8389d500c4398ecbde96b39f5d30aa7a5c4477e016fdfb0933795c2ccc0",
+      "fingerprint": "f65f156fe11f9efb6f0f7667ecf5bdc2822d073701b401da9535c8144d7a63f0",
       "snapshot": {
-        "REFERENCE.md": "1247f07f09781f2b05a2a93ede6fc2985420510dc278358b4e48c083f4a469bd",
-        "packages/core/skills/typed-grid-areas/SKILL.md": "5896aa44e4a286d0f93eb308a8d710e384e44e14f85d60a6e2ee39c681380e64",
+        "REFERENCE.md": "95ae1a3ea190b72bcb275f8eca469662232c3393a03428cf07fec5bd30e31280",
+        "packages/core/skills/typed-grid-areas/SKILL.md": "6b8aeb737cd12d0fbdef6166bb54c8d796d094c3a4005d99ba15c6347cd034b6",
         "packages/core/skills/typed-grid-areas/references/errors.md": "37115dbbeb387b36cb69393059198b45963f8bab4c1598e3e3e70eda5bf88d34",
         "packages/core/skills/typed-grid-areas/references/examples.md": "ba314316b8b9521630d7dce6e79225097eff49fdac93ea36299476e53369a733",
         "packages/core/src/adapter/slotCheck.ts": "51ed3cabde447005fb02cc130ce805de9bf9aa10462c7b322abbeb59a9a94106",
@@ -17,21 +17,21 @@
         "packages/core/src/sizeQueryProblem.ts": "475d640b4105b552665c8b915411451e49d954ec9940711a79e59bb98c211609",
         "packages/core/src/validateGridConfig.ts": "106d5c27bf9a9b49a1424907d517cbcec3ee9d1417fafdcd2179af3bfdab5404"
       },
-      "head": "0ecc49c040cfd548b11ddb9b9f7955342111c03c",
-      "outcome": "no-change",
-      "reason": "REFERENCE.md: server-only rows for Angular and Lit (Angular row names only the tested mode), note on TanStack Start and React Router. How agents use the library is the same.",
+      "head": "d41cff4fda18dd4a9c7d3b43d91cdc216cebfa9d",
+      "outcome": "updated",
+      "reason": "The Vite plugin now compiles React slot elements into plain elements (#49). The skill's Precompiled definition entry says so, and how to write slots that compile: props written out, not spread, and asChild around a literal element. No API, warning or error the skill documents changed.",
       "evidence": [
-        "Changed: REFERENCE.md at 0ecc49c040cfd548b11ddb9b9f7955342111c03c"
+        "Changed: REFERENCE.md, packages/core/skills/typed-grid-areas/SKILL.md at d41cff4fda18dd4a9c7d3b43d91cdc216cebfa9d"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "20eb3ec3530ea92573e1ed7a2a88efcad37ad1c21e4ea5974bc9b604bec17c2d",
+      "fingerprint": "be8cac6780d2ce2c8494abca40bd093740456cfa12632ea47f19f768f094db98",
       "snapshot": {
-        "REFERENCE.md": "1247f07f09781f2b05a2a93ede6fc2985420510dc278358b4e48c083f4a469bd",
+        "REFERENCE.md": "95ae1a3ea190b72bcb275f8eca469662232c3393a03428cf07fec5bd30e31280",
         "_artifacts/domain_map.yaml": "b860380083d88b4e652a56702d349bc68a9f96981c35aedb99c1ed765b64e660",
         "_artifacts/skill_spec.md": "41ff0c605a25d062ccc4020db2b618227934dca83f636683690c6223c2b1647d",
         "_artifacts/skill_tree.yaml": "89481ff89d779d732839e94451980d187fc23a75bb388c065faaf213df514acc",
-        "packages/core/skills/typed-grid-areas/SKILL.md": "5896aa44e4a286d0f93eb308a8d710e384e44e14f85d60a6e2ee39c681380e64",
+        "packages/core/skills/typed-grid-areas/SKILL.md": "6b8aeb737cd12d0fbdef6166bb54c8d796d094c3a4005d99ba15c6347cd034b6",
         "packages/core/skills/typed-grid-areas/references/errors.md": "37115dbbeb387b36cb69393059198b45963f8bab4c1598e3e3e70eda5bf88d34",
         "packages/core/skills/typed-grid-areas/references/examples.md": "ba314316b8b9521630d7dce6e79225097eff49fdac93ea36299476e53369a733",
         "packages/core/src/adapter/slotCheck.ts": "51ed3cabde447005fb02cc130ce805de9bf9aa10462c7b322abbeb59a9a94106",
@@ -42,11 +42,11 @@
         "packages/core/src/sizeQueryProblem.ts": "475d640b4105b552665c8b915411451e49d954ec9940711a79e59bb98c211609",
         "packages/core/src/validateGridConfig.ts": "106d5c27bf9a9b49a1424907d517cbcec3ee9d1417fafdcd2179af3bfdab5404"
       },
-      "head": "0ecc49c040cfd548b11ddb9b9f7955342111c03c",
-      "outcome": "no-change",
-      "reason": "REFERENCE.md: server-only rows for Angular and Lit (Angular row names only the tested mode), note on TanStack Start and React Router. How agents use the library is the same.",
+      "head": "d41cff4fda18dd4a9c7d3b43d91cdc216cebfa9d",
+      "outcome": "updated",
+      "reason": "The Vite plugin now compiles React slot elements into plain elements (#49). The skill's Precompiled definition entry says so, and how to write slots that compile: props written out, not spread, and asChild around a literal element. No API, warning or error the skill documents changed.",
       "evidence": [
-        "Changed: REFERENCE.md at 0ecc49c040cfd548b11ddb9b9f7955342111c03c"
+        "Changed: REFERENCE.md, packages/core/skills/typed-grid-areas/SKILL.md at d41cff4fda18dd4a9c7d3b43d91cdc216cebfa9d"
       ]
     },
     "source:skills/typed-grid-areas/SKILL.md": {
@@ -314,15 +314,15 @@
       ]
     },
     "source:README.md": {
-      "fingerprint": "15808ef33630b3318160e6425175a24d75e39197023971c41bd5ac8bceca575e",
+      "fingerprint": "49fdec82d300c7981cc66d40884c65cf94e512554098f2c07771cdd04fdae63a",
       "snapshot": {
-        "README.md": "4fb7a7df0db6cc385f7f29797a013abd0b13916050ec293730f293ec548e28ab"
+        "README.md": "a83e69374da9c1bf00514ffa0ea946b807c3fd00fc4ea1cd06043cef855dfa3f"
       },
-      "head": "7b1644319d537537977941d5412b8b3b38e2443c",
-      "outcome": "updated",
-      "reason": "React grids now work in Server Components through the same import (the react-server export condition), and in development a small Client Component runs the slot check. SKILL.md step 8 gained one bullet: don't add \"use client\" for a grid's sake. REFERENCE.md documents it in the React section and adds a server-only grids table; the README mentions it. The rest of the skill still holds.",
+      "head": "354421bb74cc1b9855112c4c6a2f3d6c3ea7018a",
+      "outcome": "no-change",
+      "reason": "README wording only: the Zero JavaScript paragraph is shorter, and says the same as the skill.",
       "evidence": [
-        "Changed: README.md at 7b1644319d537537977941d5412b8b3b38e2443c"
+        "Changed: README.md at 354421bb74cc1b9855112c4c6a2f3d6c3ea7018a"
       ]
     },
     "source:packages/angular/finish-dist.ts": {
@@ -638,15 +638,15 @@
       ]
     },
     "source:packages/vite/src/index.ts": {
-      "fingerprint": "451036af4a779ae6f56b7bafb2a1c0d368270cb87b67635f67e885800b220bca",
+      "fingerprint": "8e1858dde212f1bd2b745e673340c267e398a0138fc280636698897c13084b61",
       "snapshot": {
-        "packages/vite/src/index.ts": "6fa3c08d114e393202ea6162503b8501d8e36ae914b0f01064722525fd47b84e"
+        "packages/vite/src/index.ts": "bd32454988e17377285e42dee07c903c874ec6606626b616877c8d946f5efe9f"
       },
-      "head": "8918493e87cca9cb7ed9bb64f38dce05ee97996f",
-      "outcome": "no-change",
-      "reason": "The skill says nothing about Analog or how stylesheets are linked; the plugin now links grid-only lazy CSS in index.html, which needs no change in how agents use the library.",
+      "head": "d41cff4fda18dd4a9c7d3b43d91cdc216cebfa9d",
+      "outcome": "updated",
+      "reason": "The Vite plugin now compiles React slot elements into plain elements (#49). The skill's Precompiled definition entry says so, and how to write slots that compile: props written out, not spread, and asChild around a literal element. No API, warning or error the skill documents changed.",
       "evidence": [
-        "Changed: packages/vite/src/index.ts at 8918493e87cca9cb7ed9bb64f38dce05ee97996f"
+        "Changed: packages/vite/src/index.ts at d41cff4fda18dd4a9c7d3b43d91cdc216cebfa9d"
       ]
     },
     "source:packages/vite/src/precompile.ts": {
@@ -1619,6 +1619,66 @@
       "reason": "Test setup only: the packed-package specs now pack each package once per run. Nothing a consumer sees changes.",
       "evidence": [
         "Changed: packages/acceptance/src/packOnce.ts at 89693e2b0962db0c0c4fee9acefb652634e062c1"
+      ]
+    },
+    "source:packages/vite/src/fixtures/slots/app.tsx": {
+      "fingerprint": "1e76828013fb18754ca189fc4f877e31ae0870692e0b9b0a7232ab15f43feea1",
+      "snapshot": {
+        "packages/vite/src/fixtures/slots/app.tsx": "ce2bab5ce55f98d52dd26d5471bc12cf47690615acaa5c6a51766f85ca492e78"
+      },
+      "head": "d41cff4fda18dd4a9c7d3b43d91cdc216cebfa9d",
+      "outcome": "updated",
+      "reason": "The Vite plugin now compiles React slot elements into plain elements (#49). The skill's Precompiled definition entry says so, and how to write slots that compile: props written out, not spread, and asChild around a literal element. No API, warning or error the skill documents changed.",
+      "evidence": [
+        "Changed: packages/vite/src/fixtures/slots/app.tsx at d41cff4fda18dd4a9c7d3b43d91cdc216cebfa9d"
+      ]
+    },
+    "source:packages/vite/src/fixtures/slots/grids.ts": {
+      "fingerprint": "06490c04353380cc7f1051341b7799cdc3d28ea491346054ab10a551d44f5cf0",
+      "snapshot": {
+        "packages/vite/src/fixtures/slots/grids.ts": "2cff04499184314e8b2303aa190080365833aa4ee31c3e887243df241598023b"
+      },
+      "head": "d41cff4fda18dd4a9c7d3b43d91cdc216cebfa9d",
+      "outcome": "updated",
+      "reason": "The Vite plugin now compiles React slot elements into plain elements (#49). The skill's Precompiled definition entry says so, and how to write slots that compile: props written out, not spread, and asChild around a literal element. No API, warning or error the skill documents changed.",
+      "evidence": [
+        "Changed: packages/vite/src/fixtures/slots/grids.ts at d41cff4fda18dd4a9c7d3b43d91cdc216cebfa9d"
+      ]
+    },
+    "source:packages/vite/src/fixtures/slots/shadowed.tsx": {
+      "fingerprint": "4549594efc6abc210a430580714ada8bbb78d3bde79ed59c954250b077726412",
+      "snapshot": {
+        "packages/vite/src/fixtures/slots/shadowed.tsx": "f147a2147e1c1c89f7ab2d22a0a9bc14d0772d686a784361db8783804114c029"
+      },
+      "head": "d41cff4fda18dd4a9c7d3b43d91cdc216cebfa9d",
+      "outcome": "updated",
+      "reason": "The Vite plugin now compiles React slot elements into plain elements (#49). The skill's Precompiled definition entry says so, and how to write slots that compile: props written out, not spread, and asChild around a literal element. No API, warning or error the skill documents changed.",
+      "evidence": [
+        "Changed: packages/vite/src/fixtures/slots/shadowed.tsx at d41cff4fda18dd4a9c7d3b43d91cdc216cebfa9d"
+      ]
+    },
+    "source:packages/vite/src/gridComponents.ts": {
+      "fingerprint": "77ba78932f8c378b471a0ef80fe92354a08e4ec283dd61eb606b9b9a95df513d",
+      "snapshot": {
+        "packages/vite/src/gridComponents.ts": "416ac06a08cafbc78196e66584a2e4d9dd556dce290666a495d7c1b6bdad326e"
+      },
+      "head": "d41cff4fda18dd4a9c7d3b43d91cdc216cebfa9d",
+      "outcome": "updated",
+      "reason": "The Vite plugin now compiles React slot elements into plain elements (#49). The skill's Precompiled definition entry says so, and how to write slots that compile: props written out, not spread, and asChild around a literal element. No API, warning or error the skill documents changed.",
+      "evidence": [
+        "Changed: packages/vite/src/gridComponents.ts at d41cff4fda18dd4a9c7d3b43d91cdc216cebfa9d"
+      ]
+    },
+    "source:packages/vite/src/slots.ts": {
+      "fingerprint": "d1ebbd0bd8f20a7974302fa3a37c6f61542325f639e7a88b687216170636eccf",
+      "snapshot": {
+        "packages/vite/src/slots.ts": "72ef7de6b635bfba466271e02521731f396ad055aa9847774f6554e0bf9e52af"
+      },
+      "head": "d41cff4fda18dd4a9c7d3b43d91cdc216cebfa9d",
+      "outcome": "updated",
+      "reason": "The Vite plugin now compiles React slot elements into plain elements (#49). The skill's Precompiled definition entry says so, and how to write slots that compile: props written out, not spread, and asChild around a literal element. No API, warning or error the skill documents changed.",
+      "evidence": [
+        "Changed: packages/vite/src/slots.ts at d41cff4fda18dd4a9c7d3b43d91cdc216cebfa9d"
       ]
     }
   }
