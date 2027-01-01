@@ -3,9 +3,9 @@
   "baseline": "5c28744021dd9d569588d59c256162bbf08d0457",
   "items": {
     "skill:packages/core/skills/typed-grid-areas/SKILL.md": {
-      "fingerprint": "4318d74945803495b44ba39d3fba8dd0941313b4530834024bc23edd279bb0ff",
+      "fingerprint": "7ad5b8389d500c4398ecbde96b39f5d30aa7a5c4477e016fdfb0933795c2ccc0",
       "snapshot": {
-        "REFERENCE.md": "595a28ae05c9f8b347a47fe97122d9c9c43930ff0b512f587122bf3288cd4de1",
+        "REFERENCE.md": "1247f07f09781f2b05a2a93ede6fc2985420510dc278358b4e48c083f4a469bd",
         "packages/core/skills/typed-grid-areas/SKILL.md": "5896aa44e4a286d0f93eb308a8d710e384e44e14f85d60a6e2ee39c681380e64",
         "packages/core/skills/typed-grid-areas/references/errors.md": "37115dbbeb387b36cb69393059198b45963f8bab4c1598e3e3e70eda5bf88d34",
         "packages/core/skills/typed-grid-areas/references/examples.md": "ba314316b8b9521630d7dce6e79225097eff49fdac93ea36299476e53369a733",
@@ -17,17 +17,17 @@
         "packages/core/src/sizeQueryProblem.ts": "475d640b4105b552665c8b915411451e49d954ec9940711a79e59bb98c211609",
         "packages/core/src/validateGridConfig.ts": "106d5c27bf9a9b49a1424907d517cbcec3ee9d1417fafdcd2179af3bfdab5404"
       },
-      "head": "d9e3f590e65dc6abde58ca4f6b2cc6e8d6bf8502",
+      "head": "0ecc49c040cfd548b11ddb9b9f7955342111c03c",
       "outcome": "no-change",
-      "reason": "REFERENCE.md gained server-only rows for Angular and Lit and a note on TanStack Start and React Router, and test files changed. How agents use the library is the same; the skill already says server-only grids ship no JavaScript and warn only in React.",
+      "reason": "REFERENCE.md: server-only rows for Angular and Lit (Angular row names only the tested mode), note on TanStack Start and React Router. How agents use the library is the same.",
       "evidence": [
-        "Changed: REFERENCE.md at d9e3f590e65dc6abde58ca4f6b2cc6e8d6bf8502"
+        "Changed: REFERENCE.md at 0ecc49c040cfd548b11ddb9b9f7955342111c03c"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "c855e790efaa278cab863813e1e682585547ee56cb752388abcfc7cb32522cd0",
+      "fingerprint": "20eb3ec3530ea92573e1ed7a2a88efcad37ad1c21e4ea5974bc9b604bec17c2d",
       "snapshot": {
-        "REFERENCE.md": "595a28ae05c9f8b347a47fe97122d9c9c43930ff0b512f587122bf3288cd4de1",
+        "REFERENCE.md": "1247f07f09781f2b05a2a93ede6fc2985420510dc278358b4e48c083f4a469bd",
         "_artifacts/domain_map.yaml": "b860380083d88b4e652a56702d349bc68a9f96981c35aedb99c1ed765b64e660",
         "_artifacts/skill_spec.md": "41ff0c605a25d062ccc4020db2b618227934dca83f636683690c6223c2b1647d",
         "_artifacts/skill_tree.yaml": "89481ff89d779d732839e94451980d187fc23a75bb388c065faaf213df514acc",
@@ -42,11 +42,11 @@
         "packages/core/src/sizeQueryProblem.ts": "475d640b4105b552665c8b915411451e49d954ec9940711a79e59bb98c211609",
         "packages/core/src/validateGridConfig.ts": "106d5c27bf9a9b49a1424907d517cbcec3ee9d1417fafdcd2179af3bfdab5404"
       },
-      "head": "d9e3f590e65dc6abde58ca4f6b2cc6e8d6bf8502",
+      "head": "0ecc49c040cfd548b11ddb9b9f7955342111c03c",
       "outcome": "no-change",
-      "reason": "REFERENCE.md gained server-only rows for Angular and Lit and a note on TanStack Start and React Router, and test files changed. How agents use the library is the same; the skill already says server-only grids ship no JavaScript and warn only in React.",
+      "reason": "REFERENCE.md: server-only rows for Angular and Lit (Angular row names only the tested mode), note on TanStack Start and React Router. How agents use the library is the same.",
       "evidence": [
-        "Changed: REFERENCE.md at d9e3f590e65dc6abde58ca4f6b2cc6e8d6bf8502"
+        "Changed: REFERENCE.md at 0ecc49c040cfd548b11ddb9b9f7955342111c03c"
       ]
     },
     "source:skills/typed-grid-areas/SKILL.md": {
