@@ -1638,7 +1638,7 @@ it lays out the same, since its CSS is in the HTML.
 | Preact: Fresh, Astro                              | Outside islands (Fresh), no client directive (Astro) ¹                   | Put `createGridStyleSheet().toString()` in the page `<head>`     |
 | Solid: Astro                                      | No client directive (Astro) ¹                                            | None: the CSS goes in the `<head>` with `useAssets`              |
 | TanStack Start, React Router                      | Their Server Components, which are experimental ²                        | None shipped                                                     |
-| Angular                                           | `@defer (hydrate never)`, or a page with no `provideClientHydration()` ¹ | None: the CSS is in the `<head>` of the rendered document        |
+| Angular                                           | A page with no `provideClientHydration()` ¹                              | None: the CSS is in the `<head>` of the rendered document        |
 | Lit                                               | `@lit-labs/ssr` output without the client script ¹                       | None: the CSS is in the component's shadow root                  |
 
 1. Tested with the adapter's own server renderer, not with the framework
