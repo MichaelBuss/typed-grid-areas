@@ -53,11 +53,38 @@ Vite, minified. Sizes are gzipped JavaScript.
   "no grid library" build. It still sends the CSS in its HTML.
 - The "of which" column is the build minus the "no grid library" build.
 
+### The other frameworks
+
+The same measurement for Svelte, Vue, Preact, Solid and Lit: one page with a
+PreferenceCard (a grid with a nested grid, optional areas and a breakpoint),
+against a page that has the same boxes and no grid library. Built with Vite,
+minified, gzipped. The framework's own code is in both builds.
+
+| Framework | Without the library | With the grid | Of which typed-grid-areas | Server-only grid |
+| --------- | ------------------- | ------------- | ------------------------- | ---------------- |
+| Svelte    | {kB(sizes.others.svelte.none.gzip)} | {kB(sizes.others.svelte.grid.gzip)} | {kB(sizes.others.svelte.grid.libraryGzip)} | 0 kB |
+| Vue       | {kB(sizes.others.vue.none.gzip)}    | {kB(sizes.others.vue.grid.gzip)}    | {kB(sizes.others.vue.grid.libraryGzip)}    | 0 kB |
+| Preact    | {kB(sizes.others.preact.none.gzip)} | {kB(sizes.others.preact.grid.gzip)} | {kB(sizes.others.preact.grid.libraryGzip)} | 0 kB |
+| Solid     | {kB(sizes.others.solid.none.gzip)}  | {kB(sizes.others.solid.grid.gzip)}  | {kB(sizes.others.solid.grid.libraryGzip)}  | 0 kB |
+| Lit       | {kB(sizes.others.lit.none.gzip)}    | {kB(sizes.others.lit.grid.gzip)}    | {kB(sizes.others.lit.grid.libraryGzip)}    | 0 kB |
+
+- "Server-only grid" is 0 kB because the tested server-only page has no
+  `<script>` at all. The "with the grid" column is the page hydrated.
+- These are the grid as the runtime builds it. The Vite plugin is not
+  measured here except for React.
+- **Angular is not measured.** It builds with its own toolchain, and no
+  script here builds it.
+- **TanStack Start and React Router are not measured.** Their server-only
+  mode is not tested (see above).
+- These are small pages built with Vite, not the framework apps. An app that
+  uses SvelteKit, Nuxt, Fresh or Astro ships more, and we have not measured
+  those.
+
 ### How this is measured
 
-`packages/site/scripts/download-sizes.ts` builds the same page with Vite
+`packages/site/scripts/download-sizes.ts` builds the same React page with Vite
 three ways, sums the JavaScript files in each build's output, and gzips
-them. It writes `src/zeroJsSizes.json`, which this page reads. Run it again
+them. It then builds the other frameworks' pages the same way, with and without the grid. It writes `src/zeroJsSizes.json`, which this page reads. Run it again
 with:
 
 ```sh
