@@ -652,6 +652,23 @@ the console when:
 `defineLayout` also warns, once per definition, about areas and layers that
 aren't rectangles.
 
+### Server Components
+
+The same import works in Server Components and in Client Components. A
+framework with React Server Components (such as the Next.js App Router)
+picks the Server Components build through the `react-server` export
+condition, so there is nothing to set up. A grid in a Server Component
+renders the same HTML and CSS, and ships none of the adapter's code to the
+browser. When only Server Components import a definition, `defineLayout`
+runs on the server too, so the code that generates CSS stays out of the
+browser bundle without the Vite plugin.
+
+In development, a Server Component grid also renders a small Client
+Component that runs the slot check in the browser, so it warns as a Client
+Component grid does. It marks the grid with a `data-slot-check` attribute.
+In production neither is rendered, and the check stays out of the browser
+bundle. A `ref` on the grid needs a Client Component, as on any element.
+
 ### Precompiling with Vite
 
 Add `typedGridAreas()` to `vite.config` and each `defineLayout` call is precompiled at build time. The grid renders the same HTML, but its CSS is a stylesheet and the CSS code leaves your bundle. See [Precompiling with Vite](#precompiling-with-vite-typed-grid-areasvite).
@@ -1605,6 +1622,21 @@ What JavaScript the grid still costs depends on how the app is built:
 2. Server-rendered HTML links the stylesheet, so a page with JavaScript off
    still has the grid CSS. Adapters put no style tag on the page for a
    precompiled definition.
+
+### Server-only grids
+
+A server-only grid is rendered on the server, in a page or region that is
+never hydrated. None of the library's code runs in the browser for it, and
+it lays out the same, since its CSS is in the HTML.
+
+| Framework or app                                  | Mode that ships no JavaScript | Setup                                                            |
+| ------------------------------------------------- | ----------------------------- | ---------------------------------------------------------------- |
+| React with Server Components (Next.js App Router) | Server Components             | None: the `react-server` export condition picks the server build |
+| React without Server Components                   | None: every grid hydrates     | Use a framework with Server Components                           |
+
+In development, a React Server Component grid still warns: see
+[Server Components](#server-components). The other frameworks' rows are
+still to come.
 
 ## Without React: `typed-grid-areas/adapter`
 
