@@ -156,6 +156,30 @@ createRoot(document.body).render(h(Card, null, h(Card.info, null, "Weekly digest
   );
 });
 
+describe("the packed React adapter's Server Components slot check in an app's bundle", () => {
+  // A Server Components bundler can ship this Client Component to the browser
+  // just because the server build imports it, even in production. Bundled
+  // the way such a bundler does: by file, since it isn't a public entry.
+  describeDevelopmentCode(
+    () => {
+      const entry = join(consumer, "slot-check.js");
+      writeFileSync(
+        entry,
+        `import { createElement as h } from "react";
+import { createRoot } from "react-dom/client";
+import { GridSlotCheck } from "./node_modules/@typed-grid-areas/react/dist/slotCheck.client.js";
+createRoot(document.body).render(
+  h(GridSlotCheck, { definition: { areas: ["info"], layouts: [{ template: "info" }] }, grid: "_r_1_" }),
+);
+`,
+      );
+      return entry;
+    },
+    SLOT_CHECK_MESSAGES,
+    { external: ["react", "react-dom"] },
+  );
+});
+
 /** Whether `version` satisfies a caret range `^x.y.z`, as npm reads it for 0.x versions. */
 function satisfiesCaret(version: string, range: string): boolean {
   const match = /^\^(\d+)\.(\d+)\.(\d+)$/.exec(range);
