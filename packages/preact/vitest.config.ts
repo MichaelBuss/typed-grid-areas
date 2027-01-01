@@ -46,6 +46,8 @@ export default defineConfig({
           name: "node",
           environment: "node",
           include: ["src/**/*.node.spec.{ts,tsx}", "src/**/*.server.spec.{ts,tsx}"],
+          // Packs the core and this package once, for the packed-package specs.
+          globalSetup: ["@typed-grid-areas/acceptance/packOnce"],
         },
       },
       {
