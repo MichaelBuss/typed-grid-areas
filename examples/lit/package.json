@@ -9,9 +9,9 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@typed-grid-areas/lit": "^0.1.8",
+    "@typed-grid-areas/lit": "^0.1.9",
     "lit": "^3.3.3",
-    "typed-grid-areas": "^0.8.0"
+    "typed-grid-areas": "^0.8.1"
   },
   "devDependencies": {
     "typescript": "~6.0.3",

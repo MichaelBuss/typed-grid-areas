@@ -1,6 +1,6 @@
 {
   "name": "@typed-grid-areas/octane",
-  "version": "0.1.8",
+  "version": "0.1.9",
   "description": "Octane adapter for typed-grid-areas (experimental): render a grid definition as typed slot components.",
   "keywords": [
     "css-grid",
@@ -41,7 +41,7 @@
     "octane": "^0.16.0"
   },
   "dependencies": {
-    "typed-grid-areas": "^0.8.0"
+    "typed-grid-areas": "^0.8.1"
   },
   "devDependencies": {
     "@octanejs/testing-library": "^0.1.66",
