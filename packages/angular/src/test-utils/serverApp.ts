@@ -51,12 +51,15 @@ export const providers: Array<Provider | EnvironmentProviders> = [
 ];
 
 /**
- * Starts the app; on the server, within `renderApplication`'s context and
+ * Starts the app (without `provideClientHydration()` when `hydrate` is false, as a
+ * server-only page has it); on the server, within `renderApplication`'s context and
  * with `provideServerRendering()` among `serverProviders`.
  */
 export function bootstrap(
   context?: BootstrapContext,
   serverProviders: Array<Provider | EnvironmentProviders> = [],
+  hydrate = true,
 ) {
-  return bootstrapApplication(App, { providers: [...providers, ...serverProviders] }, context);
+  const appProviders = hydrate ? providers : providers.slice(1);
+  return bootstrapApplication(App, { providers: [...appProviders, ...serverProviders] }, context);
 }

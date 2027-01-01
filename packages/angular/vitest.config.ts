@@ -10,26 +10,32 @@ import { defineConfig } from "vitest/config";
  * A browser command: server-renders the hydration app in Node (with the
  * test server's Angular compilation) and returns the page's HTML.
  */
-const renderOnServer: BrowserCommand<[]> = async () => {
-  // What the CLI defines in a server build.
-  (globalThis as { ngServerMode?: boolean }).ngServerMode = true;
-  // Angular's packages ship partially compiled; the compiler finishes them.
-  await import("@angular/compiler");
-  const server = await createServer({
-    configFile: false,
-    root: import.meta.dirname,
-    appType: "custom",
-    logLevel: "error",
-    server: { middlewareMode: true, hmr: false, ws: false },
-    plugins: [angularPlugin()],
-  });
-  try {
-    const app = await server.ssrLoadModule("/src/test-utils/renderOnServer.ts");
-    return await app.renderOnServer();
-  } finally {
-    await server.close();
-  }
-};
+const renderOnServer = renderCommand("renderOnServer");
+const renderServerOnly = renderCommand("renderServerOnly");
+
+/** Builds a browser command that runs one of `renderOnServer.ts`'s functions. */
+function renderCommand(name: "renderOnServer" | "renderServerOnly"): BrowserCommand<[]> {
+  return async () => {
+    // What the CLI defines in a server build.
+    (globalThis as { ngServerMode?: boolean }).ngServerMode = true;
+    // Angular's packages ship partially compiled; the compiler finishes them.
+    await import("@angular/compiler");
+    const server = await createServer({
+      configFile: false,
+      root: import.meta.dirname,
+      appType: "custom",
+      logLevel: "error",
+      server: { middlewareMode: true, hmr: false, ws: false },
+      plugins: [angularPlugin()],
+    });
+    try {
+      const app = await server.ssrLoadModule("/src/test-utils/renderOnServer.ts");
+      return await app[name]();
+    } finally {
+      await server.close();
+    }
+  };
+}
 
 /** Compiles the components in specs ahead of time, as the Angular CLI does. */
 const angularPlugin = () =>
@@ -41,7 +47,7 @@ const chromium = () => ({
   headless: true,
   provider: playwright(),
   instances: [{ browser: "chromium" as const }],
-  commands: { renderOnServer },
+  commands: { renderOnServer, renderServerOnly },
 });
 
 export default defineConfig({

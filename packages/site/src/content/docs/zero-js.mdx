@@ -23,9 +23,9 @@ is never hydrated, lays out with no JavaScript at all. This is a
 | Framework                                     | Server-only grid                                            |
 | --------------------------------------------- | ----------------------------------------------------------- |
 | React with Server Components (Next.js)        | Works. Tested: no library module reaches the client bundle. |
-| TanStack Start, React Router                  | Not yet. Their Server Components are not tested here.       |
+| TanStack Start, React Router                  | Not yet. Their Server Components are experimental and not tested here. |
 | Svelte, Vue, Preact, Solid (Astro, SvelteKit, Nuxt, Fresh) | Works. Tested with each adapter's server renderer: no script, and the grids lay out. |
-| Angular, Lit                                  | Not yet tested. No setup is shipped for them.               |
+| Angular, Lit                                  | Works. Tested with each adapter's server renderer: no script, and the grids lay out. |
 | React without Server Components               | Not possible: every grid hydrates.                          |
 
 "Not yet" means we have not built and tested it, so we do not promise it.

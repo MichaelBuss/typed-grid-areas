@@ -3,9 +3,9 @@
   "baseline": "5c28744021dd9d569588d59c256162bbf08d0457",
   "items": {
     "skill:packages/core/skills/typed-grid-areas/SKILL.md": {
-      "fingerprint": "efbba93e79ac389e69228ed1b4d6699de27ddf188a6f10307db3d8232a508b1f",
+      "fingerprint": "7ad5b8389d500c4398ecbde96b39f5d30aa7a5c4477e016fdfb0933795c2ccc0",
       "snapshot": {
-        "REFERENCE.md": "21e65195bd75f3d6c1b5d32665129b8d79ec3b5a7bd22f0b2c400836e58e4666",
+        "REFERENCE.md": "1247f07f09781f2b05a2a93ede6fc2985420510dc278358b4e48c083f4a469bd",
         "packages/core/skills/typed-grid-areas/SKILL.md": "5896aa44e4a286d0f93eb308a8d710e384e44e14f85d60a6e2ee39c681380e64",
         "packages/core/skills/typed-grid-areas/references/errors.md": "37115dbbeb387b36cb69393059198b45963f8bab4c1598e3e3e70eda5bf88d34",
         "packages/core/skills/typed-grid-areas/references/examples.md": "ba314316b8b9521630d7dce6e79225097eff49fdac93ea36299476e53369a733",
@@ -17,17 +17,17 @@
         "packages/core/src/sizeQueryProblem.ts": "475d640b4105b552665c8b915411451e49d954ec9940711a79e59bb98c211609",
         "packages/core/src/validateGridConfig.ts": "106d5c27bf9a9b49a1424907d517cbcec3ee9d1417fafdcd2179af3bfdab5404"
       },
-      "head": "db42b8fabda555583f41a17d557256f3db3bbe65",
+      "head": "0ecc49c040cfd548b11ddb9b9f7955342111c03c",
       "outcome": "no-change",
-      "reason": "REFERENCE.md gained server-only rows for Svelte, Vue, Preact and Solid, and test files were added. How agents use the library is the same; the skill already says server-only grids ship no JavaScript and warn only in React.",
+      "reason": "REFERENCE.md: server-only rows for Angular and Lit (Angular row names only the tested mode), note on TanStack Start and React Router. How agents use the library is the same.",
       "evidence": [
-        "Changed: REFERENCE.md at db42b8fabda555583f41a17d557256f3db3bbe65"
+        "Changed: REFERENCE.md at 0ecc49c040cfd548b11ddb9b9f7955342111c03c"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "b02a1d41008d2e571575d35716569f9a054452d58d592e1695b5aa0d9c53d512",
+      "fingerprint": "20eb3ec3530ea92573e1ed7a2a88efcad37ad1c21e4ea5974bc9b604bec17c2d",
       "snapshot": {
-        "REFERENCE.md": "21e65195bd75f3d6c1b5d32665129b8d79ec3b5a7bd22f0b2c400836e58e4666",
+        "REFERENCE.md": "1247f07f09781f2b05a2a93ede6fc2985420510dc278358b4e48c083f4a469bd",
         "_artifacts/domain_map.yaml": "b860380083d88b4e652a56702d349bc68a9f96981c35aedb99c1ed765b64e660",
         "_artifacts/skill_spec.md": "41ff0c605a25d062ccc4020db2b618227934dca83f636683690c6223c2b1647d",
         "_artifacts/skill_tree.yaml": "89481ff89d779d732839e94451980d187fc23a75bb388c065faaf213df514acc",
@@ -42,11 +42,11 @@
         "packages/core/src/sizeQueryProblem.ts": "475d640b4105b552665c8b915411451e49d954ec9940711a79e59bb98c211609",
         "packages/core/src/validateGridConfig.ts": "106d5c27bf9a9b49a1424907d517cbcec3ee9d1417fafdcd2179af3bfdab5404"
       },
-      "head": "db42b8fabda555583f41a17d557256f3db3bbe65",
+      "head": "0ecc49c040cfd548b11ddb9b9f7955342111c03c",
       "outcome": "no-change",
-      "reason": "REFERENCE.md gained server-only rows for Svelte, Vue, Preact and Solid, and test files were added. How agents use the library is the same; the skill already says server-only grids ship no JavaScript and warn only in React.",
+      "reason": "REFERENCE.md: server-only rows for Angular and Lit (Angular row names only the tested mode), note on TanStack Start and React Router. How agents use the library is the same.",
       "evidence": [
-        "Changed: REFERENCE.md at db42b8fabda555583f41a17d557256f3db3bbe65"
+        "Changed: REFERENCE.md at 0ecc49c040cfd548b11ddb9b9f7955342111c03c"
       ]
     },
     "source:skills/typed-grid-areas/SKILL.md": {
@@ -818,15 +818,15 @@
       ]
     },
     "source:packages/angular/src/test-utils/serverApp.ts": {
-      "fingerprint": "e19661975b95f5246b4a5d3147cd0ee77a82be279a7f4d41ef0659cc8def6b77",
+      "fingerprint": "1c7a1ee97612c37478bd3d9705ec6f79daadc9d8360eb1af55e08c18778e24f0",
       "snapshot": {
-        "packages/angular/src/test-utils/serverApp.ts": "e8bd9852eadd966525994758132074c0f010ca72d92f33790e3d48bc7226f212"
+        "packages/angular/src/test-utils/serverApp.ts": "4ffa88cbc67ea11e80ac64aba3ee1b0ec0fde3c4fa4e7cdd3b71622b63b814af"
       },
-      "head": "dd28d95c9134d225ba076459990545eac6a1cf08",
+      "head": "d9e3f590e65dc6abde58ca4f6b2cc6e8d6bf8502",
       "outcome": "no-change",
-      "reason": "Test-only change: the adapter conformance suite and shared test helpers. No adapter or core behaviour, API or docs changed, so the guidance still holds.",
+      "reason": "REFERENCE.md gained server-only rows for Angular and Lit and a note on TanStack Start and React Router, and test files changed. How agents use the library is the same; the skill already says server-only grids ship no JavaScript and warn only in React.",
       "evidence": [
-        "Changed: packages/angular/src/test-utils/serverApp.ts at dd28d95c9134d225ba076459990545eac6a1cf08"
+        "Changed: packages/angular/src/test-utils/serverApp.ts at d9e3f590e65dc6abde58ca4f6b2cc6e8d6bf8502"
       ]
     },
     "source:packages/lit/src/test-utils/serverCard.ts": {
@@ -1022,15 +1022,15 @@
       ]
     },
     "source:packages/angular/vitest.config.ts": {
-      "fingerprint": "ed25a20c1212d8643c9ed03fe5c98464522a0341bc48ef6bb15b5f8c88e5e184",
+      "fingerprint": "bcb5f6f3d80e253e2bddd75d2d5885b77a6877795add8738c096e0d0f9f34b4a",
       "snapshot": {
-        "packages/angular/vitest.config.ts": "a0621cca35666c97ff2c4a727edde9f321bd89cc1d4b3fd6fcfa792556045410"
+        "packages/angular/vitest.config.ts": "4d57e260d5428c9151519a8b8c80dfdc90f0a9695dbffabfaa89868e76c06e68"
       },
-      "head": "a386e675c92965822ad8aa175445960d6bd5495c",
+      "head": "d9e3f590e65dc6abde58ca4f6b2cc6e8d6bf8502",
       "outcome": "no-change",
-      "reason": "The skill's guidance on precompiled definitions still holds: these changes run the acceptance and conformance suites with precompiled definitions, make the plugin work after Analog's Angular plugin, and add a Zero JavaScript table to the README and REFERENCE.md. No API, warning or error message the skill documents changed.",
+      "reason": "REFERENCE.md gained server-only rows for Angular and Lit and a note on TanStack Start and React Router, and test files changed. How agents use the library is the same; the skill already says server-only grids ship no JavaScript and warn only in React.",
       "evidence": [
-        "Changed: packages/angular/vitest.config.ts at a386e675c92965822ad8aa175445960d6bd5495c"
+        "Changed: packages/angular/vitest.config.ts at d9e3f590e65dc6abde58ca4f6b2cc6e8d6bf8502"
       ]
     },
     "source:packages/lit/src/__snapshots__/output.css": {
@@ -1574,15 +1574,15 @@
       ]
     },
     "source:packages/acceptance/src/conformance/serverOnly.ts": {
-      "fingerprint": "d620f28f4a47d8598e5ee4df3b964edaa6cad51866466866e96296f519057107",
+      "fingerprint": "7c4bc759adcb1de90d6ee571da3e4476f1c10748ed0f458aaea0d27ddcc68969",
       "snapshot": {
-        "packages/acceptance/src/conformance/serverOnly.ts": "a5cabd274de3b9e868f31b34746a7cf3a0c28412e71d913f0066c10943b8f466"
+        "packages/acceptance/src/conformance/serverOnly.ts": "4ab2fdb6adc014288f7c402d80f64b7acaa4fb3fa30b8cff90daf018cc8bafea"
       },
-      "head": "db42b8fabda555583f41a17d557256f3db3bbe65",
+      "head": "d9e3f590e65dc6abde58ca4f6b2cc6e8d6bf8502",
       "outcome": "no-change",
-      "reason": "REFERENCE.md gained server-only rows for Svelte, Vue, Preact and Solid, and test files were added. How agents use the library is the same; the skill already says server-only grids ship no JavaScript and warn only in React.",
+      "reason": "REFERENCE.md gained server-only rows for Angular and Lit and a note on TanStack Start and React Router, and test files changed. How agents use the library is the same; the skill already says server-only grids ship no JavaScript and warn only in React.",
       "evidence": [
-        "Changed: packages/acceptance/src/conformance/serverOnly.ts at db42b8fabda555583f41a17d557256f3db3bbe65"
+        "Changed: packages/acceptance/src/conformance/serverOnly.ts at d9e3f590e65dc6abde58ca4f6b2cc6e8d6bf8502"
       ]
     },
     "source:packages/solid/src/test-utils/serverRender.tsx": {
@@ -1595,6 +1595,18 @@
       "reason": "REFERENCE.md gained server-only rows for Svelte, Vue, Preact and Solid, and test files were added. How agents use the library is the same; the skill already says server-only grids ship no JavaScript and warn only in React.",
       "evidence": [
         "Changed: packages/solid/src/test-utils/serverRender.tsx at db42b8fabda555583f41a17d557256f3db3bbe65"
+      ]
+    },
+    "source:packages/angular/src/test-utils/renderOnServer.ts": {
+      "fingerprint": "169112d22f494a1cef4b3e8704b374766724f5f83d1ba3929478b2376d7ff7b1",
+      "snapshot": {
+        "packages/angular/src/test-utils/renderOnServer.ts": "abca941783a24c41b7caab564559fef2d3c5d19896a61bf41d57e4b13c816f63"
+      },
+      "head": "d9e3f590e65dc6abde58ca4f6b2cc6e8d6bf8502",
+      "outcome": "no-change",
+      "reason": "REFERENCE.md gained server-only rows for Angular and Lit and a note on TanStack Start and React Router, and test files changed. How agents use the library is the same; the skill already says server-only grids ship no JavaScript and warn only in React.",
+      "evidence": [
+        "Changed: packages/angular/src/test-utils/renderOnServer.ts at d9e3f590e65dc6abde58ca4f6b2cc6e8d6bf8502"
       ]
     }
   }
