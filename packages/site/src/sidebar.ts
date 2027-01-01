@@ -20,4 +20,5 @@ export const sidebar = [
   { label: "Reading type errors", slug: "type-errors" },
   { label: "Examples", slug: "examples" },
   { label: "Try it", slug: "try-it" },
+  { label: "Zero JS", slug: "zero-js" },
 ];

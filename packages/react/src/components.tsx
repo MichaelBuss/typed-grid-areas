@@ -39,8 +39,7 @@ export type GridComponent<TAreaName extends string, TNest = {}> = ((
 };
 
 /** Any grid component, whatever its areas. */
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-type AnyGridComponent = GridComponent<any, any>;
+type AnyGridComponent = (props: GridComponentProps) => ReactNode;
 
 /** Options of `createGridComponent`. */
 export type GridComponentOptions<TAreaName extends string> = {
