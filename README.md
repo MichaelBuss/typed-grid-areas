@@ -129,9 +129,8 @@ handles that case. A misspelled area or a ragged row is a compile error.
 The layout is CSS: no script places anything. Add the
 [Vite plugin](https://github.com/MichaelBuss/typed-grid-areas/blob/main/REFERENCE.md#precompiling-with-vite-typed-grid-areasvite)
 and each definition is precompiled when you build: its CSS ships as a
-stylesheet, and the code that writes CSS leaves your bundle. In React, it
-also compiles slots like `<Card.icon>` into plain elements. A grid in a
-React Server Component ships no JavaScript at all. [What each framework ships](https://github.com/MichaelBuss/typed-grid-areas/blob/main/REFERENCE.md#zero-javascript).
+stylesheet, the code that writes CSS leaves your bundle, and React slots
+become plain elements. A React Server Component grid ships no JavaScript. [What each framework ships](https://github.com/MichaelBuss/typed-grid-areas/blob/main/REFERENCE.md#zero-javascript).
 
 ## Agent skill
 
