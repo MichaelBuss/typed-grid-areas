@@ -1629,16 +1629,25 @@ A server-only grid is rendered on the server, in a page or region that is
 never hydrated. None of the library's code runs in the browser for it, and
 it lays out the same, since its CSS is in the HTML.
 
-| Framework or app                                  | Mode that ships no JavaScript | Setup                                                            |
-| ------------------------------------------------- | ----------------------------- | ---------------------------------------------------------------- |
-| React with Server Components (Next.js App Router) | Server Components             | None: the `react-server` export condition picks the server build |
-| React without Server Components                   | None: every grid hydrates     | Use a framework with Server Components                           |
-| TanStack Start, React Router                      | Not tested yet ¹              | None shipped                                                     |
-| SvelteKit, Nuxt, Fresh, Astro, Angular, Lit       | Not tested yet ¹              | None shipped                                                     |
+| Framework or app                                  | Mode that ships no JavaScript                            | Setup                                                            |
+| ------------------------------------------------- | -------------------------------------------------------- | ---------------------------------------------------------------- |
+| React with Server Components (Next.js App Router) | Server Components                                        | None: the `react-server` export condition picks the server build |
+| React without Server Components                   | None: every grid hydrates                                | Use a framework with Server Components                           |
+| Svelte: SvelteKit, Astro                          | `csr = false` (SvelteKit), no client directive (Astro) ¹ | None: the CSS is in the `<svelte:head>` output                   |
+| Vue: Nuxt server components, Astro                | `.server.vue` (Nuxt), no client directive (Astro) ¹      | Put `renderGridStyles(ctx)` in the page `<head>`                 |
+| Preact: Fresh, Astro                              | Outside islands (Fresh), no client directive (Astro) ¹   | Put `createGridStyleSheet().toString()` in the page `<head>`     |
+| Solid: Astro                                      | No client directive (Astro) ¹                            | None: the CSS goes in the `<head>` with `useAssets`              |
+| TanStack Start, React Router                      | Not tested yet ²                                         | None shipped                                                     |
+| Angular, Lit                                      | Not tested yet ²                                         | None shipped                                                     |
 
-1. The layout is CSS and each adapter renders its CSS on the server, so a page
-   that is never hydrated should lay out. No test or example app proves it
-   for these yet, so none is promised. Progress:
+1. Tested with the adapter's own server renderer, not with the framework
+   itself. A test renders a page of grids on the server and loads it into a
+   frame that runs no script. The page has no `<script>`, and every grid lays
+   out at a narrow and a wide width. The framework's mode only has to leave
+   the page unhydrated.
+2. The layout is CSS and each adapter renders its CSS on the server, so a
+   page that is never hydrated should lay out. No test or example app proves
+   it for these yet, so none is promised. Progress:
    [#47](https://github.com/MichaelBuss/typed-grid-areas/issues/47).
 
 In development, a React Server Component grid still warns: see
