@@ -3,9 +3,9 @@
   "baseline": "5c28744021dd9d569588d59c256162bbf08d0457",
   "items": {
     "skill:packages/core/skills/typed-grid-areas/SKILL.md": {
-      "fingerprint": "f1cb6e410fef1f583c139f7a50090f4ff418eddab6491b75bb3a1fecbb85ed11",
+      "fingerprint": "4c593b4ebb2fab761847f27f4391fa688a520a71c1a3a9922620693ef4552638",
       "snapshot": {
-        "REFERENCE.md": "9984f4ac2529369c8c98377b113bd9be669d316a65fbbef2cd6d71f3f1e738b0",
+        "REFERENCE.md": "fc30e1741e7fa7850bd0f1b9ee2bc1d8aa242b1f7baccc1e864ae21fc4c208be",
         "packages/core/skills/typed-grid-areas/SKILL.md": "5896aa44e4a286d0f93eb308a8d710e384e44e14f85d60a6e2ee39c681380e64",
         "packages/core/skills/typed-grid-areas/references/errors.md": "37115dbbeb387b36cb69393059198b45963f8bab4c1598e3e3e70eda5bf88d34",
         "packages/core/skills/typed-grid-areas/references/examples.md": "ba314316b8b9521630d7dce6e79225097eff49fdac93ea36299476e53369a733",
@@ -17,17 +17,17 @@
         "packages/core/src/sizeQueryProblem.ts": "475d640b4105b552665c8b915411451e49d954ec9940711a79e59bb98c211609",
         "packages/core/src/validateGridConfig.ts": "106d5c27bf9a9b49a1424907d517cbcec3ee9d1417fafdcd2179af3bfdab5404"
       },
-      "head": "7b1644319d537537977941d5412b8b3b38e2443c",
-      "outcome": "updated",
-      "reason": "React grids now work in Server Components through the same import (the react-server export condition), and in development a small Client Component runs the slot check. SKILL.md step 8 gained one bullet: don't add \"use client\" for a grid's sake. REFERENCE.md documents it in the React section and adds a server-only grids table; the README mentions it. The rest of the skill still holds.",
+      "head": "177a40f3dc551f4fb0a221b8350f3b584d0e5051",
+      "outcome": "no-change",
+      "reason": "REFERENCE.md only gained status rows for frameworks not yet tested and a link to measured sizes; components.tsx only retyped an internal constraint. The skill's Server Components guidance still holds.",
       "evidence": [
-        "Changed: REFERENCE.md, packages/core/skills/typed-grid-areas/SKILL.md at 7b1644319d537537977941d5412b8b3b38e2443c"
+        "Changed: REFERENCE.md at 177a40f3dc551f4fb0a221b8350f3b584d0e5051"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "f7638eecd40d2d88eef3bcdd48b93efa7dab010114ab852cc641b25d7976cb1a",
+      "fingerprint": "8259a0810777297b72990822637b3073ee4365e49c17ebe5f451b6e2dfc3147a",
       "snapshot": {
-        "REFERENCE.md": "9984f4ac2529369c8c98377b113bd9be669d316a65fbbef2cd6d71f3f1e738b0",
+        "REFERENCE.md": "fc30e1741e7fa7850bd0f1b9ee2bc1d8aa242b1f7baccc1e864ae21fc4c208be",
         "_artifacts/domain_map.yaml": "b860380083d88b4e652a56702d349bc68a9f96981c35aedb99c1ed765b64e660",
         "_artifacts/skill_spec.md": "41ff0c605a25d062ccc4020db2b618227934dca83f636683690c6223c2b1647d",
         "_artifacts/skill_tree.yaml": "89481ff89d779d732839e94451980d187fc23a75bb388c065faaf213df514acc",
@@ -42,11 +42,11 @@
         "packages/core/src/sizeQueryProblem.ts": "475d640b4105b552665c8b915411451e49d954ec9940711a79e59bb98c211609",
         "packages/core/src/validateGridConfig.ts": "106d5c27bf9a9b49a1424907d517cbcec3ee9d1417fafdcd2179af3bfdab5404"
       },
-      "head": "7b1644319d537537977941d5412b8b3b38e2443c",
-      "outcome": "updated",
-      "reason": "React grids now work in Server Components through the same import (the react-server export condition), and in development a small Client Component runs the slot check. SKILL.md step 8 gained one bullet: don't add \"use client\" for a grid's sake. REFERENCE.md documents it in the React section and adds a server-only grids table; the README mentions it. The rest of the skill still holds.",
+      "head": "177a40f3dc551f4fb0a221b8350f3b584d0e5051",
+      "outcome": "no-change",
+      "reason": "REFERENCE.md only gained status rows for frameworks not yet tested and a link to measured sizes; components.tsx only retyped an internal constraint. The skill's Server Components guidance still holds.",
       "evidence": [
-        "Changed: REFERENCE.md, packages/core/skills/typed-grid-areas/SKILL.md at 7b1644319d537537977941d5412b8b3b38e2443c"
+        "Changed: REFERENCE.md at 177a40f3dc551f4fb0a221b8350f3b584d0e5051"
       ]
     },
     "source:skills/typed-grid-areas/SKILL.md": {
@@ -1454,15 +1454,15 @@
       ]
     },
     "source:packages/react/src/components.tsx": {
-      "fingerprint": "0ee6324fbfa72124b7703814ad78c2dacd97c5b430ddd09dd9ca022aeb2aa966",
+      "fingerprint": "50db70fade60d88ec55e757f7a85e0ceba97d9759eb12aa6fa433ff67da7839e",
       "snapshot": {
-        "packages/react/src/components.tsx": "1bf5107610e0847dde985c3cdb896899481869550b26015febaabfb558ac6db5"
+        "packages/react/src/components.tsx": "b2bad2e45a81f19e2ccb5b0ba874a28e708a6976ac6d6ec0279cffa99341a1de"
       },
-      "head": "7b1644319d537537977941d5412b8b3b38e2443c",
-      "outcome": "updated",
-      "reason": "React grids now work in Server Components through the same import (the react-server export condition), and in development a small Client Component runs the slot check. SKILL.md step 8 gained one bullet: don't add \"use client\" for a grid's sake. REFERENCE.md documents it in the React section and adds a server-only grids table; the README mentions it. The rest of the skill still holds.",
+      "head": "177a40f3dc551f4fb0a221b8350f3b584d0e5051",
+      "outcome": "no-change",
+      "reason": "REFERENCE.md only gained status rows for frameworks not yet tested and a link to measured sizes; components.tsx only retyped an internal constraint. The skill's Server Components guidance still holds.",
       "evidence": [
-        "Changed: packages/react/src/components.tsx at 7b1644319d537537977941d5412b8b3b38e2443c"
+        "Changed: packages/react/src/components.tsx at 177a40f3dc551f4fb0a221b8350f3b584d0e5051"
       ]
     },
     "source:packages/react/src/gridComponent.server.tsx": {
