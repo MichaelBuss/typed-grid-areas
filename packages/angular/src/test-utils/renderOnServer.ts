@@ -11,3 +11,14 @@ export function renderOnServer(): Promise<string> {
     url: "/",
   });
 }
+
+/**
+ * The same app as a server-only page: no `provideClientHydration()`, so the
+ * HTML carries no hydration data and the page needs no script.
+ */
+export function renderServerOnly(): Promise<string> {
+  return renderApplication(context => bootstrap(context, [provideServerRendering()], false), {
+    document: PAGE,
+    url: "/",
+  });
+}
