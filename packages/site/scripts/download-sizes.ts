@@ -17,13 +17,31 @@
  * its two pages are built with `ng build` (`buildAngular`), and the result is
  * the same shape.
  *
+ * The example apps in `examples/<adapter>-precompiled` are measured as they
+ * are (`measurePrecompiledApps`): each is installed from npm and built with its
+ * own `npm run build`, once with `typedGridAreas()` and once with that plugin
+ * taken out of its `vite.config.ts`. They are built in a folder outside this
+ * repo, so the plugin sees only what the app installs (it keeps the CSS text
+ * for Lit when `@typed-grid-areas/lit` is installed, and the repo has it).
+ *
  * Size is the minified JavaScript Vite writes, raw and gzipped, and the
  * stylesheet when there is one. The
  * library's share is a build minus the `none` build.
  */
 import { execFileSync } from "node:child_process";
-import { mkdirSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import {
+  cpSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+  symlinkSync,
+  writeFileSync,
+} from "node:fs";
 import { createRequire } from "node:module";
+import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { gzipSync } from "node:zlib";
@@ -504,6 +522,85 @@ async function measureAngular() {
   };
 }
 
+/** The minified JavaScript and CSS files a build wrote under `out`, raw and gzipped. */
+function sumOutput(out: string): Sizes {
+  const total = (extension: string) => {
+    let raw = 0;
+    let gzip = 0;
+    for (const file of readdirSync(out, { recursive: true, encoding: "utf8" })) {
+      if (!file.endsWith(extension)) continue;
+      const bytes = readFileSync(join(out, file));
+      raw += bytes.length;
+      gzip += gzipSync(bytes).length;
+    }
+    return { raw, gzip };
+  };
+  return { ...total(".js"), css: total(".css") };
+}
+
+/** True when some file under `out` with this extension contains `text`. */
+function outputHas(out: string, extension: string, text: string): boolean {
+  return readdirSync(out, { recursive: true, encoding: "utf8" }).some(
+    file => file.endsWith(extension) && readFileSync(join(out, file), "utf8").includes(text),
+  );
+}
+
+/** The plugin's call in an example's `vite.config.ts`; taking it out builds the app in runtime mode. */
+const pluginCall = /typedGridAreas\(\),? ?/;
+
+/**
+ * Builds every `examples/*-precompiled` app with and without the Vite plugin.
+ * Fails when the "with" build still has the CSS code in its JavaScript, or its
+ * CSS is not in a stylesheet, so a plugin that stopped working cannot pass
+ * as a saving of zero.
+ */
+function measurePrecompiledApps() {
+  const examples = join(site, "..", "..", "examples");
+  const apps = readdirSync(examples).filter(name => name.endsWith("-precompiled"));
+  const base = mkdtempSync(join(tmpdir(), "tga-sizes-"));
+  const run = (cwd: string, ...args: Array<string>) =>
+    execFileSync("npm", args, { cwd, stdio: "inherit" });
+  const result: Record<string, { with: Sizes; without: Sizes }> = {};
+  try {
+    for (const app of apps) {
+      const root = join(base, app);
+      cpSync(join(examples, app), root, {
+        recursive: true,
+        filter: source => !/node_modules|\/dist$/.test(source),
+      });
+      run(root, "install", "--include=dev");
+      run(root, "run", "build");
+      const withPlugin = sumOutput(join(root, "dist"));
+      // `generateCss`'s output has `grid-template-areas` in it.
+      const cssText = "grid-template-areas";
+      const isLit = app.startsWith("lit-");
+      if (!outputHas(join(root, "dist"), ".css", cssText)) {
+        throw new Error(`${app}: the grid CSS is not in a stylesheet. Is the plugin on?`);
+      }
+      if (!isLit && outputHas(join(root, "dist"), ".js", cssText)) {
+        throw new Error(`${app}: the grid CSS is still in the JavaScript. Is the plugin on?`);
+      }
+      const config = join(root, "vite.config.ts");
+      const source = readFileSync(config, "utf8");
+      if (!pluginCall.test(source))
+        throw new Error(`${app}: no typedGridAreas() in its vite.config.ts`);
+      writeFileSync(config, source.replace(pluginCall, ""));
+      rmSync(join(root, "dist"), { recursive: true, force: true });
+      run(root, "run", "build");
+      if (existsSync(join(root, "dist")) && !outputHas(join(root, "dist"), ".js", cssText)) {
+        throw new Error(`${app}: the runtime build has no CSS code either. Is the plugin off?`);
+      }
+      result[app.replace(/-precompiled$/, "")] = {
+        with: withPlugin,
+        without: sumOutput(join(root, "dist")),
+      };
+    }
+  } finally {
+    rmSync(base, { recursive: true, force: true });
+  }
+  return result;
+}
+
 const none = await measure("none");
 const runtime = await measure("runtime");
 const precompiled = await measure("precompiled");
@@ -521,6 +618,7 @@ writeFileSync(
       runtime: share(runtime),
       precompiled: share(precompiled),
       others: { ...(await measureOthers()), angular: await measureAngular() },
+      precompiledApps: measurePrecompiledApps(),
     },
     undefined,
     2,

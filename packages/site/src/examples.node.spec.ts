@@ -8,12 +8,14 @@ import { existsSync, globSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { parse } from "yaml";
 import { designSource } from "./designs.ts";
-import { examples } from "./examples.ts";
+import { examples, precompiledExamples, precompiledFolder } from "./examples.ts";
 import { repoDir } from "./test-utils/tsc.ts";
 
 const examplesDir = join(repoDir, "examples");
 /** The stable adapters, as the Try it page lists them. */
 const stable = examples.map(example => example.adapter);
+/** The same apps with precompiled definitions: Vite single-page apps. */
+const precompiled = precompiledExamples.map(example => precompiledFolder(example.adapter));
 
 type Manifest = {
   name: string;
@@ -44,7 +46,41 @@ describe("the example apps", () => {
     const folders = readdirSync(examplesDir, { withFileTypes: true })
       .filter(entry => entry.isDirectory())
       .map(entry => entry.name);
-    expect(folders.sort()).toEqual([...stable, ...ssrApps].sort());
+    expect(folders.sort()).toEqual([...stable, ...precompiled, ...ssrApps].sort());
+  });
+
+  describe.each(precompiledExamples.map(example => example.adapter))("%s-precompiled", adapter => {
+    const dir = join(examplesDir, precompiledFolder(adapter));
+    const pkg = () => manifest(join(dir, "package.json"));
+
+    it("is its plain example plus the Vite plugin, on the current release", () => {
+      const plain = manifest(join(examplesDir, adapter, "package.json"));
+      const { dependencies = {} } = pkg();
+      expect(dependencies["@typed-grid-areas/vite"]).toBe(`^${version("vite")}`);
+      expect({ ...dependencies, "@typed-grid-areas/vite": undefined }).toEqual({
+        ...plain.dependencies,
+        "@typed-grid-areas/vite": undefined,
+      });
+      expect(pkg().devDependencies).toEqual(plain.devDependencies);
+      expect(pkg().scripts).toEqual(plain.scripts);
+    });
+
+    it("turns the plugin on in its Vite config, which the sizes script can take out", () => {
+      const config = readFileSync(join(dir, "vite.config.ts"), "utf8");
+      expect(config).toMatch(/typedGridAreas\(\),? ?/);
+    });
+
+    it("keeps the design and the source of the plain example", () => {
+      const read = (folder: string) =>
+        globSync("src/**/*", { cwd: join(examplesDir, folder) })
+          .sort()
+          .map(file => [file, readFileSync(join(examplesDir, folder, file), "utf8")]);
+      expect(read(precompiledFolder(adapter))).toEqual(read(adapter));
+    });
+
+    it("keeps no lockfile", () => {
+      expect(existsSync(join(dir, "package-lock.json"))).toBe(false);
+    });
   });
 
   it("are not npm workspaces", () => {
@@ -125,7 +161,7 @@ describe("the examples workflow", () => {
 
   it("installs, type-checks and builds every example, each in its own folder", () => {
     const job = examplesWorkflow.jobs.example;
-    expect(job!.strategy?.matrix?.example).toEqual(stable);
+    expect(job!.strategy?.matrix?.example).toEqual([...stable, ...precompiled]);
     expect(job!.defaults?.run?.["working-directory"]).toBe("examples/${{ matrix.example }}");
     const runs = (job!.steps ?? []).flatMap(step => (step.run ? [step.run] : []));
     expect(runs).toEqual(["npm install", "npm run typecheck", "npm run build"]);

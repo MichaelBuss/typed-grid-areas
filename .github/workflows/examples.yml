@@ -26,7 +26,21 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        example: [react, vue, svelte, solid, preact, angular, lit]
+        example:
+          - react
+          - vue
+          - svelte
+          - solid
+          - preact
+          - angular
+          - lit
+          # The same apps with precompiled definitions (@typed-grid-areas/vite).
+          - react-precompiled
+          - vue-precompiled
+          - svelte-precompiled
+          - solid-precompiled
+          - preact-precompiled
+          - lit-precompiled
     defaults:
       run:
         working-directory: examples/${{ matrix.example }}

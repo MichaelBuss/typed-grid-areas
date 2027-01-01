@@ -38,14 +38,14 @@
         }
       },
       "grid": {
-        "raw": 57466,
-        "gzip": 21472,
+        "raw": 57467,
+        "gzip": 21473,
         "css": {
           "raw": 0,
           "gzip": 0
         },
-        "libraryRaw": 34555,
-        "libraryGzip": 12253
+        "libraryRaw": 34556,
+        "libraryGzip": 12254
       }
     },
     "vue": {
@@ -146,6 +146,116 @@
         },
         "libraryRaw": 40433,
         "libraryGzip": 13804
+      }
+    }
+  },
+  "precompiledApps": {
+    "lit": {
+      "with": {
+        "raw": 31623,
+        "gzip": 9796,
+        "css": {
+          "raw": 6162,
+          "gzip": 672
+        }
+      },
+      "without": {
+        "raw": 34939,
+        "gzip": 12782,
+        "css": {
+          "raw": 208,
+          "gzip": 176
+        }
+      }
+    },
+    "preact": {
+      "with": {
+        "raw": 20424,
+        "gzip": 8306,
+        "css": {
+          "raw": 6410,
+          "gzip": 782
+        }
+      },
+      "without": {
+        "raw": 30548,
+        "gzip": 11896,
+        "css": {
+          "raw": 456,
+          "gzip": 288
+        }
+      }
+    },
+    "react": {
+      "with": {
+        "raw": 226584,
+        "gzip": 70583,
+        "css": {
+          "raw": 6410,
+          "gzip": 782
+        }
+      },
+      "without": {
+        "raw": 236727,
+        "gzip": 74217,
+        "css": {
+          "raw": 456,
+          "gzip": 288
+        }
+      }
+    },
+    "solid": {
+      "with": {
+        "raw": 25628,
+        "gzip": 9587,
+        "css": {
+          "raw": 6410,
+          "gzip": 782
+        }
+      },
+      "without": {
+        "raw": 35745,
+        "gzip": 13141,
+        "css": {
+          "raw": 456,
+          "gzip": 288
+        }
+      }
+    },
+    "svelte": {
+      "with": {
+        "raw": 55235,
+        "gzip": 20921,
+        "css": {
+          "raw": 6410,
+          "gzip": 782
+        }
+      },
+      "without": {
+        "raw": 65373,
+        "gzip": 24521,
+        "css": {
+          "raw": 456,
+          "gzip": 288
+        }
+      }
+    },
+    "vue": {
+      "with": {
+        "raw": 71510,
+        "gzip": 27433,
+        "css": {
+          "raw": 6410,
+          "gzip": 782
+        }
+      },
+      "without": {
+        "raw": 81648,
+        "gzip": 30985,
+        "css": {
+          "raw": 456,
+          "gzip": 288
+        }
       }
     }
   }
