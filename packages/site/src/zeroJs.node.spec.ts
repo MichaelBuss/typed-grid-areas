@@ -17,4 +17,11 @@ describe("the Zero JS page's sizes", () => {
     expect(sizes.precompiled.css.raw).toBeGreaterThan(0);
     expect(sizes.runtime.css.raw).toBe(0);
   });
+
+  it("show the grid adding JavaScript in every other framework", () => {
+    for (const [name, other] of Object.entries(sizes.others)) {
+      expect(other.grid.libraryGzip, name).toBe(other.grid.gzip - other.none.gzip);
+      expect(other.grid.libraryGzip, name).toBeGreaterThan(0);
+    }
+  });
 });

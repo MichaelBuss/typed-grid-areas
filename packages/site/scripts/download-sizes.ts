@@ -11,6 +11,11 @@
  * A Server Component grid is not in any browser bundle, so its cost is the
  * `none` build. `packages/react/src/serverComponents.node.spec.ts` checks that.
  *
+ * The same is done for the other frameworks that build with Vite (Svelte, Vue,
+ * Preact, Solid, Lit): a page with no grid library, and the same page with one
+ * PreferenceCard grid (`others` in the JSON). Angular is not measured here: it
+ * builds with its own toolchain.
+ *
  * Size is the minified JavaScript Vite writes, raw and gzipped, and the
  * stylesheet when there is one. The
  * library's share is a build minus the `none` build.
@@ -19,7 +24,10 @@ import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "nod
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { gzipSync } from "node:zlib";
-import { build } from "vite";
+import { build, type PluginOption } from "vite";
+import { svelte } from "@sveltejs/vite-plugin-svelte";
+import vue from "@vitejs/plugin-vue";
+import solid from "vite-plugin-solid";
 import typedGridAreas from "@typed-grid-areas/vite";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -129,18 +137,28 @@ createRoot(document.body).render(<Page />);
 `;
 }
 
-async function measure(variant: Variant) {
-  const root = join(work, variant);
+type Sizes = { raw: number; gzip: number; css: { raw: number; gzip: number } };
+
+/** Writes `files` into a fresh folder, builds it with Vite, and sums what it wrote. */
+async function buildAndSum(
+  name: string,
+  files: Record<string, string>,
+  config: { plugins?: PluginOption[]; oxc?: { jsx: { importSource: string } } } = {},
+): Promise<Sizes> {
+  const root = join(work, name);
   rmSync(root, { recursive: true, force: true });
   mkdirSync(root, { recursive: true });
-  writeFileSync(join(root, "main.tsx"), entry(variant));
-  writeFileSync(join(root, "index.html"), `<script type="module" src="./main.tsx"></script>`);
+  for (const [file, text] of Object.entries(files)) writeFileSync(join(root, file), text);
+  writeFileSync(
+    join(root, "index.html"),
+    `<div id="app"></div><script type="module" src="./main.${files["main.tsx"] === undefined ? "ts" : "tsx"}"></script>`,
+  );
   await build({
     root,
     logLevel: "warn",
     configFile: false,
-    resolve: { dedupe: ["react", "react-dom"] },
-    plugins: variant === "precompiled" ? typedGridAreas({ inlineCss: false }) : [],
+    resolve: { dedupe: ["react", "react-dom", "preact", "vue", "svelte", "solid-js", "lit"] },
+    ...config,
     build: { outDir: "out", emptyOutDir: true, minify: true, cssCodeSplit: false },
     define: { "process.env.NODE_ENV": '"production"' },
   });
@@ -158,10 +176,210 @@ async function measure(variant: Variant) {
   return { ...total(".js"), css: total(".css") };
 }
 
+async function measure(variant: Variant) {
+  return buildAndSum(
+    variant,
+    { "main.tsx": entry(variant) },
+    { plugins: variant === "precompiled" ? typedGridAreas({ inlineCss: false }) : [] },
+  );
+}
+
+/** The PreferenceCard's two definitions, for every framework but React. */
+const definitions = `
+import { defineLayout } from "typed-grid-areas";
+export const content = defineLayout({
+  areas: ["icon?", "information", "cardTag?", "children?"],
+  layouts: [
+    {
+      template: "icon cardTag / information information / children children",
+      columns: "min-content minmax(0, 1fr)",
+      breakpoints: {
+        "@sm": {
+          template: "icon information cardTag / children children children",
+          columns: "min-content minmax(0, 1fr) auto",
+        },
+      },
+    },
+    { unless: ["cardTag"], template: "icon information / children children", columns: "min-content minmax(0, 1fr)" },
+  ],
+});
+export const card = defineLayout({
+  areas: ["input?", "content"],
+  layouts: [{ template: "input content", columns: "auto minmax(0, 1fr)" }],
+});
+`;
+
+type Other = {
+  none: Record<string, string>;
+  grid: Record<string, string>;
+  config: () => Parameters<typeof buildAndSum>[2];
+};
+
+const others: Record<string, Other> = {
+  svelte: {
+    config: () => ({ plugins: [svelte()] }),
+    none: {
+      "main.ts": `import { mount } from "svelte"; import App from "./App.svelte"; mount(App, { target: document.getElementById("app")! });`,
+      "App.svelte": `<main><div><div>icon</div><div>info</div></div><div><div>tag</div></div></main>`,
+    },
+    grid: {
+      "main.ts": `import { mount } from "svelte"; import App from "./App.svelte"; mount(App, { target: document.getElementById("app")! });`,
+      "designs.ts": definitions,
+      "App.svelte": `<script module lang="ts">
+  import { createGridComponent } from "@typed-grid-areas/svelte";
+  import { card, content } from "./designs";
+  const Content = createGridComponent(content);
+  const Card = createGridComponent(card, { nest: { content: Content } });
+</script>
+<main>
+  <Card>
+    <Card.content>
+      <Card.content.icon>i</Card.content.icon>
+      <Card.content.information>info</Card.content.information>
+      <Card.content.cardTag>tag</Card.content.cardTag>
+    </Card.content>
+  </Card>
+</main>`,
+    },
+  },
+  vue: {
+    config: () => ({ plugins: [vue()] }),
+    none: {
+      "main.ts": `import { createApp } from "vue"; import App from "./App.vue"; createApp(App).mount("#app");`,
+      "App.vue": `<template><main><div><div>icon</div><div>info</div></div><div><div>tag</div></div></main></template>`,
+    },
+    grid: {
+      "main.ts": `import { createApp } from "vue"; import App from "./App.vue"; createApp(App).mount("#app");`,
+      "designs.ts": definitions,
+      "App.vue": `<script setup lang="ts">
+import { createGridComponent } from "@typed-grid-areas/vue";
+import { card, content } from "./designs";
+const Content = createGridComponent(content);
+const Card = createGridComponent(card, { nest: { content: Content } });
+</script>
+<template>
+  <main>
+    <Card>
+      <Card.content>
+        <Card.content.icon>i</Card.content.icon>
+        <Card.content.information>info</Card.content.information>
+        <Card.content.cardTag>tag</Card.content.cardTag>
+      </Card.content>
+    </Card>
+  </main>
+</template>`,
+    },
+  },
+  preact: {
+    config: () => ({ oxc: { jsx: { importSource: "preact" } } }),
+    none: {
+      "main.tsx": `import { render } from "preact";
+render(<main><div><div>icon</div><div>info</div></div><div><div>tag</div></div></main>, document.getElementById("app")!);`,
+    },
+    grid: {
+      "designs.ts": definitions,
+      "main.tsx": `import { render } from "preact";
+import { createGridComponent } from "@typed-grid-areas/preact";
+import { card, content } from "./designs";
+const Content = createGridComponent(content);
+const Card = createGridComponent(card, { nest: { content: Content } });
+render(
+  <main>
+    <Card>
+      <Card.content>
+        <Card.content.icon>i</Card.content.icon>
+        <Card.content.information>info</Card.content.information>
+        <Card.content.cardTag>tag</Card.content.cardTag>
+      </Card.content>
+    </Card>
+  </main>,
+  document.getElementById("app")!,
+);`,
+    },
+  },
+  solid: {
+    config: () => ({ plugins: [solid()] }),
+    none: {
+      "main.tsx": `import { render } from "solid-js/web";
+render(() => <main><div><div>icon</div><div>info</div></div><div><div>tag</div></div></main>, document.getElementById("app")!);`,
+    },
+    grid: {
+      "designs.ts": definitions,
+      "main.tsx": `import { render } from "solid-js/web";
+import { createGridComponent } from "@typed-grid-areas/solid";
+import { card, content } from "./designs";
+const Content = createGridComponent(content);
+const Card = createGridComponent(card, { nest: { content: Content } });
+render(
+  () => (
+    <main>
+      <Card>
+        <Card.content>
+          <Card.content.icon>i</Card.content.icon>
+          <Card.content.information>info</Card.content.information>
+          <Card.content.cardTag>tag</Card.content.cardTag>
+        </Card.content>
+      </Card>
+    </main>
+  ),
+  document.getElementById("app")!,
+);`,
+    },
+  },
+  lit: {
+    config: () => ({}),
+    none: {
+      "main.ts": `import { html, LitElement } from "lit";
+class Page extends LitElement {
+  render() {
+    return html\`<main><div><div>icon</div><div>info</div></div><div><div>tag</div></div></main>\`;
+  }
+}
+customElements.define("demo-page", Page);
+document.getElementById("app")!.append(new Page());`,
+    },
+    grid: {
+      "designs.ts": definitions,
+      "main.ts": `import { html, LitElement } from "lit";
+import { createGrid, gridStyles } from "@typed-grid-areas/lit";
+import { card, content } from "./designs";
+const Content = createGrid(content);
+const Card = createGrid(card, { nest: { content: Content } });
+class Page extends LitElement {
+  static styles = [gridStyles(Card)];
+  render() {
+    return html\`<main>\${Card(html\`\${Card.content(html\`
+      <span data-area=\${Card.content.icon}>i</span>
+      <div data-area=\${Card.content.information}>info</div>
+      <span data-area=\${Card.content.cardTag}>tag</span>\`)}\`)}</main>\`;
+  }
+}
+customElements.define("demo-page", Page);
+document.getElementById("app")!.append(new Page());`,
+    },
+  },
+};
+
+async function measureOthers() {
+  const result: Record<
+    string,
+    { none: Sizes; grid: Sizes & { libraryRaw: number; libraryGzip: number } }
+  > = {};
+  for (const [name, other] of Object.entries(others)) {
+    const none = await buildAndSum(`${name}-none`, other.none, other.config());
+    const grid = await buildAndSum(`${name}-grid`, other.grid, other.config());
+    result[name] = {
+      none,
+      grid: { ...grid, libraryRaw: grid.raw - none.raw, libraryGzip: grid.gzip - none.gzip },
+    };
+  }
+  return result;
+}
+
 const none = await measure("none");
 const runtime = await measure("runtime");
 const precompiled = await measure("precompiled");
-const share = (build: { raw: number; gzip: number; css: { raw: number; gzip: number } }) => ({
+const share = (build: Sizes) => ({
   ...build,
   libraryRaw: build.raw - none.raw,
   libraryGzip: build.gzip - none.gzip,
@@ -169,7 +387,15 @@ const share = (build: { raw: number; gzip: number; css: { raw: number; gzip: num
 
 writeFileSync(
   join(site, "src", "zeroJsSizes.json"),
-  JSON.stringify({ none, runtime: share(runtime), precompiled: share(precompiled) }, undefined, 2) +
-    "\n",
+  JSON.stringify(
+    {
+      none,
+      runtime: share(runtime),
+      precompiled: share(precompiled),
+      others: await measureOthers(),
+    },
+    undefined,
+    2,
+  ) + "\n",
 );
 console.log(readFileSync(join(site, "src", "zeroJsSizes.json"), "utf8"));

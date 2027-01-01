@@ -26,5 +26,107 @@
     },
     "libraryRaw": 7821,
     "libraryGzip": 2809
+  },
+  "others": {
+    "svelte": {
+      "none": {
+        "raw": 22911,
+        "gzip": 9219,
+        "css": {
+          "raw": 0,
+          "gzip": 0
+        }
+      },
+      "grid": {
+        "raw": 57466,
+        "gzip": 21473,
+        "css": {
+          "raw": 0,
+          "gzip": 0
+        },
+        "libraryRaw": 34555,
+        "libraryGzip": 12254
+      }
+    },
+    "vue": {
+      "none": {
+        "raw": 61686,
+        "gzip": 24015,
+        "css": {
+          "raw": 0,
+          "gzip": 0
+        }
+      },
+      "grid": {
+        "raw": 77700,
+        "gzip": 29618,
+        "css": {
+          "raw": 0,
+          "gzip": 0
+        },
+        "libraryRaw": 16014,
+        "libraryGzip": 5603
+      }
+    },
+    "preact": {
+      "none": {
+        "raw": 11717,
+        "gzip": 4982,
+        "css": {
+          "raw": 0,
+          "gzip": 0
+        }
+      },
+      "grid": {
+        "raw": 30216,
+        "gzip": 11761,
+        "css": {
+          "raw": 0,
+          "gzip": 0
+        },
+        "libraryRaw": 18499,
+        "libraryGzip": 6779
+      }
+    },
+    "solid": {
+      "none": {
+        "raw": 9805,
+        "gzip": 3836,
+        "css": {
+          "raw": 0,
+          "gzip": 0
+        }
+      },
+      "grid": {
+        "raw": 34355,
+        "gzip": 12726,
+        "css": {
+          "raw": 0,
+          "gzip": 0
+        },
+        "libraryRaw": 24550,
+        "libraryGzip": 8890
+      }
+    },
+    "lit": {
+      "none": {
+        "raw": 15398,
+        "gzip": 5919,
+        "css": {
+          "raw": 0,
+          "gzip": 0
+        }
+      },
+      "grid": {
+        "raw": 33725,
+        "gzip": 12430,
+        "css": {
+          "raw": 0,
+          "gzip": 0
+        },
+        "libraryRaw": 18327,
+        "libraryGzip": 6511
+      }
+    }
   }
 }
