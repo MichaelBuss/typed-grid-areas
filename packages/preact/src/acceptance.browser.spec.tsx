@@ -15,6 +15,7 @@ import {
   preferenceContentGrid,
 } from "@typed-grid-areas/acceptance";
 import type { JSX } from "preact";
+import { inject } from "vitest";
 import { render } from "vitest-browser-preact";
 import { createGridComponent } from "./index.ts";
 
@@ -112,3 +113,11 @@ function Id({ present }: { present: ReadonlyArray<IdCardOptional> }) {
 
 describePreferenceCard((present, width) => mount(<Preference present={present} />, width));
 describeIdCard((present, width) => mount(<Id present={present} />, width));
+
+describe("with the Vite plugin", () => {
+  it("renders each slot above as the plain element it stands for, with no slot component (#49)", () => {
+    const slot = <IdCard.logo>ACME</IdCard.logo>;
+
+    expect(typeof slot.type).toBe(inject("precompiled") === true ? "string" : "function");
+  });
+});

@@ -671,7 +671,7 @@ bundle. A `ref` on the grid needs a Client Component, as on any element.
 
 ### Precompiling with Vite
 
-Add `typedGridAreas()` to `vite.config` and each `defineLayout` call is precompiled at build time. The grid renders the same HTML, but its CSS is a stylesheet and the CSS code leaves your bundle. The plugin also compiles slot elements such as `<Card.icon>` into the plain elements they render, so no slot component runs. See [Precompiling with Vite](#precompiling-with-vite-typed-grid-areasvite).
+Add `typedGridAreas()` to `vite.config` and each `defineLayout` call is precompiled at build time. The grid renders the same HTML, but its CSS is a stylesheet and the CSS code leaves your bundle. The plugin also compiles slot elements such as `<Card.icon>` into the plain elements they render, so no slot component runs (React and Preact). See [Precompiling with Vite](#precompiling-with-vite-typed-grid-areasvite).
 
 ## Examples: PreferenceCard and ID card
 
@@ -1595,9 +1595,9 @@ that file. Grid CSS only styles its own grids, so loading it early changes
 nothing else. Hot reload works: editing a definition updates the grid in the
 browser without a page reload.
 
-### Compiled slots (React)
+### Compiled slots (React and Preact)
 
-In React JSX, the plugin also compiles each slot element into the element
+In React and Preact JSX, the plugin also compiles each slot element into the element
 the slot component renders. The DOM is the same, but no slot component runs:
 
 ```tsx
@@ -1621,13 +1621,20 @@ export const compiled = (
 - A nested grid's slot compiles through its path: `<Card.content.icon>`
   gets the inner grid's area, `data-area="icon"`.
 - `asChild` compiles when its only child is a literal element such as
-  `<label>`: the slot's props merge onto it as Radix `Slot` merges them.
-  Around a component or an expression, the slot stays a component.
+  `<label>`: the slot's props merge onto it as the adapter merges them
+  (Radix `Slot` in React, `slotChild` in Preact). Around a component or an
+  expression, the slot stays a component.
 - The grid's root (`<Card>`, and `<Card.content>` for a nested grid) is not
   compiled: it owns the size container and the development check.
 - A slot element with a spread (`{...props}`) stays a component, since the
   spread could hold `asChild`. So does a slot whose handler or `ref` is set
   on both the slot and its `asChild` child.
+- Preact, `asChild` only: when the slot sets `class` or `className`, the
+  slot and the child must write every class as a string literal, and when
+  both set `style`, both must be object literals. Otherwise the slot stays a
+  component. A Preact slot is written with `class`, as the example shows
+  with `className` for React.
+- A literal `data-area` on a slot keeps it a component.
 
 It compiles only where it can tell, at build time, that `Card` comes from
 `createGridComponent` over a precompiled definition, in this file or
@@ -1637,8 +1644,8 @@ default; `typedGridAreas({ compileSlots: false })` turns it off. Types are
 unchanged: TypeScript checks your source before the build compiles it.
 
 Today this saves work on each render, not bytes: the slot components are
-still in the bundle, since another file could use them. Preact and Solid
-slots are not compiled yet
+still in the bundle, since another file could use them. Solid slots are not
+compiled yet
 ([#49](https://github.com/MichaelBuss/typed-grid-areas/issues/49)).
 
 ## Zero JavaScript
@@ -1652,18 +1659,18 @@ What JavaScript the grid still costs depends on how the app is built:
 - **Precompiled** (`@typed-grid-areas/vite`): the build runs `defineLayout`.
   The CSS ships as a stylesheet, and the code that generates CSS leaves the
   bundle.
-  In React, slot elements compile into plain elements, so no slot component
-  runs ([Compiled slots](#compiled-slots-react)).
+  In React and Preact, slot elements compile into plain elements, so no slot component
+  runs ([Compiled slots](#compiled-slots-react-and-preact)).
 
-| Framework or app                                          | Mode with no CSS code in the bundle | Setup                                           |
-| --------------------------------------------------------- | ----------------------------------- | ----------------------------------------------- |
-| React, Preact, Solid or Octane on Vite                    | Precompiled, React slots compiled   | `typedGridAreas()` in `vite.config`             |
-| Vue or Svelte on Vite                                     | Precompiled                         | `typedGridAreas()` before `vue()` or `svelte()` |
-| Lit on Vite                                               | Precompiled, CSS text kept ¹        | `typedGridAreas()` in `vite.config`             |
-| Angular on Vite (Analog)                                  | Precompiled                         | `typedGridAreas()` beside Analog's plugin       |
-| TanStack Start, React Router, SvelteKit, Nuxt, SolidStart | Precompiled ²                       | `typedGridAreas()` in the app's Vite config     |
-| Analog                                                    | Precompiled ²                       | `typedGridAreas()` beside Analog's plugin       |
-| Next.js, the Angular CLI, other bundlers                  | None yet: runtime only              | No plugin yet                                   |
+| Framework or app                                          | Mode with no CSS code in the bundle          | Setup                                           |
+| --------------------------------------------------------- | -------------------------------------------- | ----------------------------------------------- |
+| React, Preact, Solid or Octane on Vite                    | Precompiled, React and Preact slots compiled | `typedGridAreas()` in `vite.config`             |
+| Vue or Svelte on Vite                                     | Precompiled                                  | `typedGridAreas()` before `vue()` or `svelte()` |
+| Lit on Vite                                               | Precompiled, CSS text kept ¹                 | `typedGridAreas()` in `vite.config`             |
+| Angular on Vite (Analog)                                  | Precompiled                                  | `typedGridAreas()` beside Analog's plugin       |
+| TanStack Start, React Router, SvelteKit, Nuxt, SolidStart | Precompiled ²                                | `typedGridAreas()` in the app's Vite config     |
+| Analog                                                    | Precompiled ²                                | `typedGridAreas()` beside Analog's plugin       |
+| Next.js, the Angular CLI, other bundlers                  | None yet: runtime only                       | No plugin yet                                   |
 
 1. Lit adopts each definition's CSS into its shadow roots, which a
    stylesheet can't reach, so the CSS text stays in the JavaScript.
@@ -1677,17 +1684,17 @@ A server-only grid is rendered on the server, in a page or region that is
 never hydrated. None of the library's code runs in the browser for it, and
 it lays out the same, since its CSS is in the HTML.
 
-| Framework or app                                  | Mode that ships no JavaScript                                            | Setup                                                            |
-| ------------------------------------------------- | ------------------------------------------------------------------------ | ---------------------------------------------------------------- |
-| React with Server Components (Next.js App Router) | Server Components                                                        | None: the `react-server` export condition picks the server build |
-| React without Server Components                   | None: every grid hydrates                                                | Use a framework with Server Components                           |
-| Svelte: SvelteKit, Astro                          | `csr = false` (SvelteKit), no client directive (Astro) ¹                 | None: the CSS is in the `<svelte:head>` output                   |
-| Vue: Nuxt server components, Astro                | `.server.vue` (Nuxt), no client directive (Astro) ¹                      | Put `renderGridStyles(ctx)` in the page `<head>`                 |
-| Preact: Fresh, Astro                              | Outside islands (Fresh), no client directive (Astro) ¹                   | Put `createGridStyleSheet().toString()` in the page `<head>`     |
-| Solid: Astro                                      | No client directive (Astro) ¹                                            | None: the CSS goes in the `<head>` with `useAssets`              |
-| TanStack Start, React Router                      | Their Server Components, which are experimental ²                        | None shipped                                                     |
-| Angular                                           | A page with no `provideClientHydration()` ¹                              | None: the CSS is in the `<head>` of the rendered document        |
-| Lit                                               | `@lit-labs/ssr` output without the client script ¹                       | None: the CSS is in the component's shadow root                  |
+| Framework or app                                  | Mode that ships no JavaScript                            | Setup                                                            |
+| ------------------------------------------------- | -------------------------------------------------------- | ---------------------------------------------------------------- |
+| React with Server Components (Next.js App Router) | Server Components                                        | None: the `react-server` export condition picks the server build |
+| React without Server Components                   | None: every grid hydrates                                | Use a framework with Server Components                           |
+| Svelte: SvelteKit, Astro                          | `csr = false` (SvelteKit), no client directive (Astro) ¹ | None: the CSS is in the `<svelte:head>` output                   |
+| Vue: Nuxt server components, Astro                | `.server.vue` (Nuxt), no client directive (Astro) ¹      | Put `renderGridStyles(ctx)` in the page `<head>`                 |
+| Preact: Fresh, Astro                              | Outside islands (Fresh), no client directive (Astro) ¹   | Put `createGridStyleSheet().toString()` in the page `<head>`     |
+| Solid: Astro                                      | No client directive (Astro) ¹                            | None: the CSS goes in the `<head>` with `useAssets`              |
+| TanStack Start, React Router                      | Their Server Components, which are experimental ²        | None shipped                                                     |
+| Angular                                           | A page with no `provideClientHydration()` ¹              | None: the CSS is in the `<head>` of the rendered document        |
+| Lit                                               | `@lit-labs/ssr` output without the client script ¹       | None: the CSS is in the component's shadow root                  |
 
 1. Tested with the adapter's own server renderer, not with the framework
    itself. A test renders a page of grids on the server and loads it into a

@@ -27,7 +27,7 @@ export type TypedGridAreasOptions = {
    */
   inlineCss?: boolean;
   /**
-   * Compile slot elements (`<Card.icon>`) in React JSX into the plain
+   * Compile slot elements (`<Card.icon>`) in React and Preact JSX into the plain
    * elements they render (`<div data-area="icon">`), where the plugin can
    * tell `Card` is a grid component over a precompiled definition. The DOM
    * is the same. Defaults to `true`.

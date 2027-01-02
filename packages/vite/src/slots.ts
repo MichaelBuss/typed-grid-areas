@@ -1,10 +1,10 @@
 /**
- * Slot compilation (#49): in React JSX, rewrites each slot element of a grid
+ * Slot compilation (#49): in React and Preact JSX, rewrites each slot element of a grid
  * component the plugin can resolve (`<Card.icon>`) into the element the slot
  * component renders (`<div data-area="icon">`), so no slot component runs.
  * The rewrite gives the same props, in the same order, as the runtime slot
- * (and, for `asChild`, as Radix `Slot`'s merge), so React renders the same
- * DOM. Anything it can't tell statically stays a component.
+ * (and, for `asChild`, as Radix `Slot`'s merge or Preact's `slotChild`), so
+ * the framework renders the same DOM. Anything it can't tell statically stays a component.
  */
 import MagicString, { type SourceMap } from "magic-string";
 import { parseAst } from "vite";
@@ -12,6 +12,7 @@ import {
   type GridShape,
   gridResolver,
   type ModuleHost,
+  type SlotFlavor,
   moduleScope,
   nameOf,
   walk,
@@ -140,11 +141,183 @@ function onlyIntrinsicChild(element: AstNode): AstNode | undefined {
 
 const isHandler = (name: string) => /^on[A-Z]/.test(name);
 
+/** The source text of an attribute. */
+const textOf = (code: string, attribute: Attribute) =>
+  code.slice(attribute.node.start, attribute.node.end);
+
+/** An attribute's value as an expression, or `undefined` when it can't be one. */
+function expressionOf(code: string, value: AstNode | undefined): string | undefined {
+  if (value === undefined) {
+    return "true";
+  }
+  if (value.type === "Literal") {
+    return JSON.stringify(value.value);
+  }
+  const inner = value.type === "JSXExpressionContainer" ? value.expression : undefined;
+  return isNode(inner) && inner.type !== "JSXEmptyExpression"
+    ? `(${code.slice(inner.start, inner.end)})`
+    : undefined;
+}
+
+/**
+ * The props of the element `asChild` renders, in React: what Radix `Slot`'s
+ * merge makes of the slot's props and the child's. `undefined` where the
+ * merge is composed at runtime (refs, handlers) or can't be written out.
+ */
+function mergeReact(
+  code: string,
+  slotProps: Array<Attribute>,
+  childProps: Array<Attribute>,
+): Array<string> | undefined {
+  const text = (attribute: Attribute) => textOf(code, attribute);
+  const expression = (value: AstNode | undefined) => expressionOf(code, value);
+  // `cloneElement` keeps the child's props where they are, with the merged
+  // values, and appends the slot's other props.
+  const merged: Array<string> = [];
+  for (const childProp of childProps) {
+    const slotProp = slotProps.find(attribute => attribute.name === childProp.name);
+    if (slotProp === undefined) {
+      // `Slot` joins the child's class list even alone: an unset one renders `class=""`.
+      const value = childProp.value?.type === "Literal" ? undefined : expression(childProp.value);
+      merged.push(
+        childProp.name === "className" && value !== undefined
+          ? `className={[${value}].filter(Boolean).join(" ")}`
+          : text(childProp),
+      );
+      continue;
+    }
+    // Composed at runtime: leave these to `Slot`.
+    if (childProp.name === "ref" || isHandler(childProp.name)) {
+      return undefined;
+    }
+    if (childProp.name !== "className" && childProp.name !== "style") {
+      merged.push(text(childProp));
+      continue;
+    }
+    const slotLiteral = slotProp.value?.type === "Literal" ? slotProp.value.value : undefined;
+    const childLiteral = childProp.value?.type === "Literal" ? childProp.value.value : undefined;
+    if (
+      childProp.name === "className" &&
+      typeof slotLiteral === "string" &&
+      typeof childLiteral === "string"
+    ) {
+      merged.push(
+        `className=${JSON.stringify([slotLiteral, childLiteral].filter(Boolean).join(" "))}`,
+      );
+      continue;
+    }
+    const [slotValue, childValue] = [expression(slotProp.value), expression(childProp.value)];
+    if (slotValue === undefined || childValue === undefined) {
+      return undefined;
+    }
+    merged.push(
+      childProp.name === "className"
+        ? `className={[${slotValue}, ${childValue}].filter(Boolean).join(" ")}`
+        : `style={{ ...${slotValue}, ...${childValue} }}`,
+    );
+  }
+  const slotOnly = slotProps
+    .filter(slotProp => !childProps.some(attribute => attribute.name === slotProp.name))
+    .map(text);
+  return [...merged, ...slotOnly];
+}
+
+const isClassName = (attribute: Attribute) =>
+  attribute.name === "class" || attribute.name === "className";
+
+/** A string literal's value, or `undefined` for any other attribute value. */
+const stringOf = (attribute: Attribute) =>
+  attribute.value?.type === "Literal" && typeof attribute.value.value === "string"
+    ? attribute.value.value
+    : undefined;
+
+/** The inner expression of `style={{ … }}`, when it is an object literal. */
+function styleObject(code: string, attribute: Attribute): string | undefined {
+  const inner =
+    attribute.value?.type === "JSXExpressionContainer" ? attribute.value.expression : undefined;
+  return isNode(inner) && inner.type === "ObjectExpression"
+    ? code.slice(inner.start, inner.end)
+    : undefined;
+}
+
+/**
+ * The props of the element `asChild` renders, in Preact: what `slotChild`
+ * makes of the slot's props and the child's. `undefined` where the merge is
+ * composed at runtime (refs, handlers) or can't be written out: a class list
+ * joined from anything but string literals, a style that isn't an object
+ * literal on both sides.
+ */
+function mergePreact(
+  code: string,
+  slotProps: Array<Attribute>,
+  childProps: Array<Attribute>,
+): Array<string> | undefined {
+  const text = (attribute: Attribute) => textOf(code, attribute);
+  // `slotChild` joins the class lists only when the slot has one; the
+  // child's own props stay as they are otherwise.
+  const slotClasses = slotProps.filter(isClassName);
+  const classes = [
+    ...[...slotClasses].sort((a, b) => a.name.localeCompare(b.name)),
+    ...childProps.filter(isClassName).sort((a, b) => a.name.localeCompare(b.name)),
+  ];
+  const joinClasses = slotClasses.length > 0;
+  if (joinClasses && classes.some(attribute => stringOf(attribute) === undefined)) {
+    return undefined;
+  }
+  const joined = classes
+    .map(stringOf)
+    .filter(value => value !== undefined && value !== "")
+    .join(" ");
+  const childHasClassName = childProps.some(attribute => attribute.name === "className");
+  const childHasClass = childProps.some(attribute => attribute.name === "class");
+
+  const merged: Array<string> = [];
+  for (const childProp of childProps) {
+    if (joinClasses && isClassName(childProp)) {
+      merged.push(joined === "" ? text(childProp) : `${childProp.name}=${JSON.stringify(joined)}`);
+      continue;
+    }
+    const slotProp = slotProps.find(attribute => attribute.name === childProp.name);
+    if (slotProp === undefined) {
+      merged.push(text(childProp));
+    } else if (childProp.name === "ref" || isHandler(childProp.name)) {
+      // Composed at runtime: leave these to `slotChild`.
+      return undefined;
+    } else if (childProp.name === "style") {
+      const [slotStyle, childStyle] = [styleObject(code, slotProp), styleObject(code, childProp)];
+      if (slotStyle === undefined || childStyle === undefined) {
+        return undefined;
+      }
+      merged.push(`style={{ ...${slotStyle}, ...${childStyle} }}`);
+    } else {
+      merged.push(text(childProp));
+    }
+  }
+  const slotOnly = slotProps
+    .filter(
+      slotProp =>
+        !isClassName(slotProp) && !childProps.some(attribute => attribute.name === slotProp.name),
+    )
+    .map(text);
+  // A class the child has no attribute for is set as `class`, after the rest.
+  const added =
+    joinClasses && joined !== "" && !childHasClass && !childHasClassName
+      ? [`class=${JSON.stringify(joined)}`]
+      : [];
+  return [...merged, ...slotOnly, ...added];
+}
+
 /**
  * Rewrites one slot element into the element its slot component renders.
  * Returns whether it did: an element it can't match exactly stays as is.
  */
-function compileSlot(code: string, output: MagicString, element: AstNode, area: string): boolean {
+function compileSlot(
+  code: string,
+  output: MagicString,
+  element: AstNode,
+  area: string,
+  flavor: SlotFlavor,
+): boolean {
   const opening = isNode(element.openingElement) ? element.openingElement : undefined;
   const attributes = opening === undefined ? undefined : attributesOf(opening);
   if (opening === undefined || attributes === undefined || !isNode(opening.name)) {
@@ -190,70 +363,15 @@ function compileSlot(code: string, output: MagicString, element: AstNode, area: 
   ) {
     return false;
   }
-  const text = (attribute: Attribute) => code.slice(attribute.node.start, attribute.node.end);
-  const expression = (value: AstNode | undefined): string | undefined => {
-    if (value === undefined) {
-      return "true";
-    }
-    if (value.type === "Literal") {
-      return JSON.stringify(value.value);
-    }
-    const inner = value.type === "JSXExpressionContainer" ? value.expression : undefined;
-    return isNode(inner) && inner.type !== "JSXEmptyExpression"
-      ? `(${code.slice(inner.start, inner.end)})`
-      : undefined;
-  };
-
-  // `cloneElement` keeps the child's props where they are, with the merged
-  // values, and appends the slot's other props, then `data-area`.
-  const merged: Array<string> = [];
-  for (const childProp of childProps) {
-    const slotProp = slotProps.find(attribute => attribute.name === childProp.name);
-    if (slotProp === undefined) {
-      // `Slot` joins the child's class list even alone: an unset one renders `class=""`.
-      const value = childProp.value?.type === "Literal" ? undefined : expression(childProp.value);
-      merged.push(
-        childProp.name === "className" && value !== undefined
-          ? `className={[${value}].filter(Boolean).join(" ")}`
-          : text(childProp),
-      );
-      continue;
-    }
-    // Composed at runtime: leave these to `Slot`.
-    if (childProp.name === "ref" || isHandler(childProp.name)) {
-      return false;
-    }
-    if (childProp.name !== "className" && childProp.name !== "style") {
-      merged.push(text(childProp));
-      continue;
-    }
-    const slotLiteral = slotProp.value?.type === "Literal" ? slotProp.value.value : undefined;
-    const childLiteral = childProp.value?.type === "Literal" ? childProp.value.value : undefined;
-    if (
-      childProp.name === "className" &&
-      typeof slotLiteral === "string" &&
-      typeof childLiteral === "string"
-    ) {
-      merged.push(
-        `className=${JSON.stringify([slotLiteral, childLiteral].filter(Boolean).join(" "))}`,
-      );
-      continue;
-    }
-    const [slotValue, childValue] = [expression(slotProp.value), expression(childProp.value)];
-    if (slotValue === undefined || childValue === undefined) {
-      return false;
-    }
-    merged.push(
-      childProp.name === "className"
-        ? `className={[${slotValue}, ${childValue}].filter(Boolean).join(" ")}`
-        : `style={{ ...${slotValue}, ...${childValue} }}`,
-    );
+  const merged =
+    flavor === "react"
+      ? mergeReact(code, slotProps, childProps)
+      : mergePreact(code, slotProps, childProps);
+  if (merged === undefined) {
+    return false;
   }
-  const slotOnly = slotProps
-    .filter(slotProp => !childProps.some(attribute => attribute.name === slotProp.name))
-    .map(text);
   const tag = code.slice(childOpening.name.start, childOpening.name.end);
-  const props = [...merged, ...slotOnly].map(prop => ` ${prop}`).join("") + dataArea;
+  const props = merged.map(prop => ` ${prop}`).join("") + dataArea;
   output.overwrite(
     element.start,
     childOpening.end,
@@ -305,7 +423,11 @@ export async function compileSlots(
     }
     const shape = await grid;
     const area = shape === undefined ? undefined : slotArea(shape, members);
-    if (area !== undefined && compileSlot(code, output, node, area)) {
+    if (
+      shape !== undefined &&
+      area !== undefined &&
+      compileSlot(code, output, node, area, shape.flavor)
+    ) {
       compiled++;
     }
   }
