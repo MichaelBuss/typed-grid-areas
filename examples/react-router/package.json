@@ -7,9 +7,9 @@
     "check": "npm run build && node ../../scripts/ssr-stylesheet-link.ts build/client/index.html build/client"
   },
   "dependencies": {
-    "@typed-grid-areas/react": "^0.2.0",
-    "@typed-grid-areas/vite": "^0.3.1",
-    "typed-grid-areas": "^0.8.1",
+    "@typed-grid-areas/react": "^0.2.1",
+    "@typed-grid-areas/vite": "^0.4.0",
+    "typed-grid-areas": "^0.8.2",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
     "react-router": "^7",

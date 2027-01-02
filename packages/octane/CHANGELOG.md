@@ -1,5 +1,21 @@
 # @typed-grid-areas/octane
 
+## 0.1.10
+
+### Patch Changes
+
+- [#128](https://github.com/MichaelBuss/typed-grid-areas/pull/128) [`b0ab24e`](https://github.com/MichaelBuss/typed-grid-areas/commit/b0ab24eadecdf04c19cf838ed2412b291c6407cc) Thanks [@MichaelBuss](https://github.com/MichaelBuss)! - The bundled README and `REFERENCE.md` explain compiled slots: with the Vite plugin, React and Preact slot elements build into plain elements. The agent skill says how to write slots so they compile.
+
+- [#127](https://github.com/MichaelBuss/typed-grid-areas/pull/127) [`794b413`](https://github.com/MichaelBuss/typed-grid-areas/commit/794b4139019a53d9a8cecaa37f5235c30ba94e90) Thanks [@MichaelBuss](https://github.com/MichaelBuss)! - The bundled README and `REFERENCE.md` explain compiled slots: with the Vite plugin, React slot elements build into plain elements. The agent skill says how to write slots so they compile.
+
+- [#118](https://github.com/MichaelBuss/typed-grid-areas/pull/118) [`db42b8f`](https://github.com/MichaelBuss/typed-grid-areas/commit/db42b8fabda555583f41a17d557256f3db3bbe65) Thanks [@MichaelBuss](https://github.com/MichaelBuss)! - `REFERENCE.md` now says which frameworks have server-only grids today (React Server Components) and which are not tested yet, and links the measured download sizes.
+
+- [#121](https://github.com/MichaelBuss/typed-grid-areas/pull/121) [`e7840d0`](https://github.com/MichaelBuss/typed-grid-areas/commit/e7840d049003a74c2cb8b4a61f99c7ecc46ae902) Thanks [@MichaelBuss](https://github.com/MichaelBuss)! - `REFERENCE.md` now lists server-only grids for Angular and Lit, and says why TanStack Start and React Router are not listed yet. A test per adapter shows the page lays out with no script.
+
+- [#120](https://github.com/MichaelBuss/typed-grid-areas/pull/120) [`94ac4af`](https://github.com/MichaelBuss/typed-grid-areas/commit/94ac4afabfa08821b630f94e32202b954b7c7d5f) Thanks [@MichaelBuss](https://github.com/MichaelBuss)! - `REFERENCE.md` now lists server-only grids for Svelte, Vue, Preact and Solid, with the setup each needs. A test per adapter shows the page lays out with no script.
+- Updated dependencies [[`b0ab24e`](https://github.com/MichaelBuss/typed-grid-areas/commit/b0ab24eadecdf04c19cf838ed2412b291c6407cc), [`794b413`](https://github.com/MichaelBuss/typed-grid-areas/commit/794b4139019a53d9a8cecaa37f5235c30ba94e90), [`db42b8f`](https://github.com/MichaelBuss/typed-grid-areas/commit/db42b8fabda555583f41a17d557256f3db3bbe65), [`e7840d0`](https://github.com/MichaelBuss/typed-grid-areas/commit/e7840d049003a74c2cb8b4a61f99c7ecc46ae902), [`94ac4af`](https://github.com/MichaelBuss/typed-grid-areas/commit/94ac4afabfa08821b630f94e32202b954b7c7d5f)]:
+  - typed-grid-areas@0.8.2
+
 ## 0.1.9
 
 ### Patch Changes
