@@ -7,9 +7,9 @@
     "check": "npm run build && node ../../scripts/ssr-stylesheet-link.ts build/prerendered/index.html build/client"
   },
   "dependencies": {
-    "@typed-grid-areas/svelte": "^0.1.9",
-    "@typed-grid-areas/vite": "^0.3.1",
-    "typed-grid-areas": "^0.8.1",
+    "@typed-grid-areas/svelte": "^0.1.10",
+    "@typed-grid-areas/vite": "^0.4.0",
+    "typed-grid-areas": "^0.8.2",
     "svelte": "^5.57.3",
     "@sveltejs/kit": "^2",
     "@sveltejs/adapter-node": "^5",
